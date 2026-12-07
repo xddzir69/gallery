@@ -481,6 +481,8 @@
       <div class="card attn" id="dAttn" hidden></div>
       <div class="kts" id="dStats"></div>
       <div class="card"><h3>Most viewed</h3><div class="mvg" id="dTop"></div></div>
+      <div class="two"><div class="card"><h3>Top inviters</h3><p class="sm mute" style="margin-bottom:8px">Even one invite counts.</p><div id="dRef"></div></div>
+        <div class="card"><div class="row between" style="margin-bottom:8px"><h3 style="margin:0">Member posts</h3><button class="btn gh xs" data-go="uploads">Open</button></div><div id="dPosts"></div></div></div>
     </section>
 
     <!-- UPLOAD -->
@@ -855,6 +857,15 @@ const nTag = m => (m.type === "video" ? "V" : "P") + (m.kind_no ?? "?");
 const nChip = m => `<span class="sn ${m.type === "video" ? "v" : "p"}" title="Admin-only number">${nTag(m)}</span>`;
 const fChip = f => `<span class="sn" title="Admin-only number">F${f.serial_no ?? "?"}</span>`;
 const kt = (cls, label, n, ds, icon) => `<div class="kt ${cls}">${icon ? `<svg class="i ico"><use href="#i-${icon}"/></svg>` : ""}<div class="l">${label}</div><div class="n">${n ?? 0}</div><div class="d">${ds.map(([k, v]) => `<span><b>${v ?? 0}</b>${k}</span>`).join("")}</div></div>`;
+/* latest member posts on the Dashboard (real numbers only: the extra likes / views you add in Member posts are never counted here) */
+async function dashPosts() {
+  const box = $("dPosts"); if (!box) return;
+  const { data, error } = await sb.from("user_posts").select("id,title,status,created_at,likes,views,tg_id,profiles(first_name,last_name,display_name,username),user_media(path,type,preview)").order("created_at", { ascending: false }).limit(6);
+  if (error) { box.innerHTML = '<p class="mute sm">' + esc(error.message) + '</p>'; return; }
+  const urls = await sign((data || []).map(p => (p.user_media || [])[0]).filter(m => m && m.type === "image" && !m.preview).map(m => m.path), 1800), ST = { pending: "Waiting", approved: "Approved", rejected: "Declined", private: "Private" };
+  box.innerHTML = (data || []).map(p => { const m = (p.user_media || [])[0], src = m && (m.preview || urls[m.path]);
+    return `<div class="row line" data-go="uploads" style="gap:10px;flex-wrap:nowrap;cursor:pointer"><div style="width:44px;height:44px;border-radius:10px;overflow:hidden;flex:none;background:var(--bg2)">${src ? `<img src="${esc(src)}" alt="" style="width:100%;height:100%;object-fit:cover">` : ""}</div><div style="flex:1;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nm(p.profiles))}${p.title ? " · " + esc(p.title) : ""}</b><span class="mute sm">${ago(p.created_at)} ago · 👍 ${p.likes} · ${p.views} views</span></div><span class="pill ${p.status === "approved" ? "g" : p.status === "rejected" ? "r" : ""}">${ST[p.status] || p.status}</span></div>`; }).join("") || '<p class="mute sm">No member posts yet.</p>';
+}
 async function loadDash() {
   releasePush();
   const now = new Date(), iso = now.toISOString(), d7 = new Date(now - 7 * 864e5).toISOString(), in7 = new Date(+now + 7 * 864e5).toISOString();
@@ -872,7 +883,9 @@ async function loadDash() {
   const mset = await getSettings(["maintenance", "maintenance_on"]), mOn = mset.maintenance_on === "1" || !!mset.maintenance;
   const at = [[postP.count, "member post", "waiting for your review", "uploads"], [tkO.count, "support chat", "waiting for your reply", "tickets"]].filter(x => x[0]).concat(mOn ? [["", "", "Maintenance mode is ON, members are locked out", "settings"]] : []);
   $("dAttn").hidden = !at.length; $("dAttn").innerHTML = "<h3>Needs your attention</h3>" + at.map(x => `<div class="row between line"><span><b>${x[0]}</b> ${x[1]}${x[0] > 1 ? "s" : ""} ${x[2]}</span><button class="btn xs" data-go="${x[3]}">Open</button></div>`).join("");
-  let dau = {}; try { const a = await sb.rpc("admin_dau"); dau = a.data || {}; } catch { /* run supabase_v20.sql */ }
+  let dau = {}, refs = []; try { const [a, b] = await Promise.all([sb.rpc("admin_dau"), sb.rpc("admin_top_referrers", { p_n: 10 })]); dau = a.data || {}; refs = b.data || []; } catch { /* run supabase_v20.sql */ }
+  $("dRef").innerHTML = refs.length ? refs.map((r, i) => `<div class="row between line"><span><b>${i + 1}.</b> <a href="#" data-user="${r.tg_id}" style="color:inherit">${esc(r.name || "Member")}</a> <span class="mute sm">${r.username ? "@" + esc(r.username) : ""}</span></span><span class="pill">${r.invited} invited</span></div>`).join("") : '<p class="mute sm">No invites yet.</p>';
+  dashPosts();
   $("dStats").innerHTML = [
     kt("rose", "Active members", dau.d1 ?? "-", [["today", dau.today ?? "-"], ["last 24 hours", dau.d1 ?? "-"]], "live"),
     kt("", "Members", users.count, [["new today", newToday.count], ["this week", new7.count]], "users"),
@@ -2023,9 +2036,18 @@ async function loadUU(reset) {
     d.innerHTML = `<div class="row between" style="margin-bottom:10px"><div class="row"><input type="checkbox" class="usk" ${uuSel.has(p.id) ? "checked" : ""}><a href="#" data-user="${p.tg_id}" style="color:inherit"><b>${esc(nm(p.profiles))}</b></a><span class="mute sm">${p.profiles?.username ? "@" + esc(p.profiles.username) + " · " : ""}ID ${p.tg_id}</span></div><span class="pill ${p.status === "approved" ? "g" : p.status === "rejected" ? "r" : ""}">${UU_ST[p.status] || p.status}</span></div>
       <div class="pgrid">${fl.slice(0, 8).map(m => `<div class="t">${urls[m.path] ? (m.type === "video" ? `<video muted preload="metadata" src="${esc(urls[m.path])}#t=0.5" controls></video>` : `<a href="${esc(urls[m.path])}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(urls[m.path])}"></a>`) : (m.preview ? `<img src="${esc(m.preview)}">` : "")}</div>`).join("")}</div>
       <div class="fis" style="margin-bottom:8px">${fl.map((m, i) => `<div class="fi"><span>${i + 1}. ${m.type === "video" ? "Video" : "Photo"} <b>${fmtKB(m.size_bytes)}</b> <span class="mute">· ${m.views || 0} views${m.cover_path ? " · cover" : ""}</span></span><button class="btn gh xs lk" data-i="${i}">Card look</button></div>`).join("")}</div>
+      <div class="row" style="margin-bottom:8px;gap:8px"><label class="sm mute">Extra likes <input type="number" class="xl" min="0" max="1000000" value="${p.fake_likes || 0}" style="width:96px"></label><label class="sm mute">Extra views <input type="number" class="xv" min="0" max="100000000" value="${p.fake_views || 0}" style="width:110px"></label><button class="btn gh xs xsv">Save extras</button><button class="btn gh xs cmb">Comments</button><span class="mute sm">Members see likes + extra. The Dashboard counts only real ones.</span></div><div class="cml" hidden></div>
       <input type="text" class="t" value="${esc(p.title || "")}" placeholder="Title" style="margin-bottom:6px"><div class="mute sm" style="margin-bottom:10px">${fl.length} file${fl.length === 1 ? "" : "s"} · ${(bytes / 1048576).toFixed(1)} MB · ${fdate(p.created_at)} · 👍 ${p.likes} 👎 ${p.dislikes} · ${p.views} views${p.note ? " · note: " + esc(p.note) : ""}</div>
       <div class="row">${p.status !== "approved" ? '<button class="btn bigap ap">✓ Approve</button>' : ""}${p.status !== "rejected" ? '<button class="btn dg xs rj">Decline</button>' : ""}<button class="btn gh xs sv">Save title</button><button class="btn dg xs dl">Delete</button></div>
       <div class="dc" hidden><div class="reasons">${REASONS.map(r => `<button>${esc(r)}</button>`).join("")}</div><div class="row" style="margin-top:8px"><input type="text" class="nt" placeholder="Reason for the member (optional)" style="flex:1;min-width:180px"><button class="btn dg xs dcf">Confirm decline</button></div></div>`;
+    d.querySelector(".xsv").onclick = async () => { const { error } = await sb.from("user_posts").update({ fake_likes: Math.max(0, Math.round(num(d.querySelector(".xl").value))), fake_views: Math.max(0, Math.round(num(d.querySelector(".xv").value))) }).eq("id", p.id); error ? toast(error.message + " (run supabase_v25.sql)") : toast("Saved"); };
+    d.querySelector(".cmb").onclick = async () => {
+      const box = d.querySelector(".cml"); box.hidden = !box.hidden; if (box.hidden) return; box.innerHTML = '<p class="mute sm">Loading…</p>';
+      const { data: cs, error } = await sb.from("comm_comments").select("id,parent_id,body,created_at,tg_id,profiles(first_name,last_name,display_name,username)").eq("post_id", p.id).order("created_at");
+      if (error) { box.innerHTML = `<p class="mute sm">${esc(error.message)} (run supabase_v25.sql)</p>`; return; }
+      box.innerHTML = (cs || []).map(c => `<div class="row between line" data-c="${c.id}" style="${c.parent_id ? "margin-left:22px;" : ""}gap:8px;flex-wrap:nowrap"><span style="min-width:0"><b>${esc(nm(c.profiles))}</b> <span class="mute sm">${ago(c.created_at)}</span><br>${esc(c.body)}</span><button class="btn dg xs cdl">Delete</button></div>`).join("") || '<p class="mute sm">No comments.</p>';
+      box.querySelectorAll("[data-c]").forEach(r => r.querySelector(".cdl").onclick = async () => { if (!confirm("Delete this comment (and its replies)?")) return; const { error: e2 } = await sb.from("comm_comments").delete().eq("id", r.dataset.c); e2 ? toast(e2.message) : (toast("Deleted"), d.querySelector(".cmb").onclick(), d.querySelector(".cmb").onclick()); });
+    };
     d.querySelectorAll(".lk").forEach(b => b.onclick = async () => { const m = fl[+b.dataset.i]; if (await lookEditor({ kind: "post", id: m.id, path: m.path, type: m.type, focus: m.focus_y, cover: m.cover_path })) loadUU(true); });
     d.querySelector(".usk").onchange = e => { e.target.checked ? uuSel.add(p.id) : uuSel.delete(p.id); drawUUSel(); };
     const rev = async (st, note) => { const { error } = await sb.rpc("admin_review_post", { p_id: p.id, p_status: st, p_note: note || null, p_title: d.querySelector(".t").value.trim() || null }); error ? toast(error.message) : (toast(st === "approved" ? "Approved" : st === "rejected" ? "Declined" : "Saved"), loadUU(true), badges()); };

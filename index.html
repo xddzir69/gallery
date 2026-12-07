@@ -684,6 +684,53 @@
   .mcc2 .m2s { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; } .mcc2 .m2s > div { padding: 9px 6px 8px; border-radius: 13px; text-align: center; background: rgba(0,0,0,.32); border: 1px solid rgba(240,221,166,.14); }
   .mcc2 .m2s b { display: block; font-family: var(--serif); font-weight: 500; font-size: 22px; color: #F6EBCB; font-variant-numeric: tabular-nums; } .mcc2 .m2s span { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: rgba(243,231,196,.6); }
   .mcc2 .cdrows { margin-top: 12px; }
+
+  /* =================== V25: premium classic, SOLID (flat colours, solid icons, solid borders) =================== */
+  :root { --hi: #E2C27A; --mid: #C9A24E; --lo: #A98536; --metal: #C9A24E; --onmetal: #16110A; }
+  :root[data-mode="dark"] { --bg: #09090b; --bg2: #101013; --card: #15151a; --card2: #1c1c22; --line: #2e2e36; --line2: #8f7536; --glass: #101013; --glow: transparent; --shadow: none; }
+  :root[data-mode="light"] { --bg: #f6f1e4; --bg2: #eee7d3; --card: #fffdf5; --card2: #f4eedc; --line: #d8cbac; --line2: #a98536; --glass: #f6f1e4; --glow: transparent; --shadow: none; }
+  body::before { display: none; }
+  header#top, nav, #sheet, #vsheet { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  header#top { background: var(--bg); border-bottom: 1px solid var(--line2); }
+  nav { background: var(--card); border: 1px solid var(--line2); box-shadow: none; }
+  nav button.on::before { box-shadow: none; } nav button.on .i { filter: none; stroke-width: 2.1; }
+  .brand svg, #splash svg, .land svg, .ag svg.lg { filter: none; }
+  .sec::after { background: var(--line2); height: 1px; }
+  .cc, .rail, .menu, .savedbox, .lcard, .xup, .taskc, .mp, .nf, .pop, .inv-mini, .daily, .prow, .invcard, .topic, #sheet, #vsheet { background: var(--card) !important; box-shadow: none !important; border: 1px solid var(--line2) !important; }
+  .xup, .taskc, .reflink { border-style: solid !important; }
+  .hbtn, .fab, .act, .search input, .field input, .field textarea { border-color: var(--line2); }
+  .hbtn { background: var(--card); } .act { box-shadow: inset 0 0 0 1px var(--line2); background: var(--card); }
+  .btn:not(.gh):not(.dg):not(.dgt) { background: var(--mid) !important; box-shadow: none !important; }
+  .btn.gh { box-shadow: inset 0 0 0 1px var(--line2); }
+  .taskc .ti, .xup .xi { box-shadow: none !important; background: var(--mid); }
+  .th { box-shadow: none; outline: 1px solid var(--line2); background: var(--card2); }
+  /* icons: solid (the closed shapes are filled), stronger lines, full fill when active */
+  .i { stroke-width: 1.9; }
+  symbol .a { fill-opacity: var(--ia, .6) !important; }
+  nav button.on .i, .act.on .i, .hbtn.on .i, .cmact.on .i, .bm.on .i { --ia: 1; }
+  /* explore: category slide row, task card, community media */
+  .crow { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin: 2px -16px 14px; padding: 2px 16px; -webkit-overflow-scrolling: touch; }
+  .crow::-webkit-scrollbar { display: none; }
+  .cchip { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 999px; background: var(--card); border: 1px solid var(--line2); font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .cchip .i { width: 15px; height: 15px; color: var(--gold); } .cchip:active { background: var(--mid); color: var(--onmetal); } .cchip:active .i { color: var(--onmetal); }
+  .xtask .taskc, .xtask .xup { margin-bottom: 14px; }
+  .cc .cmone, .cc .cxbig { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--card2); }
+  .cc .cmone > .th, .cc .cxbig > .th, .cc .cms > .th { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; outline: 0; }
+  .cc .cmm { display: grid; grid-template-columns: 1.8fr 1fr; gap: 3px; background: var(--card); }
+  .cc .cmside { display: grid; gap: 3px; min-height: 0; } .cc .cms { position: relative; min-height: 0; overflow: hidden; background: var(--card2); }
+  .cc .cms .more { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.62); color: #fff; font-weight: 800; font-size: 20px; pointer-events: none; z-index: 3; }
+  .cc .cms .pl, .cc .cmside .pl { transform: scale(.7); }
+  .acts .vw { margin-left: auto; box-shadow: none; background: transparent; } .acts .vw .i { width: 16px; height: 16px; }
+  /* comments sheet */
+  .cmx { max-height: 46vh; overflow-y: auto; text-align: left; margin: 4px -4px 10px; padding: 0 4px; }
+  .cmr { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); } .cmr.rp { margin-left: 38px; border-bottom: 0; padding: 6px 0; }
+  .cmr .av { flex: none; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--mid); color: var(--onmetal); font-weight: 800; font-size: 13px; } .cmr .av img { width: 100%; height: 100%; object-fit: cover; }
+  .cmr .cxb { flex: 1; min-width: 0; } .cmh { display: flex; gap: 8px; align-items: baseline; } .cmh b { font-size: 13px; } .cmh small { color: var(--mute); font-size: 11px; }
+  .cmt { font-size: 14px; margin: 2px 0 4px; word-break: break-word; } .cma { display: flex; gap: 14px; align-items: center; }
+  .cmact { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--mute); padding: 2px 0; } .cmact .i { width: 15px; height: 15px; } .cmact.on { color: var(--gold); } .cmact.dg { color: var(--danger); }
+  .cmin { display: flex; gap: 8px; align-items: center; } .cmin input { margin: 0 !important; flex: 1; } .cmin .btn { padding: 11px 14px; }
+  .cmrep { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--mute); padding: 6px 4px; } .cmrep button { color: var(--gold); font-weight: 700; }
+  .allbtn { background: var(--card) !important; box-shadow: none !important; border: 1px solid var(--line2) !important; color: var(--text) !important; }
 </style>
 </head>
 <body>
@@ -1167,12 +1214,28 @@ function tileHTML(m, i, src) {
 function actsHTML(m, i, src) {
   return `<button class="act ${m.my === 1 ? "on" : ""}" data-act="react" data-v="1" data-src="${src}" data-i="${i}">${ic("like")}${short(m.likes)}</button>
     <button class="act ${m.my === -1 ? "on" : ""}" data-act="react" data-v="-1" data-src="${src}" data-i="${i}">${ic("like", "flip")}${short(m.dislikes)}</button>
-    <button class="act heart ${favs.has(m.id) ? "on" : ""}" data-act="csave" data-id="${m.id}" data-src="${src}" data-i="${i}" aria-label="Save">${ic("heart")}</button>`;
+    <button class="act" data-act="comments" data-src="${src}" data-i="${i}" aria-label="Comments">${ic("chat")}${short(m.comments || 0)}</button>
+    <button class="act heart ${favs.has(m.id) ? "on" : ""}" data-act="csave" data-id="${m.id}" data-src="${src}" data-i="${i}" aria-label="Save">${ic("heart")}</button>
+    <span class="act vw">${ic("eye")}${short(m.views || 0)}</span>`;
 }
+/* a community post shows its pictures in their own shape: one picture as it is; two or more = the first one big on the left, the rest small on the right */
+function commMedia(m, i, src) {
+  const t = (m.thumbs || []).slice(0, 4), n = t.length, more = Math.max(0, (m.count || n) - 4), at = `data-act="open" data-src="${src}" data-i="${i}"`;
+  const tile = (x, k, extra = "") => `<div class="th" ${at} data-k="${k}" data-vid="${x.type === "video" ? 1 : ""}">${slidesHTML([x], false)}${x.type === "video" ? playHTML : ""}${extra}</div>`;
+  if (n <= 1) return `<div class="cmone" data-ar="1">${tile(t[0] || { type: "image", preview: null }, 0)}</div>`;
+  return `<div class="cmm"><div class="cmbig" data-ar="1">${tile(t[0], 0)}</div><div class="cmside" style="grid-template-rows:repeat(${n - 1},1fr)">${t.slice(1).map((x, k) => `<div class="cms">${tile(x, k + 1, k === n - 2 && more > 0 ? `<span class="more">+${more}</span>` : "")}</div>`).join("")}</div></div>`;
+}
+function fitBox(el) { // set the box to the real shape of its first picture or video
+  if (!el || !el.closest) return; const box = el.closest("[data-ar]"); if (!box) return;
+  const w = el.naturalWidth || el.videoWidth, h = el.naturalHeight || el.videoHeight; if (!w || !h || w < 4) return;
+  box.style.aspectRatio = String(Math.min(1.6, Math.max(.62, w / h))); box.removeAttribute("data-ar");
+}
+document.addEventListener("load", e => fitBox(e.target), true);
+document.addEventListener("loadedmetadata", e => fitBox(e.target), true);
 function commHTML(m, i, src) {
-  const th = thumbsOf(m), by = m.by || {};
+  const by = m.by || {};
   return `<div class="cc" data-src="${src}" data-i="${i}"><div class="cch"><span class="av">${by.avatar_url ? `<img src="${esc(by.avatar_url)}" alt="">` : esc(initial(by.name))}</span><b>${esc(by.name || "Member")}</b><small>${ago(m.created_at)}</small></div>
-    <div class="th" data-act="open" data-src="${src}" data-i="${i}" data-vid="${vidAttr(th)}">${slidesHTML(th, false)}${eyeHTML(th, false)}${playHTML}${m.count > 1 ? `<span class="abg">${ic("folder")}${m.count}</span>` : ""}</div>
+    ${commMedia(m, i, src)}
     <div class="ccf">${m.title ? `<b class="ct">${esc(m.title)}</b>` : ""}<div class="acts">${actsHTML(m, i, src)}</div></div></div>`;
 }
 const MPS = { pending: ["Pending review", "warn"], approved: ["Approved", "ok"], rejected: ["Declined", "bad"], private: ["Private", ""] };
@@ -1237,7 +1300,7 @@ ACT.copy = d => copyText(d.t);
 ACT.open = d => {
   const m = SRC[d.src]?.[+d.i]; if (!m) return; 
   if (m.kind === "album") return nav("album", { id: m.id, title: m.title });
-  if (m.kind === "post") return openPost(m.id);
+  if (m.kind === "post") return openPost(m.id, +d.k || 0);
   if (m.kind === "mypost") return openMyPost(m.id);
   if (m.locked) return nav("plans");
   const list = SRC[d.src].filter(x => x.kind === "media");
@@ -1252,6 +1315,35 @@ ACT.react = async d => {
     Object.assign(m, { likes: r.likes, dislikes: r.dislikes, my: r.my }); refreshActs(d.src, +d.i);
   } catch (e) { toast(e.message); }
 };
+ACT.comments = d => { const m = SRC[d.src]?.[+d.i]; if (m) openComments(m, d.src, +d.i); };
+async function openComments(m, src, i) {
+  let items = [], replyTo = null;
+  openSheet(`<div class="sheadr">Comments</div><div class="cmx" id="cmx"><p class="mute" style="padding:14px 0">Loading…</p></div><div class="cmrep" id="cmrep" hidden></div><div class="cmin"><input id="cmt" type="text" maxlength="500" placeholder="Write a comment" autocomplete="off"><button class="btn sm" id="cmgo" aria-label="Send">${ic("send")}</button></div>`);
+  const asc = (a, b) => new Date(a.created_at) - new Date(b.created_at);
+  const row = (c, rp) => `<div class="cmr ${rp ? "rp" : ""}" data-id="${c.id}"><span class="av">${c.by.avatar_url ? `<img src="${esc(c.by.avatar_url)}" alt="">` : esc(initial(c.by.name))}</span><div class="cxb"><div class="cmh"><b>${esc(c.by.name)}</b><small>${ago(c.created_at)}</small></div><div class="cmt pre">${esc(c.body)}</div>
+    <div class="cma"><button class="cmact ${c.my === 1 ? "on" : ""}" data-a="like">${ic("like")}${c.likes || ""}</button><button class="cmact ${c.my === -1 ? "on" : ""}" data-a="dis">${ic("like", "flip")}${c.dislikes || ""}</button><button class="cmact" data-a="reply">Reply</button>${c.mine ? `<button class="cmact dg" data-a="del" aria-label="Delete">${ic("trash")}</button>` : ""}</div></div></div>`;
+  const draw = () => {
+    const tops = items.filter(c => !c.parent_id).sort((a, b) => asc(b, a));
+    $("cmx").innerHTML = tops.map(c => row(c, false) + items.filter(r => r.parent_id === c.id).sort(asc).map(r => row(r, true)).join("")).join("") || '<p class="mute" style="padding:14px 0;text-align:center">No comments yet. Be the first.</p>';
+  };
+  const setReply = c => { replyTo = c; const el = $("cmrep"); el.hidden = !c; if (c) { el.innerHTML = `<span>Replying to <b>${esc(c.by.name)}</b></span><button id="cmx0">Cancel</button>`; $("cmx0").onclick = () => setReply(null); $("cmt").focus(); } };
+  try { items = (await api("comm_comments", { post_id: m.id })).items || []; draw(); } catch (e) { $("cmx").innerHTML = `<p class="mute" style="padding:14px 0">${esc(e.message)}</p>`; }
+  $("cmx").onclick = async e => {
+    const b = e.target.closest("[data-a]"); if (!b) return; const id = b.closest(".cmr").dataset.id, c = items.find(x => x.id === id); if (!c) return;
+    try {
+      if (b.dataset.a === "reply") return setReply(c);
+      if (b.dataset.a === "del") { if (!confirm("Delete this comment?")) return; await api("comm_comment_delete", { id }); items = items.filter(x => x.id !== id && x.parent_id !== id); m.comments = items.length; refreshActs(src, i); return draw(); }
+      const v = b.dataset.a === "like" ? 1 : -1, r = await api("comm_comment_react", { id, value: c.my === v ? 0 : v }); Object.assign(c, r); draw();
+    } catch (err) { toast(err.message); }
+  };
+  const send = async () => {
+    const t = $("cmt").value.trim(); if (!t) return; $("cmgo").disabled = true;
+    try { const r = await api("comm_comment_add", { post_id: m.id, body: t, parent_id: replyTo ? replyTo.id : null }); items.push(r.item); $("cmt").value = ""; setReply(null); m.comments = items.length; refreshActs(src, i); draw(); const bx = $("cmx"); if (bx) bx.scrollTop = 0; }
+    catch (err) { toast(err.message); }
+    $("cmgo").disabled = false;
+  };
+  $("cmgo").onclick = send; $("cmt").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); send(); } });
+}
 function refreshActs(src, i) { const m = SRC[src]?.[i]; document.querySelectorAll(`.cc[data-src="${src}"][data-i="${i}"] .acts`).forEach(a => a.innerHTML = actsHTML(m, i, src)); }
 ACT.menu = d => {
   const m = SRC[d.src]?.[+d.i]; if (!m) return; 
@@ -1333,9 +1425,13 @@ PAGES.explore = async function () {
   const run = () => {
     const box = $("xres"); if (!box) return;
     if (xq) return mountList(box, { src: "search", grid: "g2", fetch: (p, s) => api("list", { q: xq, sort: "new", page: p, size: s }), empty: "<b>No results</b>Try a different word." });
-    box.innerHTML = `<div class="xwrap" ${commOn ? "" : 'style="grid-template-columns:1fr"'}><div class="rail"><h4>Category</h4>${cats.length ? cats.map(c => `<button class="topic" data-act="topic" data-id="${c.id}" data-name="${esc(c.name)}">${ic("folder")}<b>${esc(c.name)}</b></button>`).join("") : '<span class="mute" style="font-size:12px;padding:4px">No topics yet</span>'}</div>
-      ${commOn ? `<div class="xcomm"><h4>Community</h4><button class="xup" data-act="go" data-r="space"><span class="xi">${ic("cloud")}</span><span class="xt"><b>Share your moments</b><small>Upload photos or videos</small></span>${ic("next")}</button><div id="cm"></div></div>` : ""}</div>`;
-    if (commOn) mountList($("cm"), { src: "comm", grid: "list", render: commHTML, fetch: (p, s) => api("comm_list", { page: p, size: s }), empty: "<b>Nothing shared yet</b>Member posts appear here after approval." });
+    box.innerHTML = `${cats.length ? `<div class="crow">${cats.map(c => `<button class="cchip" data-act="topic" data-id="${c.id}" data-name="${esc(c.name)}">${ic("folder")}<span>${esc(c.name)}</span></button>`).join("")}</div>` : ""}
+      ${commOn ? `<div class="xtask" id="xtask"></div><div class="xcomm"><div id="cm"></div></div>` : ""}`;
+    if (commOn) {
+      const upBtn = `<button class="xup" data-act="go" data-r="space"><span class="xi">${ic("cloud")}</span><span class="xt"><b>Share your moments</b><small>Upload photos or videos</small></span>${ic("next")}</button>`;
+      api("task_info").then(t => { const el = $("xtask"); if (el) el.innerHTML = t && t.on ? taskHTML(t) : upBtn; }).catch(() => { const el = $("xtask"); if (el) el.innerHTML = upBtn; });
+      mountList($("cm"), { src: "comm", grid: "list", render: commHTML, fetch: (p, s) => api("comm_list", { page: p, size: s }), empty: "<b>Nothing shared yet</b>Member posts appear here after approval." });
+    }
   };
   let st; $("xq").addEventListener("input", e => { clearTimeout(st); st = setTimeout(() => { xq = e.target.value.trim(); run(); }, 380); });
   run();
@@ -1349,11 +1445,11 @@ function applyBlur() {
   const st = document.documentElement.style;
   st.setProperty("--lb", px + "px"); st.setProperty("--lb4", (px * .6).toFixed(1) + "px"); st.setProperty("--lbs", (1 + px / 50).toFixed(2));
 }
-async function openPost(id) {
+async function openPost(id, start = 0) {
   try {
     const r = await api("comm_get", { id }), p = r.post;
     const list = r.files.map(f => ({ ...f, kind: "comm", title: p.title, created_at: p.created_at, by: p.by?.name, locked: false }));
-    if (list.length) openViewer(list, 0);
+    if (list.length) openViewer(list, Math.min(Math.max(0, start), list.length - 1));
   } catch (e) { toast(e.message); }
 }
 
