@@ -714,12 +714,16 @@
   .cchip { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 999px; background: var(--card); border: 1px solid var(--line2); font-size: 13px; font-weight: 600; white-space: nowrap; }
   .cchip .i { width: 15px; height: 15px; color: var(--gold); } .cchip:active { background: var(--mid); color: var(--onmetal); } .cchip:active .i { color: var(--onmetal); }
   .xtask .taskc, .xtask .xup { margin-bottom: 14px; }
-  .cc .cmone, .cc .cxbig { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--card2); }
-  .cc .cmone > .th, .cc .cxbig > .th, .cc .cms > .th { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; outline: 0; }
-  .cc .cmm { display: grid; grid-template-columns: 1.8fr 1fr; gap: 3px; background: var(--card); }
-  .cc .cmside { display: grid; gap: 3px; min-height: 0; } .cc .cms { position: relative; min-height: 0; overflow: hidden; background: var(--card2); }
-  .cc .cms .more { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.62); color: #fff; font-weight: 800; font-size: 20px; pointer-events: none; z-index: 3; }
-  .cc .cms .pl, .cc .cmside .pl { transform: scale(.7); }
+  .cc .cmz { position: relative; width: 100%; overflow: hidden; background: var(--card); }
+  .cmz .cz { position: absolute; box-sizing: border-box; border: 1.5px solid var(--card); overflow: hidden; background: var(--card2); cursor: pointer; }
+  .cmz .cz .th, .cmz .cz .ss, .cmz .cz .sl, .cmz .cz img, .cmz .cz video { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; aspect-ratio: auto !important; object-fit: cover; border-radius: 0 !important; outline: 0 !important; margin: 0; }
+  .cmz .cz .more { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.62); color: #fff; font-weight: 800; font-size: 22px; pointer-events: none; z-index: 3; }
+  .cmz .cz .pl { transform: scale(.75); }
+  .cdots { position: sticky; left: 0; z-index: 3; flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line2); box-shadow: -16px 0 0 var(--bg), 10px 0 0 var(--bg); }
+  .cdots .i { width: 18px; height: 18px; color: var(--gold); } .cdots:active { background: var(--mid); } .cdots:active .i { color: var(--onmetal); }
+  .crow { align-items: center; }
+  .catg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-height: 56vh; overflow-y: auto; margin: 8px 0; } .catg .cchip { justify-content: flex-start; }
+  .dnote { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--mute); text-align: center; }
   .acts .vw { margin-left: auto; box-shadow: none; background: transparent; } .acts .vw .i { width: 16px; height: 16px; }
   /* comments sheet */
   .cmx { max-height: 46vh; overflow-y: auto; text-align: left; margin: 4px -4px 10px; padding: 0 4px; }
@@ -1116,13 +1120,13 @@ setInterval(() => {
 }, 250);
 
 /* V21 view hits: collected and sent in one request every few seconds */
-const hitQ = { m: [], f: [], t: 0 };
+const hitQ = { m: [], f: [], p: [], t: 0 };
 function hitFlush() {
-  clearTimeout(hitQ.t); hitQ.t = 0; if (!hitQ.m.length && !hitQ.f.length) return;
-  api("views", { ids: hitQ.m.splice(0, 60), files: hitQ.f.splice(0, 60) }).catch(() => {});
-  if (hitQ.m.length || hitQ.f.length) hitQ.t = setTimeout(hitFlush, 1500);
+  clearTimeout(hitQ.t); hitQ.t = 0; if (!hitQ.m.length && !hitQ.f.length && !hitQ.p.length) return;
+  api("views", { ids: hitQ.m.splice(0, 60), files: hitQ.f.splice(0, 60), posts: hitQ.p.splice(0, 60) }).catch(() => {});
+  if (hitQ.m.length || hitQ.f.length || hitQ.p.length) hitQ.t = setTimeout(hitFlush, 1500);
 }
-function hit(id, file) { if (!id) return; (file ? hitQ.f : hitQ.m).push(String(id)); if (hitQ.m.length + hitQ.f.length >= 40) hitFlush(); else if (!hitQ.t) hitQ.t = setTimeout(hitFlush, 6000); }
+function hit(id, kind) { if (!id) return; (kind === "post" ? hitQ.p : kind ? hitQ.f : hitQ.m).push(String(id)); if (hitQ.m.length + hitQ.f.length + hitQ.p.length >= 40) hitFlush(); else if (!hitQ.t) hitQ.t = setTimeout(hitFlush, 6000); }
 document.addEventListener("visibilitychange", () => { if (document.hidden) hitFlush(); });
 window.addEventListener("pagehide", hitFlush);
 
@@ -1218,23 +1222,55 @@ function actsHTML(m, i, src) {
     <button class="act heart ${favs.has(m.id) ? "on" : ""}" data-act="csave" data-id="${m.id}" data-src="${src}" data-i="${i}" aria-label="Save">${ic("heart")}</button>
     <span class="act vw">${ic("eye")}${short(m.views || 0)}</span>`;
 }
-/* a community post shows its pictures in their own shape: one picture as it is; two or more = the first one big on the left, the rest small on the right */
+/* a community post shows ALL its pictures (up to 9) in a gap-free mosaic that keeps each picture's own shape:
+   the picture closest to a 4:5 portrait is the big one on the left, the next 1 to 3 pictures stack on its right at exactly the same height,
+   the rest sit in full-width rows below. No empty space, no "+2" tile unless there are more than 9. */
+const CMZ_MAX = 9;
 function commMedia(m, i, src) {
-  const t = (m.thumbs || []).slice(0, 4), n = t.length, more = Math.max(0, (m.count || n) - 4), at = `data-act="open" data-src="${src}" data-i="${i}"`;
-  const tile = (x, k, extra = "") => `<div class="th" ${at} data-k="${k}" data-vid="${x.type === "video" ? 1 : ""}">${slidesHTML([x], false)}${x.type === "video" ? playHTML : ""}${extra}</div>`;
-  if (n <= 1) return `<div class="cmone" data-ar="1">${tile(t[0] || { type: "image", preview: null }, 0)}</div>`;
-  return `<div class="cmm"><div class="cmbig" data-ar="1">${tile(t[0], 0)}</div><div class="cmside" style="grid-template-rows:repeat(${n - 1},1fr)">${t.slice(1).map((x, k) => `<div class="cms">${tile(x, k + 1, k === n - 2 && more > 0 ? `<span class="more">+${more}</span>` : "")}</div>`).join("")}</div></div>`;
+  const all = m.thumbs || [], t = all.slice(0, CMZ_MAX), more = Math.max(0, (m.count || all.length) - t.length), at = `data-act="open" data-src="${src}" data-i="${i}"`;
+  if (!t.length) t.push({ type: "image", preview: null });
+  return `<div class="cmz" style="aspect-ratio:4/5">${t.map((x, k) => `<div class="cz" ${at} data-k="${k}" data-vid="${x.type === "video" ? 1 : ""}"><div class="th">${slidesHTML([x], false)}</div>${x.type === "video" ? playHTML : ""}${k === t.length - 1 && more > 0 ? `<span class="more">+${more}</span>` : ""}</div>`).join("")}</div>`;
 }
-function fitBox(el) { // set the box to the real shape of its first picture or video
-  if (!el || !el.closest) return; const box = el.closest("[data-ar]"); if (!box) return;
-  const w = el.naturalWidth || el.videoWidth, h = el.naturalHeight || el.videoHeight; if (!w || !h || w < 4) return;
-  box.style.aspectRatio = String(Math.min(1.6, Math.max(.62, w / h))); box.removeAttribute("data-ar");
+function mosaic(rs0) { // rs0 = width / height of every picture; returns { H, rects } in units of the box width
+  const cl = r => Math.min(1.6, Math.max(.62, r || .8)), rs = rs0.map(cl), n = rs.length, rects = new Array(n);
+  const row = (idx, y) => { const h = 1 / idx.reduce((a, i) => a + rs[i], 0); let x = 0; idx.forEach(i => { const w = rs[i] * h; rects[i] = { x, y, w, h }; x += w; }); return h; };
+  if (n === 1) { rects[0] = { x: 0, y: 0, w: 1, h: 1 / rs[0] }; return { H: 1 / rs[0], rects }; }
+  if (n === 2) return { H: row([0, 1], 0), rects };
+  let lead = 0; rs.forEach((r, i) => { if (Math.abs(r - .8) < Math.abs(rs[lead] - .8) - .001) lead = i; }); // auto-detect the picture that suits the big slot
+  const order = [lead, ...rs.map((_, i) => i).filter(i => i !== lead)]; let best = null;
+  for (let k = 1; k <= Math.min(3, n - 1); k++) {
+    const col = order.slice(1, 1 + k), inv = col.reduce((a, i) => a + 1 / rs[i], 0), H = 1 / (rs[lead] + 1 / inv), lw = rs[lead] * H, score = Math.abs(H - 1.25) + (lw < .5 || lw > .7 ? 1 : 0);
+    if (!best || score < best.score) best = { k, H, lw, score, col };
+  }
+  rects[lead] = { x: 0, y: 0, w: best.lw, h: best.H }; let y = 0; const cw = 1 - best.lw;
+  best.col.forEach(i => { const h = cw / rs[i]; rects[i] = { x: best.lw, y, w: cw, h }; y += h; });
+  const rows = []; let cur = [], sum = 0, Y = best.H;
+  order.slice(1 + best.k).forEach(i => { cur.push(i); sum += rs[i]; if (sum * .42 >= 1) { rows.push(cur); cur = []; sum = 0; } });
+  if (cur.length) { if (rows.length && sum * .42 < .7) rows[rows.length - 1].push(...cur); else rows.push(cur); }
+  rows.forEach(r => { Y += row(r, Y); });
+  return { H: Y, rects };
 }
+function cmzFit(box) {
+  const tiles = [...box.querySelectorAll(".cz")]; if (!tiles.length) return;
+  const rs = tiles.map(t => { const el = t.querySelector("img.sl, img, video"), w = el && (el.naturalWidth || el.videoWidth), h = el && (el.naturalHeight || el.videoHeight); if (w > 8 && h > 8) t.dataset.r = w / h; return +t.dataset.r || .8; });
+  const { H, rects } = mosaic(rs); box.style.aspectRatio = `1 / ${H}`;
+  tiles.forEach((t, i) => { const r = rects[i]; t.style.cssText = `left:${r.x * 100}%;top:${r.y / H * 100}%;width:${r.w * 100}%;height:${r.h / H * 100}%`; });
+}
+const cmzQ = new Set(); let cmzRaf = 0;
+function cmzSoon(box) { cmzQ.add(box); if (!cmzRaf) cmzRaf = requestAnimationFrame(() => { cmzRaf = 0; cmzQ.forEach(cmzFit); cmzQ.clear(); }); }
+function fitBox(el) { const box = el && el.closest && el.closest(".cmz"); if (box) cmzSoon(box); }
 document.addEventListener("load", e => fitBox(e.target), true);
 document.addEventListener("loadedmetadata", e => fitBox(e.target), true);
+/* a community post counts one view each time it is seen on the screen (like a folder card): about 0.7 s at half visible */
+const postIO = new IntersectionObserver(en => en.forEach(x => { const el = x.target;
+  if (x.isIntersecting) { if (!el._seen && !el._t) el._t = setTimeout(() => { el._t = 0; if (el._seen) return; el._seen = true; postIO.unobserve(el); hit(el.dataset.pid, "post"); const sr = SRC[el.dataset.src], k = +el.dataset.i; if (sr && sr[k]) { sr[k].views = (sr[k].views || 0) + 1; refreshActs(el.dataset.src, k); } }, 700); }
+  else if (el._t) { clearTimeout(el._t); el._t = 0; } }), { threshold: .5 });
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType !== 1) return;
+  (n.matches?.(".cmz") ? [n] : [...n.querySelectorAll?.(".cmz") || []]).forEach(cmzFit);
+  (n.matches?.(".cc[data-pid]") ? [n] : [...n.querySelectorAll?.(".cc[data-pid]") || []]).forEach(c => postIO.observe(c)); }))).observe(document.body, { childList: true, subtree: true });
 function commHTML(m, i, src) {
   const by = m.by || {};
-  return `<div class="cc" data-src="${src}" data-i="${i}"><div class="cch"><span class="av">${by.avatar_url ? `<img src="${esc(by.avatar_url)}" alt="">` : esc(initial(by.name))}</span><b>${esc(by.name || "Member")}</b><small>${ago(m.created_at)}</small></div>
+  return `<div class="cc" data-pid="${m.id}" data-src="${src}" data-i="${i}"><div class="cch"><span class="av">${by.avatar_url ? `<img src="${esc(by.avatar_url)}" alt="">` : esc(initial(by.name))}</span><b>${esc(by.name || "Member")}</b><small>${ago(m.created_at)}</small></div>
     ${commMedia(m, i, src)}
     <div class="ccf">${m.title ? `<b class="ct">${esc(m.title)}</b>` : ""}<div class="acts">${actsHTML(m, i, src)}</div></div></div>`;
 }
@@ -1315,6 +1351,7 @@ ACT.react = async d => {
     Object.assign(m, { likes: r.likes, dislikes: r.dislikes, my: r.my }); refreshActs(d.src, +d.i);
   } catch (e) { toast(e.message); }
 };
+ACT.catmenu = () => openSheet(`<div class="sheadr">All categories</div><div class="catg">${cats.map(c => `<button class="cchip" data-act="topic" data-id="${c.id}" data-name="${esc(c.name)}">${ic("folder")}<span>${esc(c.name)}</span></button>`).join("")}</div>`);
 ACT.comments = d => { const m = SRC[d.src]?.[+d.i]; if (m) openComments(m, d.src, +d.i); };
 async function openComments(m, src, i) {
   let items = [], replyTo = null;
@@ -1425,7 +1462,7 @@ PAGES.explore = async function () {
   const run = () => {
     const box = $("xres"); if (!box) return;
     if (xq) return mountList(box, { src: "search", grid: "g2", fetch: (p, s) => api("list", { q: xq, sort: "new", page: p, size: s }), empty: "<b>No results</b>Try a different word." });
-    box.innerHTML = `${cats.length ? `<div class="crow">${cats.map(c => `<button class="cchip" data-act="topic" data-id="${c.id}" data-name="${esc(c.name)}">${ic("folder")}<span>${esc(c.name)}</span></button>`).join("")}</div>` : ""}
+    box.innerHTML = `${cats.length ? `<div class="crow"><button class="cdots" data-act="catmenu" aria-label="All categories">${ic("dots")}</button>${cats.map(c => `<button class="cchip" data-act="topic" data-id="${c.id}" data-name="${esc(c.name)}">${ic("folder")}<span>${esc(c.name)}</span></button>`).join("")}</div>` : ""}
       ${commOn ? `<div class="xtask" id="xtask"></div><div class="xcomm"><div id="cm"></div></div>` : ""}`;
     if (commOn) {
       const upBtn = `<button class="xup" data-act="go" data-r="space"><span class="xi">${ic("cloud")}</span><span class="xt"><b>Share your moments</b><small>Upload photos or videos</small></span>${ic("next")}</button>`;
@@ -1734,7 +1771,7 @@ PAGES.profile = async function () {
       ${me.tier !== "none" ? `<div class="mstrip ${tr}">${ic(me.tier === "lite" ? "gem" : "crown")}<span>${TIER[me.tier].full}</span>${until ? `<em>until ${new Date(until).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</em>` : ""}</div>` : `<button class="mstrip free" data-act="go" data-r="plans">${ic("crown")}<span>Free member</span><em>Get Premium</em></button>`}</div>
     <div id="dyp" style="margin-top:16px"></div><div id="ptk"></div>
     <button class="dashc" data-act="go" data-r="space"><div class="dh"><span class="dti">${ic("grid")}</span><div class="tb"><small>Dashboard</small><b>Your posts and uploads</b></div>${ic("next", "mute")}</div>
-      <div class="dst"><div><b id="dp1">-</b><span>Posts</span></div><div><b id="dp2">-</b><span>Views</span></div><div><b id="dp3">-</b><span>Likes</span></div><div><b id="dp4">-</b><span>Pending</span></div></div></button>
+      <div class="dst"><div><b id="dp1">-</b><span>Posts</span></div><div><b id="dp2">-</b><span>Views</span></div><div><b id="dp3">-</b><span>Likes</span></div><div><b id="dp4">-</b><span>Pending</span></div></div><div class="dnote">Views update every day at 12:00 AM</div></button>
     <button class="invcard" data-act="go" data-r="referral"><small>INVITE &amp; EARN</small><h3>Invite friends,<br>unlock Premium</h3><p>Reach 5, 10, 20 and 50 friends to earn Rose and Royal access.</p><span class="big">${me.ref_count || 0}</span><span class="go">${ic("next")}</span></button>
     <button class="savedbox" data-act="go" data-r="saved"><div class="sh"><b>Saved</b><em id="svc">${favs.size ? plural(favs.size, "item") : ""}</em></div><div class="pv4" id="pv4">${'<div class="s empty">' + ic("heart") + "</div>"}${'<div class="s empty">' + ic("heart") + "</div>"}${'<div class="s empty">' + ic("heart") + "</div>"}${'<div class="s empty">' + ic("heart") + "</div>"}</div></button>
     <div class="menu">${mi("edit", "Edit profile", "", "edit")}${mi("ticket", "Support", "chat with us", "tickets")}${mi("sliders", "Settings", "", "settings")}</div></div>`;
