@@ -685,10 +685,31 @@
   .mcc2 .m2s b { display: block; font-family: var(--serif); font-weight: 500; font-size: 22px; color: #F6EBCB; font-variant-numeric: tabular-nums; } .mcc2 .m2s span { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: rgba(243,231,196,.6); }
   .mcc2 .cdrows { margin-top: 12px; }
 
-  /* =================== V25: premium classic, SOLID (flat colours, solid icons, solid borders) =================== */
+  /* =================== V25: premium classic, SOLID (Theme 1: Noir & Gold) =================== */
   :root { --hi: #E2C27A; --mid: #C9A24E; --lo: #A98536; --metal: #C9A24E; --onmetal: #16110A; }
-  :root[data-mode="dark"] { --bg: #09090b; --bg2: #101013; --card: #15151a; --card2: #1c1c22; --line: #2e2e36; --line2: #8f7536; --glass: #101013; --glow: transparent; --shadow: none; }
-  :root[data-mode="light"] { --bg: #f6f1e4; --bg2: #eee7d3; --card: #fffdf5; --card2: #f4eedc; --line: #d8cbac; --line2: #a98536; --glass: #f6f1e4; --glow: transparent; --shadow: none; }
+  :root[data-mode="dark"] { --bg: #0B0B0D; --bg2: #101013; --card: #141418; --card2: #1B1B21; --line: #2E2E36; --line2: #8F7536; --text: #F6F2E9; --mute: #8F8C97; --gold: #C9A24E; --glass: #0B0B0D; --glow: transparent; --shadow: none; }
+  :root[data-mode="light"] { --bg: #F7F2E6; --bg2: #EFE8D6; --card: #FFFDF7; --card2: #F4EEDC; --line: #DDD0B0; --line2: #9C7A2E; --text: #1B1710; --mute: #76705F; --gold: #9C7A2E; --hi: #B08A3A; --mid: #9C7A2E; --lo: #7E6222; --metal: #9C7A2E; --onmetal: #FFF8E6; --glass: #F7F2E6; --glow: transparent; --shadow: none; }
+  /* ---- solid pass: dark ink panels stay dark in both modes but flat; tier cards solid ---- */
+  .adbn, .rhero, .box { background: #141418 !important; box-shadow: none !important; border: 1px solid var(--line2) !important; }
+  .adbn::before, .adbn::after, .rhero::before, .rhero::after, .box::before, .box::after, .adbn .art { display: none !important; }
+  .adbn b { background: none !important; -webkit-text-fill-color: currentColor !important; color: #F6F2E9 !important; }
+  .adbn .ai, .adbn .gm, .adbn .go, .m2b, span.gm, span.go { background: #C9A24E !important; box-shadow: none !important; color: #16110A !important; }
+  .adbn .bdg, .adbn .bdg.r, .adbn .bdg.g { box-shadow: none !important; }
+  .allbtn, .allbtn .at, .allbtn b { color: var(--text) !important; background: none; -webkit-text-fill-color: currentColor; }
+  .allbtn { background: var(--card) !important; }
+  .allbtn .ai { background: var(--mid) !important; color: var(--onmetal) !important; box-shadow: none !important; }
+  .tcard, .mcc2, .mstrip, .ring, .dashc, .nbar, .uphero { box-shadow: none !important; }
+  .mcc2, .dashc, .nbar, .uphero { background: var(--card) !important; border: 1px solid var(--line2) !important; }
+  .tcard { background: #141418 !important; border: 1px solid var(--line2) !important; } .tcard::before, .tcard::after { display: none !important; }
+  .tcard.t-lite, .mcc2.t-lite { border-color: var(--rose) !important; } .tcard.t-expensive, .mcc2.t-expensive { border-color: var(--gold) !important; }
+  .mstrip { border: 1px solid var(--rose) !important; } .mstrip.t-lite { background: #F6D5DB !important; color: #5A1F2B !important; } .mstrip.t-expensive { background: #EBDDB6 !important; color: #3A2C0B !important; }
+  :root[data-mode="dark"] .mstrip.t-lite { background: #3A1D24 !important; color: #F3B9C2 !important; } :root[data-mode="dark"] .mstrip.t-expensive { background: #3A2F14 !important; color: #E2C27A !important; }
+  .ring, .ring.t-lite, .ring.t-expensive { background: var(--card) !important; }
+  .pcv.big.empty { background: var(--card2) !important; }
+  .tier.r { background: #E58A98 !important; color: #2A0E14 !important; box-shadow: none !important; } .tier.g { background: var(--mid) !important; color: var(--onmetal) !important; box-shadow: none !important; }
+  .pill.g.badge, .th { box-shadow: none !important; }
+  nav button.on { background: transparent !important; }
+  nav button.on::before, nav button.on::after { box-shadow: none !important; }
   body::before { display: none; }
   header#top, nav, #sheet, #vsheet { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   header#top { background: var(--bg); border-bottom: 1px solid var(--line2); }
