@@ -685,6 +685,11 @@
         <label class="ck" style="margin-bottom:12px"><input type="checkbox" id="dyOn"> Daily reward is ON</label>
         <div class="cols"><label class="f"><span>Days in a row</span><input type="number" id="dyN" min="2" max="60"></label><label class="f"><span>Rose hours</span><input type="number" id="dyH" min="1" max="720"></label></div>
         <button class="btn" id="dySave">Save</button></div>
+      <div class="card"><h3>Auto views (Community posts)</h3>
+        <p class="sm mute" style="margin-bottom:10px">Every day each approved post gets a random number of extra views. They show to members only; the Dashboard still counts real views.</p>
+        <label class="ck" style="margin-bottom:12px"><input type="checkbox" id="avOn"> Auto views are ON</label>
+        <div class="cols"><label class="f"><span>At least (per post, per day)</span><input type="number" id="avMin" min="0" max="1000"></label><label class="f"><span>At most</span><input type="number" id="avMax" min="0" max="1000"></label></div>
+        <button class="btn" id="avSave">Save</button> <span class="sm mute">Needs supabase_v27.sql</span></div>
       <div class="card"><h3>File storage (Cloudflare R2)</h3><p class="sm mute" id="stInfo" style="margin-bottom:12px"></p>
         <div id="stUse" style="margin-bottom:14px"></div>
         <div class="row"><button class="btn gh" id="stTest">Test storage</button><button class="btn gh" id="stUseBtn">Refresh usage</button><button class="btn" id="stMove">Move old files to R2</button><button class="btn gh" id="stStop" hidden>Stop</button></div>
@@ -2203,13 +2208,14 @@ $("blSave").onclick = async () => {
 };
 async function loadSettings() {
   loadStorageInfo(); thCheck(); loadMaint();
-  const s = await getSettings(["maintenance", "user_upload_on", "user_file_max_mb", "user_folder_max_mb", "user_upload_premium_only", "popup_seconds", "community_on", "community_auto", "task_on", "task_posts", "task_hours", "task_title", "task_text", "premium_ads_on", "streak_on", "streak_days", "streak_hours", "ref_milestones", "ref_step", "ref_step_days", "ref_big_every", "ref_big_days", "spot_new_days", "spot_new_opens", "spot_new_max", "spot_pop_n"]);
+  const s = await getSettings(["maintenance", "user_upload_on", "user_file_max_mb", "user_folder_max_mb", "user_upload_premium_only", "popup_seconds", "community_on", "community_auto", "task_on", "task_posts", "task_hours", "task_title", "task_text", "premium_ads_on", "streak_on", "streak_days", "streak_hours", "auto_views_on", "auto_views_min", "auto_views_max", "ref_milestones", "ref_step", "ref_step_days", "ref_big_every", "ref_big_days", "spot_new_days", "spot_new_opens", "spot_new_max", "spot_pop_n"]);
   $("spDays").value = s.spot_new_days || 14; $("spOpens").value = s.spot_new_opens || 3; $("spMax").value = s.spot_new_max || 8; $("spPop").value = s.spot_pop_n || 5;
   $("setComm").checked = s.community_on !== "0"; $("setCommAuto").checked = s.community_auto === "1";
   $("setUp").checked = s.user_upload_on !== "0"; $("setUpPrem").value = ["lite", "expensive"].includes(s.user_upload_premium_only) ? s.user_upload_premium_only : "none";
   $("setFileMb").value = s.user_file_max_mb || "20"; $("setFolderMb").value = s.user_folder_max_mb || "50"; $("setPop").value = s.popup_seconds || "5";
   $("tkOn").checked = s.task_on === "1"; $("tkN").value = s.task_posts || "5"; $("tkH").value = s.task_hours || "24"; $("tkTitle").value = s.task_title || "Free Rose task";
   $("tkText").value = s.task_text || "Share 5 posts in Community. When 5 are approved you get Rose for 24 hours."; $("tkAds").checked = s.premium_ads_on !== "0";
+  $("avOn").checked = s.auto_views_on === "1"; $("avMin").value = s.auto_views_min || "10"; $("avMax").value = s.auto_views_max || "25";
   $("dyOn").checked = s.streak_on === "1"; $("dyN").value = s.streak_days || "7"; $("dyH").value = s.streak_hours || "24";
   let ms = []; try { ms = JSON.parse(s.ref_milestones || "[]"); } catch {} if (!ms.length) ms = [{ n: 5, tier: "lite", days: 3 }, { n: 10, tier: "lite", days: 7 }, { n: 20, tier: "lite", days: 10 }, { n: 50, tier: "expensive", days: 7 }];
   $("msRows").innerHTML = ms.map(msRow).join(""); msBind();
@@ -2227,6 +2233,11 @@ $("msSave").onclick = async () => {
   const { error } = await setSetting("ref_milestones", JSON.stringify(list)); toast(error ? error.message : "Saved. New rewards apply to future invites.");
 };
 $("setUpSave").onclick = async () => { const r = await Promise.all([setSetting("user_upload_on", $("setUp").checked ? "1" : "0"), setSetting("community_on", $("setComm").checked ? "1" : "0"), setSetting("community_auto", $("setCommAuto").checked ? "1" : "0"), setSetting("user_upload_premium_only", $("setUpPrem").value), setSetting("user_file_max_mb", Math.min(100, Math.max(1, num($("setFileMb").value) || 20))), setSetting("user_folder_max_mb", Math.min(500, Math.max(1, num($("setFolderMb").value) || 50))), setSetting("popup_seconds", Math.min(10, Math.max(2, num($("setPop").value) || 5)))]); toast(r.some(x => x.error) ? "Error saving" : "Saved"); };
+$("avSave").onclick = async () => {
+  const lo = Math.max(0, Math.min(1000, Math.round(num($("avMin").value)) || 10)), hi = Math.max(lo, Math.min(1000, Math.round(num($("avMax").value)) || 25));
+  const r = await Promise.all([setSetting("auto_views_on", $("avOn").checked ? "1" : "0"), setSetting("auto_views_min", lo), setSetting("auto_views_max", hi)]);
+  $("avMin").value = lo; $("avMax").value = hi; toast(r.some(x => x.error) ? "Error saving" : "Saved");
+};
 $("dySave").onclick = async () => {
   const r = await Promise.all([setSetting("streak_on", $("dyOn").checked ? "1" : "0"), setSetting("streak_days", Math.min(60, Math.max(2, Math.round(num($("dyN").value)) || 7))), setSetting("streak_hours", Math.min(720, Math.max(1, Math.round(num($("dyH").value)) || 24)))]);
   toast(r.some(x => x.error) ? "Error saving" : "Saved");

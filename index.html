@@ -76,11 +76,11 @@
   main { max-width: 1120px; margin: 0 auto; }
   .pad { padding: 18px 16px 0; }
   nav { position: fixed; z-index: 50; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom)); width: min(440px, calc(100% - 28px)); display: flex; padding: 7px; border-radius: 26px; border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(26px) saturate(1.5); -webkit-backdrop-filter: blur(26px) saturate(1.5); box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.05); }
-  nav button { position: relative; flex: 1; padding: 9px 0 6px; border-radius: 18px; color: var(--mute); font-size: 10px; font-weight: 600; letter-spacing: .05em; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: color .2s; }
+  nav button { position: relative; flex: 1; padding: 8px 0 5px; border-radius: 18px; color: var(--mute); font-size: 10.5px; font-weight: 700; letter-spacing: .03em; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: color .2s; }
   nav button.on { color: var(--gold); }
   nav button.on::before { content: ""; position: absolute; top: -8px; left: 50%; width: 24px; height: 3px; margin-left: -12px; border-radius: 0 0 5px 5px; background: var(--metal); box-shadow: 0 2px 16px var(--mid); }
   nav button.on .i { stroke-width: 2.1; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--mid) 55%, transparent)); }
-  nav button .i { width: 21px; height: 21px; }
+  nav button .i { width: 25px; height: 25px; }
   .fab { position: fixed; z-index: 45; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); width: 42px; height: 42px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); display: none; align-items: center; justify-content: center; box-shadow: var(--shadow); }
   .fab.show { display: flex; }
 
@@ -690,17 +690,19 @@
   :root[data-mode="dark"] { --bg: #0B0B0D; --bg2: #101013; --card: #141418; --card2: #1B1B21; --line: #2E2E36; --line2: #8F7536; --text: #F6F2E9; --mute: #8F8C97; --gold: #C9A24E; --glass: #0B0B0D; --glow: transparent; --shadow: none; }
   :root[data-mode="light"] { --bg: #F7F2E6; --bg2: #EFE8D6; --card: #FFFDF7; --card2: #F4EEDC; --line: #DDD0B0; --line2: #9C7A2E; --text: #1B1710; --mute: #76705F; --gold: #9C7A2E; --hi: #B08A3A; --mid: #9C7A2E; --lo: #7E6222; --metal: #9C7A2E; --onmetal: #FFF8E6; --glass: #F7F2E6; --glow: transparent; --shadow: none; }
   /* ---- solid pass: dark ink panels stay dark in both modes but flat; tier cards solid ---- */
-  .adbn, .rhero, .box { background: #141418 !important; box-shadow: none !important; border: 1px solid var(--line2) !important; }
+  .adbn, .rhero { background: var(--ink) !important; box-shadow: none !important; border: 1px solid var(--line2) !important; }
+  .box { background: var(--card) !important; box-shadow: none !important; border: 1px solid var(--line2) !important; }
   .adbn::before, .adbn::after, .rhero::before, .rhero::after, .box::before, .box::after, .adbn .art { display: none !important; }
   .adbn b { background: none !important; -webkit-text-fill-color: currentColor !important; color: #F6F2E9 !important; }
-  .adbn .ai, .adbn .gm, .adbn .go, .m2b, span.gm, span.go { background: #C9A24E !important; box-shadow: none !important; color: #16110A !important; }
+  .adbn .ai, .adbn .gm, .adbn .go, .m2b, span.gm, span.go { background: var(--inkacc) !important; box-shadow: none !important; color: var(--inkon) !important; }
   .adbn .bdg, .adbn .bdg.r, .adbn .bdg.g { box-shadow: none !important; }
   .allbtn, .allbtn .at, .allbtn b { color: var(--text) !important; background: none; -webkit-text-fill-color: currentColor; }
   .allbtn { background: var(--card) !important; }
   .allbtn .ai { background: var(--mid) !important; color: var(--onmetal) !important; box-shadow: none !important; }
   .tcard, .mcc2, .mstrip, .ring, .dashc, .nbar, .uphero { box-shadow: none !important; }
-  .mcc2, .dashc, .nbar, .uphero { background: var(--card) !important; border: 1px solid var(--line2) !important; }
-  .tcard { background: #141418 !important; border: 1px solid var(--line2) !important; } .tcard::before, .tcard::after { display: none !important; }
+  .dashc, .nbar, .uphero { background: var(--card) !important; border: 1px solid var(--line2) !important; }
+  .mcc2 { background: var(--ink) !important; border: 1px solid var(--line2) !important; } .mcc2::before, .mcc2::after { display: none !important; }
+  .tcard { background: var(--ink) !important; border: 1px solid var(--line2) !important; } .tcard::before, .tcard::after { display: none !important; }
   .tcard.t-lite, .mcc2.t-lite { border-color: var(--rose) !important; } .tcard.t-expensive, .mcc2.t-expensive { border-color: var(--gold) !important; }
   .mstrip { border: 1px solid var(--rose) !important; } .mstrip.t-lite { background: #F6D5DB !important; color: #5A1F2B !important; } .mstrip.t-expensive { background: #EBDDB6 !important; color: #3A2C0B !important; }
   :root[data-mode="dark"] .mstrip.t-lite { background: #3A1D24 !important; color: #F3B9C2 !important; } :root[data-mode="dark"] .mstrip.t-expensive { background: #3A2F14 !important; color: #E2C27A !important; }
@@ -710,6 +712,65 @@
   .pill.g.badge, .th { box-shadow: none !important; }
   nav button.on { background: transparent !important; }
   nav button.on::before, nav button.on::after { box-shadow: none !important; }
+  /* =================== V27 themes: Ivory (gold, default) + Light White + Ash + Off White, each in Dark and Light =================== */
+  :root { --ink: #141418; --inkacc: #C9A24E; --inkon: #16110A; --glowc: transparent; }
+  :root[data-theme="white"][data-mode="dark"] { --bg: #0C0F16; --bg2: #11151E; --card: #151A25; --card2: #1C2230; --line: #263044; --line2: #3E5B99; --text: #EEF2FA; --mute: #8B95AB; --hi: #9DBFFF; --mid: #6EA0FF; --lo: #4A7FE0; --gold: #6EA0FF; --metal: #6EA0FF; --onmetal: #08101F; --glass: #0C0F16; --glow: rgba(110,160,255,.20); --glowc: rgba(110,160,255,.38); --ink: #0E1320; --inkacc: #6EA0FF; --inkon: #08101F; }
+  :root[data-theme="white"][data-mode="light"] { --bg: #F4F6FA; --bg2: #EAEEF5; --card: #FFFFFF; --card2: #F1F4FA; --line: #DDE3EE; --line2: #9DB3E0; --text: #0F1626; --mute: #667089; --hi: #5B8CF0; --mid: #2F6BDB; --lo: #1F4FB0; --gold: #2F6BDB; --metal: #2F6BDB; --onmetal: #FFFFFF; --glass: #F4F6FA; --glow: rgba(47,107,219,.13); --glowc: rgba(47,107,219,.30); --ink: #0F1626; --inkacc: #6EA0FF; --inkon: #08101F; }
+  :root[data-theme="ash"][data-mode="dark"] { --bg: #101113; --bg2: #15171A; --card: #1A1D21; --card2: #22262B; --line: #2D3239; --line2: #5E6B78; --text: #ECEEF0; --mute: #8E95A0; --hi: #A6DADF; --mid: #7CC4CB; --lo: #55A3AB; --gold: #7CC4CB; --metal: #7CC4CB; --onmetal: #0A1315; --glass: #101113; --glow: rgba(124,196,203,.16); --glowc: rgba(124,196,203,.32); --ink: #14171A; --inkacc: #7CC4CB; --inkon: #0A1315; }
+  :root[data-theme="ash"][data-mode="light"] { --bg: #EDEEF0; --bg2: #E3E5E8; --card: #F8F8F9; --card2: #EFF0F2; --line: #CDD0D6; --line2: #8A93A3; --text: #1A1D23; --mute: #5F6673; --hi: #6AA9B0; --mid: #3F7F86; --lo: #2E6269; --gold: #3F7F86; --metal: #3F7F86; --onmetal: #FFFFFF; --glass: #EDEEF0; --glow: rgba(63,127,134,.12); --glowc: rgba(63,127,134,.28); --ink: #1A1D23; --inkacc: #7CC4CB; --inkon: #0A1315; }
+  :root[data-theme="offwhite"][data-mode="dark"] { --bg: #131110; --bg2: #181615; --card: #1D1A18; --card2: #26221F; --line: #342F2B; --line2: #7A5A4E; --text: #F3EEE7; --mute: #A09A90; --hi: #F0AB92; --mid: #E08A6D; --lo: #C4694B; --gold: #E08A6D; --metal: #E08A6D; --onmetal: #1A0D08; --glass: #131110; --glow: rgba(224,138,109,.17); --glowc: rgba(224,138,109,.34); --ink: #181514; --inkacc: #E08A6D; --inkon: #1A0D08; }
+  :root[data-theme="offwhite"][data-mode="light"] { --bg: #F3EFE8; --bg2: #EAE5DB; --card: #FBF9F5; --card2: #F1ECE3; --line: #DAD3C5; --line2: #B58A78; --text: #26231D; --mute: #756F63; --hi: #D2745A; --mid: #B4543A; --lo: #8E3C27; --gold: #B4543A; --metal: #B4543A; --onmetal: #FFF6F1; --glass: #F3EFE8; --glow: rgba(180,84,58,.12); --glowc: rgba(180,84,58,.28); --ink: #26231D; --inkacc: #E08A6D; --inkon: #1A0D08; }
+  /* the three colour themes have a soft glow; Ivory stays flat gold */
+  :root:not([data-theme="ivory"]) body::before { display: block; }
+  :root:not([data-theme="ivory"]) .cc, :root:not([data-theme="ivory"]) .menu, :root:not([data-theme="ivory"]) .taskc, :root:not([data-theme="ivory"]) .fcard .th, :root:not([data-theme="ivory"]) .tile .th, :root:not([data-theme="ivory"]) .mcc2, :root:not([data-theme="ivory"]) .dashc { box-shadow: 0 14px 34px -20px var(--glowc) !important; }
+  :root:not([data-theme="ivory"]) .btn:not(.gh):not(.dg):not(.dgt) { box-shadow: 0 10px 26px -12px var(--glowc) !important; }
+  :root:not([data-theme="ivory"]) nav button.on .i { filter: drop-shadow(0 0 7px var(--glowc)); }
+  :root:not([data-theme="ivory"]) nav { box-shadow: 0 18px 40px -22px var(--glowc); }
+  /* settings: theme tiles + original-size cards */
+  .thg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 0 6px; }
+  .tht { border: 1px solid var(--line); border-radius: 16px; padding: 10px; text-align: left; background: var(--card2); }
+  .tht.on { border: 2px solid var(--gold); padding: 9px; } .tht b { display: block; font-size: 13.5px; margin-top: 8px; } .tht small { color: var(--mute); font-size: 11.5px; }
+  .thsw { display: flex; height: 38px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); } .thsw i { flex: 1; }
+  body.orig .fcard .th, body.orig .tile .th { aspect-ratio: auto; min-height: 90px; }
+  body.orig .feedbox.g2, body.orig .g2 { align-items: start; }
+  /* =================== V27 new looks: X / Facebook style Profile, Invite page, Plans page =================== */
+  .xp { background: var(--card); border: 1px solid var(--line2); border-radius: 22px; overflow: hidden; margin-bottom: 14px; }
+  .xcover { height: 120px; background: var(--card2) center/cover no-repeat; background-image: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--mid) 14%, transparent) 14px 16px), linear-gradient(135deg, color-mix(in srgb, var(--mid) 38%, var(--card2)), var(--card2)); }
+  .xrow { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 16px; margin-top: -42px; }
+  .xav { position: relative; width: 88px; height: 88px; border-radius: 50%; border: 4px solid var(--card); background: var(--mid); color: var(--onmetal); display: grid; place-items: center; font: 700 34px var(--serif); overflow: hidden; flex: none; }
+  .xav img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .xact { display: flex; gap: 8px; align-items: center; padding-bottom: 6px; }
+  .xname { padding: 10px 16px 0; font-family: var(--serif); font-size: 23px; font-weight: 700; display: flex; align-items: center; gap: 8px; line-height: 1.2; }
+  .xbadge { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--mid); color: var(--onmetal); } .xbadge .i { width: 13px; height: 13px; } .xbadge.t-lite { background: var(--rose); color: #2A0E14; }
+  .xmeta { padding: 5px 16px 0; color: var(--mute); font-size: 13px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; } .xmeta .i { width: 14px; height: 14px; }
+  .xplan { padding: 4px 16px 0; } .xplan .mstrip { margin-top: 8px; }
+  .xstats { display: flex; margin-top: 14px; border-top: 1px solid var(--line); } .xstats > * { flex: 1; text-align: center; padding: 12px 4px 10px; }
+  .xstats b { display: block; font-size: 18px; font-weight: 800; } .xstats span { font-size: 11.5px; color: var(--mute); }
+  .xp .dnote { margin: 0; padding: 8px 12px; border-top: 1px solid var(--line); }
+  .xtabs { display: flex; margin: 0 -16px 14px; border-bottom: 1px solid var(--line); } .xtabs button { flex: 1; padding: 13px 0; font-size: 14px; font-weight: 700; color: var(--mute); position: relative; }
+  .xtabs button.on { color: var(--text); } .xtabs button.on::after { content: ""; position: absolute; left: 28%; right: 28%; bottom: -1px; height: 3px; border-radius: 3px; background: var(--mid); }
+  .xmore { display: grid; gap: 12px; } .xmore .menu { margin: 0; } .xmore .dashc, .xmore .invcard, .xmore .savedbox { margin: 0; }
+  /* invite page */
+  .rv { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px; border-radius: 22px; background: var(--card); border: 1px solid var(--line2); margin-bottom: 14px; }
+  .rv small { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); } .rv .big { display: block; font-family: var(--serif); font-size: 54px; line-height: 1.05; font-weight: 700; }
+  .rv p { color: var(--mute); font-size: 13px; margin-top: 4px; max-width: 190px; }
+  .rring { position: relative; width: 96px; height: 96px; flex: none; } .rring svg { width: 100%; height: 100%; transform: rotate(-90deg); } .rring circle { fill: none; stroke-width: 8; } .rring .bg { stroke: var(--line); } .rring .fg { stroke: var(--mid); stroke-linecap: round; }
+  .rring div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; } .rring b { font-size: 17px; } .rring span { font-size: 10.5px; color: var(--mute); }
+  .rshare { background: var(--card); border: 1px solid var(--line2); border-radius: 22px; padding: 14px; margin-bottom: 8px; } .rshare .reflink { margin: 12px 0; }
+  .rshare .btns { display: flex; gap: 8px; } .rshare .btns .btn { flex: 1; }
+  .tl { position: relative; padding-left: 6px; } .tli { position: relative; display: flex; gap: 14px; padding: 0 0 18px; } .tli::before { content: ""; position: absolute; left: 17px; top: 36px; bottom: 0; width: 2px; background: var(--line); } .tli:last-child::before { display: none; }
+  .tli .dot { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: var(--card2); border: 2px solid var(--line2); color: var(--mute); position: relative; z-index: 1; } .tli .dot .i { width: 16px; height: 16px; }
+  .tli.got .dot { background: var(--mid); border-color: var(--mid); color: var(--onmetal); } .tli.got::before { background: var(--mid); }
+  .tli .tlb { flex: 1; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 11px 13px; } .tli .tlb b { display: block; font-size: 14.5px; } .tli .tlb > span { color: var(--mute); font-size: 12.5px; display: block; margin-top: 2px; }
+  .tli.got .tlb { border-color: var(--line2); }
+  .invl { display: flex; gap: 12px; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: none; } .invl::-webkit-scrollbar { display: none; } .invl > div { flex: none; width: 62px; text-align: center; font-size: 11.5px; } .invl .av { width: 50px; height: 50px; margin: 0 auto 5px; font-size: 18px; } .invl span.n { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* plans page */
+  .pcar { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px 16px; padding: 4px 16px 8px; scrollbar-width: none; } .pcar::-webkit-scrollbar { display: none; }
+  .pc2 { flex: 0 0 84%; scroll-snap-align: center; position: relative; border-radius: 24px; padding: 20px 18px 18px; background: var(--card); border: 2px solid var(--line2); }
+  .pc2.rose { border-color: var(--rose); } .pc2 .pbadge { position: absolute; right: 14px; top: 14px; } .pc2 .pico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--mid); color: var(--onmetal); } .pc2.rose .pico { background: var(--rose); color: #2A0E14; } .pc2 .pico .i { width: 27px; height: 27px; }
+  .pc2 h3 { font-family: var(--serif); font-size: 26px; margin: 12px 0 2px; } .pc2 .sub { color: var(--mute); font-size: 13.5px; }
+  .pc2 ul { list-style: none; margin: 14px 0; display: grid; gap: 9px; } .pc2 li { display: flex; gap: 9px; align-items: flex-start; font-size: 14px; } .pc2 li .i { width: 17px; height: 17px; color: var(--gold); flex: none; margin-top: 2px; } .pc2.rose li .i { color: var(--rose); }
+  .pc2 .tdur { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; } .pc2 .tdur span { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line2); font-size: 12px; font-weight: 700; }
   body::before { display: none; }
   header#top, nav, #sheet, #vsheet { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   header#top { background: var(--bg); border-bottom: 1px solid var(--line2); }
@@ -735,14 +796,20 @@
   .cchip { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 999px; background: var(--card); border: 1px solid var(--line2); font-size: 13px; font-weight: 600; white-space: nowrap; }
   .cchip .i { width: 15px; height: 15px; color: var(--gold); } .cchip:active { background: var(--mid); color: var(--onmetal); } .cchip:active .i { color: var(--onmetal); }
   .xtask .taskc, .xtask .xup { margin-bottom: 14px; }
+  .taskc.tc2 { padding: 12px 14px; gap: 14px; } .taskc.tc2 .ti { width: 46px; height: 46px; border-radius: 14px; } .taskc.tc2 .ti .i { width: 23px; height: 23px; }
+  .taskc.tc2 .tb { min-width: 0; } .taskc.tc2 b { display: block; font-size: 14px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .taskc.tc2 .tp { display: block; margin-top: 3px; font-size: 12px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vbadge { position: absolute; left: 6px; top: 6px; z-index: 4; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 6px; border-radius: 999px; background: rgba(0,0,0,.72); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .08em; } .vbadge .i { width: 13px; height: 13px; }
+  .cch .by { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left; } .cch .by b { font-size: 14px; } .cch .av { flex: none; }
+  .cmsort { display: flex; gap: 6px; margin: 2px 0 8px; } .cmsort button { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--mute); border: 1px solid var(--line); } .cmsort button.on { background: var(--mid); color: var(--onmetal); border-color: var(--mid); }
   .cc .cmz { position: relative; width: 100%; overflow: hidden; background: var(--card); }
   .cmz .cz { position: absolute; box-sizing: border-box; border: 1.5px solid var(--card); overflow: hidden; background: var(--card2); cursor: pointer; }
   .cmz .cz .th, .cmz .cz .ss, .cmz .cz .sl, .cmz .cz img, .cmz .cz video { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; aspect-ratio: auto !important; object-fit: cover; border-radius: 0 !important; outline: 0 !important; margin: 0; }
   .cmz .cz .more { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.62); color: #fff; font-weight: 800; font-size: 22px; pointer-events: none; z-index: 3; }
   .cmz .cz .pl { transform: scale(.75); }
-  .cdots { position: sticky; left: 0; z-index: 3; flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line2); box-shadow: -16px 0 0 var(--bg), 10px 0 0 var(--bg); }
-  .cdots .i { width: 18px; height: 18px; color: var(--gold); } .cdots:active { background: var(--mid); } .cdots:active .i { color: var(--onmetal); }
-  .crow { align-items: center; }
+  .cwrap { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; }
+  .calls { flex: none; height: 40px; padding: 0 14px 0 11px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; background: var(--mid); color: var(--onmetal); font-size: 12.5px; font-weight: 800; letter-spacing: .08em; border: 1px solid var(--line2); }
+  .calls .i { width: 18px; height: 18px; }
+  .cwrap .crow { flex: 1; min-width: 0; margin: 0; padding: 2px 0; }
   .catg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-height: 56vh; overflow-y: auto; margin: 8px 0; } .catg .cchip { justify-content: flex-start; }
   .dnote { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--mute); text-align: center; }
   .acts .vw { margin-left: auto; box-shadow: none; background: transparent; } .acts .vw .i { width: 16px; height: 16px; }
@@ -772,11 +839,11 @@
     <path d="M32 9l19 23-19 23L13 32z" fill="none" stroke="url(#mg)" stroke-width="2.4" stroke-linejoin="round"/>
     <path d="M25.5 40.5L32 24l6.5 16.5M28 35.5h8" fill="none" stroke="url(#mg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path class="a" d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.5 21v-5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path class="a" d="M5.5 10.5V20h13v-9.5L12 5z"/><path d="M2.8 11.6L12 3.8l9.2 7.8"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.2h4V20"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect class="a" x="4" y="4" width="7" height="7" rx="2"/><rect class="a" x="13" y="13" width="7" height="7" rx="2"/><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
   <symbol id="i-crown" viewBox="0 0 24 24"><path class="a" d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M6.2 16h11.6"/><circle class="f" cx="3" cy="8" r="1.2"/><circle class="f" cx="12" cy="5" r="1.2"/><circle class="f" cx="21" cy="8" r="1.2"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path class="a" d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle class="a" cx="12" cy="8" r="4"/><path class="a" d="M4 21a8 8 0 0 1 16 0z"/><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle class="a" cx="12" cy="8" r="4.2"/><path class="a" d="M3.8 21c0-4.6 3.7-7.2 8.2-7.2s8.2 2.6 8.2 7.2z"/><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c0-4.6 3.7-7.2 8.2-7.2s8.2 2.6 8.2 7.2"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path class="a" d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect class="a" x="5" y="11" width="14" height="10" rx="3"/><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle class="f" cx="12" cy="16" r="1.4"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle class="a" cx="11" cy="11" r="7"/><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
@@ -793,7 +860,7 @@
   <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l5 5L20 7"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path class="a" d="M3 6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H9l-4 3v-3a3 3 0 0 1-2-3z"/><path d="M3 6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H9l-4 3v-3a3 3 0 0 1-2-3z"/><path d="M19 9h0a2 2 0 0 1 2 2v6l-3-2h-5a2 2 0 0 1-2-1.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path class="a" d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H10l-5 3.6v-3.6H4A1.5 1.5 0 0 1 2.5 16V6A1.5 1.5 0 0 1 4 4.5z"/><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H10l-5 3.6v-3.6H4A1.5 1.5 0 0 1 2.5 16V6A1.5 1.5 0 0 1 4 4.5z"/><circle class="f" cx="8" cy="11" r="1.1"/><circle class="f" cx="12" cy="11" r="1.1"/><circle class="f" cx="16" cy="11" r="1.1"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
@@ -809,6 +876,9 @@
   <symbol id="i-info" viewBox="0 0 24 24"><circle class="a" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle class="f" cx="12" cy="7.6" r="1.1"/></symbol>
   <symbol id="i-cam" viewBox="0 0 24 24"><path class="a" d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></symbol>
   <symbol id="i-like" viewBox="0 0 24 24"><path class="a" d="M7 11v9H4v-9z"/><path d="M7 11v9H4v-9zM7 11l4-8c1.6 0 2.6 1.1 2.3 2.7L12.8 9H19a2 2 0 0 1 2 2.4l-1.2 6A2 2 0 0 1 17.8 19H7"/></symbol>
+  <symbol id="i-feed" viewBox="0 0 24 24"><rect class="a" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><rect class="a" x="7" y="7" width="10" height="5.5" rx="1.2"/><rect x="7" y="7" width="10" height="5.5" rx="1.2"/><path d="M7 15.5h10M7 18h6"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path class="a" d="M6.5 3.5h11l4 5.5L12 21 2.5 9z"/><path d="M6.5 3.5h11l4 5.5L12 21 2.5 9z"/><path d="M2.5 9h19M9 3.5L12 9l3-5.5M12 9v12"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect class="a" x="2.5" y="6" width="13" height="12" rx="2.5"/><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path class="a" d="M15.5 10.5L21.5 7v10l-6-3.5z"/><path d="M15.5 10.5L21.5 7v10l-6-3.5z"/></symbol>
   <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle class="a" cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></symbol>
@@ -907,16 +977,16 @@ function cdParts(until) {
 const activeUntil = k => { const u = me?.[k + "_until"]; return u && new Date(u).getTime() > nowMs() ? u : null; };
 
 /* ---------- theme / prefs (Auto, Ivory, Dark) ---------- */
-const prefs = { mode: LS.get("gv_mode", "auto") };
+const prefs = { mode: LS.get("gv_mode", "dark"), theme: LS.get("gv_theme", "ivory"), orig: LS.get("gv_orig", "0") }; // new members: Ivory theme in Dark mode
 if (!["auto", "light", "dark"].includes(prefs.mode)) prefs.mode = "auto";
-const savePrefs = () => { LS.set("gv_mode", prefs.mode); };
+const savePrefs = () => { LS.set("gv_mode", prefs.mode); LS.set("gv_theme", prefs.theme); LS.set("gv_orig", prefs.orig); };
 function resolvedMode() {
   if (prefs.mode !== "auto") return prefs.mode;
   if (tg?.colorScheme) return tg.colorScheme === "light" ? "light" : "dark";
   return matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 function applyTheme() {
-  document.documentElement.dataset.mode = resolvedMode();
+  document.documentElement.dataset.mode = resolvedMode(); document.documentElement.dataset.theme = prefs.theme || "ivory"; document.body.classList.toggle("orig", prefs.orig === "1");
   try { const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(); tg?.setHeaderColor?.(bg); tg?.setBackgroundColor?.(bg); tg?.setBottomBarColor?.(bg); } catch {}
   if ($("themeBtn")) $("themeBtn").innerHTML = ic(resolvedMode() === "dark" ? "sun" : "moon");
 }
@@ -935,10 +1005,10 @@ const goodNet = () => {
   if (c) { if (c.saveData) return false; if (c.effectiveType && c.effectiveType !== "4g") return false; if (c.downlink && c.downlink < 3) return false; if (c.rtt && c.rtt > 400) return false; return true; }
   return NET.ms !== null && NET.ms < 800; // no Network API (iPhone): judge by how fast the app's own requests were
 };
-async function api(action, data = {}) {
+async function api(action, data = {}, opts = {}) {
   const t0 = performance.now();
   const r = await fetch(`${C.SUPABASE_URL}/functions/v1/api`, {
-    method: "POST", headers: { "Content-Type": "application/json" },
+    method: "POST", headers: { "Content-Type": "application/json" }, keepalive: !!opts.keepalive,
     body: JSON.stringify({ initData: tg?.initData || "", webAuth, start: refParam ? "ref_" + refParam : "", action, ...data }),
   });
   const j = await r.json().catch(() => ({ error: "Could not read the server response" }));
@@ -955,7 +1025,7 @@ let me = null, cats = [], plans = [], settings = {}, unread = 0, favs = new Set(
 const SRC = {};
 const stack = [{ r: "home", p: {} }];
 const TABS = ["home", "explore", "chat", "premium", "profile"];
-const TITLES = { edit: "Edit profile", saved: "Saved", plans: "Premium plans", referral: "Invite and earn", tickets: "Support", ticket: "Support chat", ticketnew: "New message", settings: "Settings", notifs: "Notifications", album: "Folder", allfolders: "All Folders", space: "Dashboard", topic: "Topic" };
+const TITLES = { edit: "Edit profile", saved: "Saved", plans: "Premium plans", referral: "Invite and earn", tickets: "Support", ticket: "Support chat", ticketnew: "New message", settings: "Settings", notifs: "Notifications", album: "Folder", allfolders: "All Folders", uprof: "Profile", space: "Dashboard", topic: "Topic" };
 let timers = [], observers = [], viewIO = null;
 const viewed = new Set(); // files already counted as seen in this session
 const nameOf = p => p.display_name || [p.first_name, p.last_name].filter(Boolean).join(" ") || "User";
@@ -1003,8 +1073,19 @@ let mirrorHb = 0; // while the viewer is open, send the live mirror snapshot mor
 function mirrorTick() { clearInterval(mirrorHb); if ($("viewer").classList.contains("open")) mirrorHb = setInterval(() => { if (!document.hidden) pingScreen(false); }, 4000); }
 
 /* ---------- router ---------- */
-function nav(r, p = {}) { if (TABS.includes(r)) stack.length = 0; stack.push({ r, p }); render(); }
-function back() { if (stack.length > 1) { stack.pop(); render(); } }
+const tabHist = ["home"]; let lastBackAt = 0;
+function nav(r, p = {}, noHist) {
+  if (TABS.includes(r)) { stack.length = 0; if (!noHist && tabHist[tabHist.length - 1] !== r) { tabHist.push(r); if (tabHist.length > 30) tabHist.shift(); } }
+  stack.push({ r, p }); render();
+}
+/* Back: closes an open sheet / viewer first, then goes to the previous page, then the previous tab, down to Home.
+   On Home the first Back says "Press back again to exit"; a second Back within 2 s closes the app. */
+function back() {
+  if (stack.length > 1) { stack.pop(); render(); return; }
+  if (tabHist.length > 1) { tabHist.pop(); nav(tabHist[tabHist.length - 1], {}, true); return; }
+  if (Date.now() - lastBackAt < 2000) { try { hitFlush(true); } catch {} if (tg?.close) tg.close(); return; }
+  lastBackAt = Date.now(); toast("Press back again to exit");
+}
 function render() {
   timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = [];
   observers.forEach(o => o.disconnect()); observers = []; viewIO = null;
@@ -1027,18 +1108,20 @@ function render() {
 }
 function drawBell() { $("bellBtn").innerHTML = ic("bell") + (unread > 0 ? `<span class="dot">${unread > 9 ? "9+" : unread}</span>` : ""); }
 function syncBack() {
-  if (!tg?.BackButton) return;
-  const need = stack.length > 1 || ["viewer", "modal", "popup", "cropwrap"].some(i => $(i).classList.contains("open"));
-  need ? tg.BackButton.show() : tg.BackButton.hide();
+  if (tg?.BackButton) tg.BackButton.show(); // always on: Back never drops you out of the bot by accident
 }
-tg?.BackButton?.onClick(() => {
+function handleBack() {
   if ($("cropwrap").classList.contains("open")) return closeCrop();
   if ($("modal").classList.contains("open")) return closeSheet();
   if ($("viewer").classList.contains("open")) return closeViewer();
   if ($("popup").classList.contains("open")) return closePopup();
   back();
-});
-$("nav").innerHTML = [["home", "home", "Home"], ["explore", "search", "Explore"], ["chat", "chat", "Chat"], ["premium", "crown", "Premium"], ["profile", "user", "Profile"]]
+}
+tg?.BackButton?.onClick(handleBack);
+if (!tg?.BackButton) { // browser: the phone / browser back button does the same
+  try { history.pushState({ gv: 1 }, ""); addEventListener("popstate", () => { history.pushState({ gv: 1 }, ""); handleBack(); }); } catch {}
+}
+$("nav").innerHTML = [["home", "home", "Home"], ["explore", "feed", "Feed"], ["chat", "chat", "Chat"], ["premium", "gem", "Premium"], ["profile", "user", "Profile"]]
   .map(([r, i, l]) => `<button data-r="${r}" data-act="tab">${ic(i)}${l}</button>`).join("");
 
 /* ---------- sheets ---------- */
@@ -1078,8 +1161,9 @@ function tgShare(url, text) {
 }
 function shareFolder(id, title) { tgShare(itemLink(id, "a"), (title || "Take a look") + " on " + C.APP_TITLE); }
 function openDeepLink() {
-  const sp = tg?.initDataUnsafe?.start_param || "", m = /^a_([0-9a-f-]{36})$/i.exec(sp);
+  const sp = tg?.initDataUnsafe?.start_param || "", m = /^a_([0-9a-f-]{36})$/i.exec(sp), pm = /^p_([0-9a-f-]{36})$/i.exec(sp);
   if (m) nav("album", { id: m[1] });
+  else if (pm) { nav("explore"); setTimeout(() => openPost(pm[1]), 700); }
 }
 
 /* ---------- preview flow: every file (picture or video) shows 5s, then the next one, then it loops.
@@ -1087,7 +1171,7 @@ function openDeepLink() {
 let FLOW_ON = true, FLOW_VIDEO = false, FLOW_STEP = 5000, FLOW_STAGGER = 0, FLOW_WAVE = 10; // set from Admin > Preview flow
 function applyFlow() {
   const n = (k, d, lo, hi) => { const v = Number(settings[k]); return isFinite(v) && settings[k] !== "" && settings[k] != null ? Math.min(hi, Math.max(lo, v)) : d; };
-  FLOW_ON = settings.flow_on !== "0"; FLOW_VIDEO = settings.flow_video === "1"; FLOW_STEP = n("flow_step", 5, 2, 20) * 1000; FLOW_STAGGER = n("flow_gap", 0, 0, 3) * 1000; FLOW_WAVE = Math.round(n("flow_wave", 10, 1, 20));
+  FLOW_ON = settings.flow_on !== "0" && prefs.orig !== "1"; FLOW_VIDEO = settings.flow_video === "1"; FLOW_STEP = n("flow_step", 5, 2, 20) * 1000; FLOW_STAGGER = n("flow_gap", 0, 0, 3) * 1000; FLOW_WAVE = Math.round(n("flow_wave", 10, 1, 20));
 }
 function flowLoad(ss, from, count) { // load the next pictures early so a slide is never empty
   const sl = ss.children, n = sl.length;
@@ -1135,20 +1219,21 @@ setInterval(() => {
     if (moved || fresh) showEye(ss, el);
     if (!vis) { ss._vs = undefined; return; }
     if (ss._vs === undefined) ss._vs = now;
-    if (!ss._cnt) { if (now - ss._vs >= 700) { ss._cnt = true; hitSlide(ss, el); } } // on the screen for about a second = 1 view
+    if (!ss._cnt) { if (now - ss._vs >= 500) { ss._cnt = true; hitSlide(ss, el); } } // seen on the screen for half a second = 1 view
     else if (moved) hitSlide(ss, el);
   });
 }, 250);
 
-/* V21 view hits: collected and sent in one request every few seconds */
-const hitQ = { m: [], f: [], p: [], t: 0 };
-function hitFlush() {
-  clearTimeout(hitQ.t); hitQ.t = 0; if (!hitQ.m.length && !hitQ.f.length && !hitQ.p.length) return;
-  api("views", { ids: hitQ.m.splice(0, 60), files: hitQ.f.splice(0, 60), posts: hitQ.p.splice(0, 60) }).catch(() => {});
-  if (hitQ.m.length || hitQ.f.length || hitQ.p.length) hitQ.t = setTimeout(hitFlush, 1500);
+/* V27 view hits: every view is counted inside the app and sent to the server only when the user leaves (app hidden / closed / back-exit),
+   so counts are never updated while the person is still looking. A safety flush happens if more than 400 are waiting. */
+const hitQ = { m: [], f: [], p: [] };
+function hitFlush(keepalive) {
+  let guard = 0;
+  while ((hitQ.m.length || hitQ.f.length || hitQ.p.length) && guard++ < 12) api("views", { ids: hitQ.m.splice(0, 60), files: hitQ.f.splice(0, 60), posts: hitQ.p.splice(0, 60) }, { keepalive: !!keepalive }).catch(() => {});
 }
-function hit(id, kind) { if (!id) return; (kind === "post" ? hitQ.p : kind ? hitQ.f : hitQ.m).push(String(id)); if (hitQ.m.length + hitQ.f.length + hitQ.p.length >= 40) hitFlush(); else if (!hitQ.t) hitQ.t = setTimeout(hitFlush, 6000); }
-document.addEventListener("visibilitychange", () => { if (document.hidden) hitFlush(); });
+function hit(id, kind) { if (!id) return; (kind === "post" ? hitQ.p : kind ? hitQ.f : hitQ.m).push(String(id)); if (hitQ.m.length + hitQ.f.length + hitQ.p.length >= 400) hitFlush(); }
+document.addEventListener("visibilitychange", () => { if (document.hidden) hitFlush(true); });
+addEventListener("pagehide", () => hitFlush(true));
 window.addEventListener("pagehide", hitFlush);
 
 /* ---------- views (V21): see the flow timer above; opening a file in the viewer counts too ---------- */
@@ -1241,6 +1326,7 @@ function actsHTML(m, i, src) {
     <button class="act ${m.my === -1 ? "on" : ""}" data-act="react" data-v="-1" data-src="${src}" data-i="${i}">${ic("like", "flip")}${short(m.dislikes)}</button>
     <button class="act" data-act="comments" data-src="${src}" data-i="${i}" aria-label="Comments">${ic("chat")}${short(m.comments || 0)}</button>
     <button class="act heart ${favs.has(m.id) ? "on" : ""}" data-act="csave" data-id="${m.id}" data-src="${src}" data-i="${i}" aria-label="Save">${ic("heart")}</button>
+    <button class="act" data-act="shpost" data-src="${src}" data-i="${i}" aria-label="Share">${ic("send")}</button>
     <span class="act vw">${ic("eye")}${short(m.views || 0)}</span>`;
 }
 /* a community post shows ALL its pictures (up to 9) in a gap-free mosaic that keeps each picture's own shape:
@@ -1250,7 +1336,7 @@ const CMZ_MAX = 9;
 function commMedia(m, i, src) {
   const all = m.thumbs || [], t = all.slice(0, CMZ_MAX), more = Math.max(0, (m.count || all.length) - t.length), at = `data-act="open" data-src="${src}" data-i="${i}"`;
   if (!t.length) t.push({ type: "image", preview: null });
-  return `<div class="cmz" style="aspect-ratio:4/5">${t.map((x, k) => `<div class="cz" ${at} data-k="${k}" data-vid="${x.type === "video" ? 1 : ""}"><div class="th">${slidesHTML([x], false)}</div>${x.type === "video" ? playHTML : ""}${k === t.length - 1 && more > 0 ? `<span class="more">+${more}</span>` : ""}</div>`).join("")}</div>`;
+  return `<div class="cmz" style="aspect-ratio:4/5">${t.map((x, k) => `<div class="cz" ${at} data-k="${k}" data-vid="${x.type === "video" ? 1 : ""}"><div class="th">${slidesHTML([x], false)}</div>${x.type === "video" ? `<span class="vbadge">${ic("video")}VIDEO</span>` + playHTML : ""}${k === t.length - 1 && more > 0 ? `<span class="more">+${more}</span>` : ""}</div>`).join("")}</div>`;
 }
 function mosaic(rs0) { // rs0 = width / height of every picture; returns { H, rects } in units of the box width
   const cl = r => Math.min(1.6, Math.max(.62, r || .8)), rs = rs0.map(cl), n = rs.length, rects = new Array(n);
@@ -1279,19 +1365,25 @@ function cmzFit(box) {
 }
 const cmzQ = new Set(); let cmzRaf = 0;
 function cmzSoon(box) { cmzQ.add(box); if (!cmzRaf) cmzRaf = requestAnimationFrame(() => { cmzRaf = 0; cmzQ.forEach(cmzFit); cmzQ.clear(); }); }
-function fitBox(el) { const box = el && el.closest && el.closest(".cmz"); if (box) cmzSoon(box); }
+function fitBox(el) {
+  const box = el && el.closest && el.closest(".cmz"); if (box) return cmzSoon(box);
+  if (document.body.classList.contains("orig") && el && el.closest) { // Settings > Original size: a folder / file card takes the shape of its picture
+    const th = el.closest(".fcard .th, .tile .th"); if (!th) return; const w = el.naturalWidth || el.videoWidth, h = el.naturalHeight || el.videoHeight;
+    if (w > 8 && h > 8 && !th.dataset.fit) { th.dataset.fit = "1"; th.style.aspectRatio = String(Math.min(2.4, Math.max(.4, w / h))); }
+  }
+}
 document.addEventListener("load", e => fitBox(e.target), true);
 document.addEventListener("loadedmetadata", e => fitBox(e.target), true);
 /* a community post counts one view each time it is seen on the screen (like a folder card): about 0.7 s at half visible */
 const postIO = new IntersectionObserver(en => en.forEach(x => { const el = x.target;
-  if (x.isIntersecting) { if (!el._seen && !el._t) el._t = setTimeout(() => { el._t = 0; if (el._seen) return; el._seen = true; postIO.unobserve(el); hit(el.dataset.pid, "post"); const sr = SRC[el.dataset.src], k = +el.dataset.i; if (sr && sr[k]) { sr[k].views = (sr[k].views || 0) + 1; refreshActs(el.dataset.src, k); } }, 700); }
+  if (x.isIntersecting) { if (!el._seen && !el._t) el._t = setTimeout(() => { el._t = 0; if (el._seen) return; el._seen = true; postIO.unobserve(el); hit(el.dataset.pid, "post"); const sr = SRC[el.dataset.src], k = +el.dataset.i; if (sr && sr[k]) { sr[k].views = (sr[k].views || 0) + 1; refreshActs(el.dataset.src, k); } }, 500); }
   else if (el._t) { clearTimeout(el._t); el._t = 0; } }), { threshold: .5 });
 new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType !== 1) return;
   (n.matches?.(".cmz") ? [n] : [...n.querySelectorAll?.(".cmz") || []]).forEach(cmzFit);
   (n.matches?.(".cc[data-pid]") ? [n] : [...n.querySelectorAll?.(".cc[data-pid]") || []]).forEach(c => postIO.observe(c)); }))).observe(document.body, { childList: true, subtree: true });
 function commHTML(m, i, src) {
   const by = m.by || {};
-  return `<div class="cc" data-pid="${m.id}" data-src="${src}" data-i="${i}"><div class="cch"><span class="av">${by.avatar_url ? `<img src="${esc(by.avatar_url)}" alt="">` : esc(initial(by.name))}</span><b>${esc(by.name || "Member")}</b><small>${ago(m.created_at)}</small></div>
+  return `<div class="cc" data-pid="${m.id}" data-src="${src}" data-i="${i}"><div class="cch"><button class="av" data-act="uprof" data-src="${src}" data-i="${i}" aria-label="Profile">${by.avatar_url ? `<img src="${esc(by.avatar_url)}" alt="">` : esc(initial(by.name))}</button><button class="by" data-act="uprof" data-src="${src}" data-i="${i}"><b>${esc(by.name || "Member")}</b></button><small>${ago(m.created_at)}</small></div>
     ${commMedia(m, i, src)}
     <div class="ccf">${m.title ? `<b class="ct">${esc(m.title)}</b>` : ""}<div class="acts">${actsHTML(m, i, src)}</div></div></div>`;
 }
@@ -1373,19 +1465,22 @@ ACT.react = async d => {
   } catch (e) { toast(e.message); }
 };
 ACT.catmenu = () => openSheet(`<div class="sheadr">All categories</div><div class="catg">${cats.map(c => `<button class="cchip" data-act="topic" data-id="${c.id}" data-name="${esc(c.name)}">${ic("folder")}<span>${esc(c.name)}</span></button>`).join("")}</div>`);
+ACT.uprof = d => { const m = SRC[d.src]?.[+d.i]; if (m) nav("uprof", { post: m.id, title: (m.by && m.by.name) || "Profile" }); };
+ACT.shpost = d => { const m = SRC[d.src]?.[+d.i]; if (!m) return; tgShare(`https://t.me/${C.BOT_USERNAME}/${C.APP_SHORT_NAME}?startapp=p_${m.id}`, (m.title ? m.title + " · " : "") + "A post on " + C.APP_TITLE); }; // opens the Telegram chat picker only
 ACT.comments = d => { const m = SRC[d.src]?.[+d.i]; if (m) openComments(m, d.src, +d.i); };
 async function openComments(m, src, i) {
-  let items = [], replyTo = null;
-  openSheet(`<div class="sheadr">Comments</div><div class="cmx" id="cmx"><p class="mute" style="padding:14px 0">Loading…</p></div><div class="cmrep" id="cmrep" hidden></div><div class="cmin"><input id="cmt" type="text" maxlength="500" placeholder="Write a comment" autocomplete="off"><button class="btn sm" id="cmgo" aria-label="Send">${ic("send")}</button></div>`);
+  let items = [], replyTo = null, sortMode = "pop";
+  openSheet(`<div class="sheadr">Comments</div><div class="cmsort" id="cmsort"><button data-sm="pop" class="on">Popular</button><button data-sm="new">Latest</button></div><div class="cmx" id="cmx"><p class="mute" style="padding:14px 0">Loading…</p></div><div class="cmrep" id="cmrep" hidden></div><div class="cmin"><input id="cmt" type="text" maxlength="500" placeholder="Write a comment" autocomplete="off"><button class="btn sm" id="cmgo" aria-label="Send">${ic("send")}</button></div>`);
   const asc = (a, b) => new Date(a.created_at) - new Date(b.created_at);
   const row = (c, rp) => `<div class="cmr ${rp ? "rp" : ""}" data-id="${c.id}"><span class="av">${c.by.avatar_url ? `<img src="${esc(c.by.avatar_url)}" alt="">` : esc(initial(c.by.name))}</span><div class="cxb"><div class="cmh"><b>${esc(c.by.name)}</b><small>${ago(c.created_at)}</small></div><div class="cmt pre">${esc(c.body)}</div>
     <div class="cma"><button class="cmact ${c.my === 1 ? "on" : ""}" data-a="like">${ic("like")}${c.likes || ""}</button><button class="cmact ${c.my === -1 ? "on" : ""}" data-a="dis">${ic("like", "flip")}${c.dislikes || ""}</button><button class="cmact" data-a="reply">Reply</button>${c.mine ? `<button class="cmact dg" data-a="del" aria-label="Delete">${ic("trash")}</button>` : ""}</div></div></div>`;
   const draw = () => {
-    const tops = items.filter(c => !c.parent_id).sort((a, b) => asc(b, a));
+    const byNew = (a, b) => asc(b, a), tops = items.filter(c => !c.parent_id).sort(sortMode === "pop" ? (a, b) => ((b.likes >= 1) - (a.likes >= 1)) || (b.likes - a.likes) || byNew(a, b) : byNew); // Popular: comments with 1+ like first, then the newest
     $("cmx").innerHTML = tops.map(c => row(c, false) + items.filter(r => r.parent_id === c.id).sort(asc).map(r => row(r, true)).join("")).join("") || '<p class="mute" style="padding:14px 0;text-align:center">No comments yet. Be the first.</p>';
   };
   const setReply = c => { replyTo = c; const el = $("cmrep"); el.hidden = !c; if (c) { el.innerHTML = `<span>Replying to <b>${esc(c.by.name)}</b></span><button id="cmx0">Cancel</button>`; $("cmx0").onclick = () => setReply(null); $("cmt").focus(); } };
   try { items = (await api("comm_comments", { post_id: m.id })).items || []; draw(); } catch (e) { $("cmx").innerHTML = `<p class="mute" style="padding:14px 0">${esc(e.message)}</p>`; }
+  $("cmsort").onclick = e => { const b = e.target.closest("[data-sm]"); if (!b) return; sortMode = b.dataset.sm; document.querySelectorAll("#cmsort button").forEach(x => x.classList.toggle("on", x === b)); draw(); };
   $("cmx").onclick = async e => {
     const b = e.target.closest("[data-a]"); if (!b) return; const id = b.closest(".cmr").dataset.id, c = items.find(x => x.id === id); if (!c) return;
     try {
@@ -1465,34 +1560,39 @@ PAGES.home = async function () {
   app.innerHTML = `<div class="pad"><div id="spot"></div>
     <button class="allbtn" data-act="go" data-r="allfolders"><span class="ai">${ic("folder")}</span><span class="at"><b>All Folders</b></span><span class="ag">${ic("next")}</span></button>
     <div class="sec">Latest</div><div id="hl2"></div></div>`;
-  mountList($("hl2"), { src: "feed", grid: "g2", fetch: (p, s) => api("list", { sort: "new", deep: true, feed: "home", page: p, size: s }), empty: "<b>Nothing here yet</b>New folders will appear here." });
+  mountList($("hl2"), { src: "feed", grid: "g2", fetch: (p, s) => api("list", { sort: "new", deep: true, feed: "home2", page: p, size: s }), empty: "<b>Nothing here yet</b>New folders will appear here." });
   try { if (!HOME) HOME = await api("home"); if (stack[stack.length - 1].r === "home") drawSpot(HOME.spot); } catch { HOME = null; }
 };
 
 /* ---------- all folders: every main folder; its sub folders are inside it, in the order they were made ---------- */
 PAGES.allfolders = async function () {
   app.innerHTML = `<div class="pad"><div id="afl"></div></div>`;
-  mountList($("afl"), { src: "allf", grid: "g2", fetch: (p, s) => api("list", { sort: "new", deep: true, page: p, size: s }), empty: "<b>No folders yet</b>New folders will appear here." });
+  mountList($("afl"), { src: "allf", grid: "g2", fetch: (p, s) => api("list", { sort: "new", deep: true, feed: "home", page: p, size: s }), empty: "<b>No folders yet</b>New folders will appear here." }); // folders that hold files; a main folder that only contains folders is not listed, its sub folders are
 };
 
 /* ---------- explore: search + category rail + community ---------- */
 let xq = "";
+function taskFeed(t) { // Feed: no progress bar, the text in 2 lines
+  const parts = String(t.text || t.title || "Free Rose task").split(/(?<=[.!?])\s+/), l1 = parts[0], l2 = parts.slice(1).join(" ");
+  return `<button class="taskc tc2" data-act="go" data-r="space"><span class="ti">${ic("gift")}</span><div class="tb"><b>${esc(l1)}</b>${l2 ? `<span class="tp">${esc(l2)}</span>` : ""}</div>${ic("next", "mute")}</button>`;
+}
 PAGES.explore = async function () {
   const commOn = settings.community_on !== "0";
-  app.innerHTML = `<div class="pad"><div class="search">${ic("search")}<input id="xq" type="search" placeholder="Search folders" autocomplete="off" value="${esc(xq)}"></div><div id="xres"></div></div>`;
-  const run = () => {
-    const box = $("xres"); if (!box) return;
-    if (xq) return mountList(box, { src: "search", grid: "g2", fetch: (p, s) => api("list", { q: xq, sort: "new", page: p, size: s }), empty: "<b>No results</b>Try a different word." });
-    box.innerHTML = `${cats.length ? `<div class="crow"><button class="cdots" data-act="catmenu" aria-label="All categories">${ic("dots")}</button>${cats.map(c => `<button class="cchip" data-act="topic" data-id="${c.id}" data-name="${esc(c.name)}">${ic("folder")}<span>${esc(c.name)}</span></button>`).join("")}</div>` : ""}
-      ${commOn ? `<div class="xtask" id="xtask"></div><div class="xcomm"><div id="cm"></div></div>` : ""}`;
-    if (commOn) {
-      const upBtn = `<button class="xup" data-act="go" data-r="space"><span class="xi">${ic("cloud")}</span><span class="xt"><b>Share your moments</b><small>Upload photos or videos</small></span>${ic("next")}</button>`;
-      api("task_info").then(t => { const el = $("xtask"); if (el) el.innerHTML = t && t.on ? taskHTML(t) : upBtn; }).catch(() => { const el = $("xtask"); if (el) el.innerHTML = upBtn; });
-      mountList($("cm"), { src: "comm", grid: "list", render: commHTML, fetch: (p, s) => api("comm_list", { page: p, size: s }), empty: "<b>Nothing shared yet</b>Member posts appear here after approval." });
-    }
-  };
-  let st; $("xq").addEventListener("input", e => { clearTimeout(st); st = setTimeout(() => { xq = e.target.value.trim(); run(); }, 380); });
-  run();
+  app.innerHTML = `<div class="pad">${cats.length ? `<div class="cwrap"><button class="calls" data-act="catmenu" aria-label="All categories">${ic("dots")}<span>ALL</span></button><div class="crow">${cats.map(c => `<button class="cchip" data-act="topic" data-id="${c.id}" data-name="${esc(c.name)}">${ic("folder")}<span>${esc(c.name)}</span></button>`).join("")}</div></div>` : ""}
+    ${commOn ? `<div class="xtask" id="xtask"></div><div class="xcomm"><div id="cm"></div></div>` : '<div class="msg"><b>Feed is off</b>Community posts are switched off right now.</div>'}</div>`;
+  if (!commOn) return;
+  const upBtn = `<button class="xup" data-act="go" data-r="space"><span class="xi">${ic("cloud")}</span><span class="xt"><b>Share your moments</b><small>Upload photos or videos</small></span>${ic("next")}</button>`;
+  api("task_info").then(t => { const el = $("xtask"); if (el) el.innerHTML = t && t.on ? taskFeed(t) : upBtn; }).catch(() => { const el = $("xtask"); if (el) el.innerHTML = upBtn; });
+  mountList($("cm"), { src: "comm", grid: "list", render: commHTML, fetch: (p, s) => api("comm_list", { page: p, size: s }), empty: "<b>Nothing shared yet</b>Member posts appear here after approval." });
+};
+PAGES.uprof = async function (p) {
+  app.innerHTML = `<div class="pad"><div class="skel" style="aspect-ratio:2/1"></div></div>`;
+  const r = await api("user_profile", { post_id: p.post, page: 1, size: 12 }), u = r.user;
+  app.innerHTML = `<div class="pad"><div class="xp"><div class="xcover"></div><div class="xrow"><div class="xav">${u.avatar_url ? `<img src="${esc(u.avatar_url)}" alt="">` : esc(initial(u.name))}</div></div>
+    <div class="xname">${esc(u.name)}</div><div class="xmeta">${ic("clock")}Joined ${fmtDate(u.joined)}</div>
+    <div class="xstats"><div><b>${short(r.stats.posts)}</b><span>Posts</span></div><div><b>${short(r.stats.likes)}</b><span>Likes</span></div></div></div>
+    <div class="sec">Posts</div><div id="upl"></div></div>`;
+  mountList($("upl"), { src: "uprof", grid: "list", render: commHTML, fetch: (pg, sz) => api("user_profile", { post_id: p.post, page: pg, size: sz }), empty: "<b>No posts</b>" });
 };
 PAGES.topic = async function (p) {
   app.innerHTML = `<div class="pad"><div id="tl"></div></div>`;
@@ -1623,29 +1723,33 @@ PAGES.referral = async function () {
   app.innerHTML = `<div class="pad"><div class="skel" style="aspect-ratio:2/1"></div></div>`;
   const r = await api("referrals"), n = r.count ?? me.ref_count ?? 0, ms = r.milestones || [];
   const prev = [...ms].reverse().find(m => m.reached), nx = ms.find(m => !m.reached);
-  const pct = nx ? Math.round(((n - (prev ? prev.n : 0)) / (nx.n - (prev ? prev.n : 0))) * 100) : 100;
-  app.innerHTML = `<div class="pad"><div class="rhero"><small>Friends joined</small><b class="n">${n}</b><div class="prog"><i style="width:${Math.max(4, pct)}%"></i></div><p>${nx ? `${nx.n - n} more to earn ${rewardLabel(nx)}` : "Every reward unlocked. Thank you!"}</p>${r.total_days ? `<p style="margin-top:6px;opacity:.8">${plural(r.total_days, "day")} of Premium earned so far</p>` : ""}</div>
-    <div class="sec">Your links</div>
-    <div class="lcard"><div class="lh"><span class="ic">${ic("send")}</span><b>Telegram link</b></div><div class="ld">Opens the gallery right inside Telegram. Best for friends who already use it.</div><div class="reflink">${esc(refLink())}</div>
-      <div class="btns"><button class="btn sm" data-act="shareTg">${ic("share")}Share</button><button class="btn gh sm" data-act="copy" data-t="${esc(refLink())}">${ic("copy")}Copy</button></div></div>
-    <div class="lcard"><div class="lh"><span class="ic">${ic("globe")}</span><b>Browser link</b></div><div class="ld">Works in any browser. Your friend logs in with Telegram on the website and you still get the credit.</div><div class="reflink">${esc(webLink())}</div>
-      <div class="btns"><button class="btn sm" data-act="shareWeb">${ic("share")}Share</button><button class="btn gh sm" data-act="copy" data-t="${esc(webLink())}">${ic("copy")}Copy</button></div></div>
-    <button class="btn gh block" data-act="shareBoth" style="margin-bottom:8px">${ic("users")}Share both links in one message</button>
-    <div class="sec" style="margin-top:22px">Rewards</div>
-    <div class="badges">${ms.map(m => `<div class="badge ${m.tier === "expensive" ? "royal" : "rose"} ${m.reached ? "got" : ""} ${m.reached && m.code_state && m.code_state !== "ready" ? "spent" : ""}" style="--a1:${m.tier === "expensive" ? "#F0DDA6" : "#F6BCC6"};--a2:${m.tier === "expensive" ? "#D4AF5F" : "#E58A98"}"><div class="m">${m.n}</div><div class="bt"><b>${m.n} friends</b><span>${rewardLabel(m)}</span>
-      ${m.reached && m.code ? codeRow(m.code, m.code_state, m.tier, "ncode") : m.reached ? `<span style="display:block;margin-top:2px">Preparing your code…</span>` : `<span style="display:block;margin-top:2px">${m.n - n} to go</span>`}</div></div>`).join("")}</div>
-    ${(r.invited || []).length ? `<div class="sec" style="margin-top:24px">You invited</div><div class="box">${r.invited.map(t => `<div class="lrow"><span class="av">${t.avatar_url ? `<img src="${esc(t.avatar_url)}" alt="">` : esc(initial(t.name))}</span><span class="nm">${esc(t.name)}</span><span class="mute" style="font-size:12.5px">${fmtDate(t.created_at)}</span></div>`).join("")}</div>` : ""}</div>`;
+  const pct = nx ? Math.max(3, Math.round(((n - (prev ? prev.n : 0)) / (nx.n - (prev ? prev.n : 0))) * 100)) : 100;
+  let mode = "tg";
+  const linkBox = () => { const u = mode === "tg" ? refLink() : webLink();
+    return `<div class="seg segw" style="margin-bottom:0"><button class="${mode === "tg" ? "on" : ""}" data-act="rlmode" data-v="tg">Telegram link</button><button class="${mode === "web" ? "on" : ""}" data-act="rlmode" data-v="web">Browser link</button></div>
+      <div class="reflink">${esc(u)}</div><div class="btns"><button class="btn sm" data-act="${mode === "tg" ? "shareTg" : "shareWeb"}">${ic("share")}Share</button><button class="btn gh sm" data-act="copy" data-t="${esc(u)}">${ic("copy")}Copy</button></div>
+      <button class="btn gh block" data-act="shareBoth" style="margin-top:8px">${ic("users")}Share both links in one message</button>`; };
+  ACT.rlmode = d => { mode = d.v; if ($("rls")) $("rls").innerHTML = linkBox(); };
+  app.innerHTML = `<div class="pad"><div id="rtk"></div>
+    <div class="rv"><div><small>Friends joined</small><span class="big">${n}</span><p>${nx ? `${nx.n - n} more to earn ${rewardLabel(nx)}` : "Every reward unlocked. Thank you!"}</p>${r.total_days ? `<p style="margin-top:4px">${plural(r.total_days, "day")} of Premium earned</p>` : ""}</div>
+      <div class="rring"><svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34" style="stroke-dasharray:${(pct / 100 * 213.6).toFixed(1)} 213.6"/></svg><div><b>${nx ? n + "/" + nx.n : "MAX"}</b><span>next reward</span></div></div></div>
+    <div class="rshare" id="rls">${linkBox()}</div>
+    <div class="sec" style="margin-top:20px">Rewards</div>
+    <div class="tl">${ms.map(m => `<div class="tli ${m.reached ? "got" : ""}"><span class="dot">${m.reached ? ic("check") : m.n}</span><div class="tlb"><b>${m.n} friends · ${m.tier === "expensive" ? "Royal" : "Rose"}</b><span>${rewardLabel(m)}</span>${m.reached && m.code ? codeRow(m.code, m.code_state, m.tier, "ncode") : m.reached ? '<span>Preparing your code…</span>' : `<span>${m.n - n} to go</span>`}</div></div>`).join("")}</div>
+    ${(r.invited || []).length ? `<div class="sec" style="margin-top:8px">You invited</div><div class="invl">${r.invited.map(t => `<div><span class="av">${t.avatar_url ? `<img src="${esc(t.avatar_url)}" alt="">` : esc(initial(t.name))}</span><span class="n">${esc(t.name)}</span></div>`).join("")}</div>` : ""}</div>`;
+  taskInto("rtk");
 };
 
 /* ---------- premium plans + code ---------- */
 const DEF_PERKS = { lite: ["Every Rose folder in full quality", "No blur on photos and videos", "Save Rose folders to your Saved list"], expensive: ["Everything in Rose", "Every Royal folder, the golden collection", "First access to new Royal drops"] };
 PAGES.plans = async function (p) {
   api("referrals").then(r => { if ($("m2i")) { $("m2i").textContent = r.count ?? me.ref_count ?? 0; $("m2x").textContent = r.next ? r.next.left : "Max"; } }).catch(() => {});
-  app.innerHTML = `<div class="pad">${memberCard()}${["lite", "expensive"].map(k => {
+  app.innerHTML = `<div class="pad">${memberCard()}<div class="pcar">${["lite", "expensive"].map(k => {
     const ps = plans.filter(x => x.tier === k), perks = [...new Set(ps.flatMap(x => String(x.perks || "").split("\n").map(s => s.trim()).filter(Boolean)))], days = [...new Set(ps.map(x => x.days))].sort((a, b) => a - b), bd = ps.find(x => x.badge)?.badge;
-    return `<div class="tcard ${TIER[k].cls}">${bd ? `<span class="pill g badge">${esc(bd)}</span>` : ""}<div class="ts">${k === "lite" ? "Lite" : "Expensive"}</div><div class="tn">${TIER[k].name}</div><p class="mute" style="font-size:13.5px;margin-top:4px">${TIER[k].sub}</p>
-      <ul>${(perks.length ? perks : DEF_PERKS[k]).map(x => `<li>${ic("check")}${esc(x)}</li>`).join("")}</ul>${days.length ? `<div class="tdur">${days.map(d => `<span>${plural(d, "day")}</span>`).join("")}</div>` : ""}</div>`;
-  }).join("")}
+    return `<div class="pc2 ${k === "lite" ? "rose" : ""}">${bd ? `<span class="pill g badge pbadge">${esc(bd)}</span>` : ""}<div class="pico">${ic(k === "lite" ? "gem" : "crown")}</div><h3>${TIER[k].name}</h3><div class="sub">${TIER[k].sub}</div>
+      <ul>${(perks.length ? perks : DEF_PERKS[k]).map(x => `<li>${ic("check")}<span>${esc(x)}</span></li>`).join("")}</ul>${days.length ? `<div class="tdur">${days.map(d => `<span>${plural(d, "day")}</span>`).join("")}</div>` : ""}
+      <button class="btn ${k === "lite" ? "gh" : ""} block" data-act="go" data-r="plans" data-p='{"code":1}'>${ic("key")}I have a code</button></div>`;
+  }).join("")}</div>
     <button class="inv-mini" data-act="go" data-r="referral"><span class="ui">${ic("gift")}</span><div class="t"><b>Invite and earn</b><span class="s">${me.ref_count || 0} friends joined. Keep inviting: every few friends unlocks free Premium.</span></div>${ic("next", "mute")}</button>
     <div id="tkp"></div>
     <div class="sec" id="codeAnchor">Premium unlock code</div>
@@ -1785,26 +1889,35 @@ async function uploadSigned(u, blob, type) {
 /* ---------- profile + edit + crop ---------- */
 const avatarHTML = () => { const av = me.avatar_url || me.photo_url, nm = nameOf(me); return av ? `<img src="${esc(av)}" alt="">` : esc(initial(nm)); };
 const crownBadge = () => me.tier === "none" ? "" : `<div class="cr ${me.tier === "lite" ? "rose" : ""}">${ic(me.tier === "expensive" ? "gem" : "crown")}</div>`;
+let profDraw = null; ACT.ptab = d => profDraw && profDraw(d.v);
 PAGES.profile = async function () {
   const tr = me.tier !== "none" ? TIER[me.tier].cls : "", until = me.tier !== "none" ? activeUntil(me.tier) : null;
-  app.innerHTML = `<div class="pad"><div class="pcv big ${me.cover_url ? "" : "empty"}" ${me.cover_url ? `style="background-image:url('${esc(me.cover_url)}')"` : ""}></div>
-    <div class="pcard"><div class="ring ${tr}"><div class="avt">${avatarHTML()}</div>${crownBadge()}</div><div class="pname">${esc(nameOf(me))}</div>
-      ${me.tier !== "none" ? `<div class="mstrip ${tr}">${ic(me.tier === "lite" ? "gem" : "crown")}<span>${TIER[me.tier].full}</span>${until ? `<em>until ${new Date(until).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</em>` : ""}</div>` : `<button class="mstrip free" data-act="go" data-r="plans">${ic("crown")}<span>Free member</span><em>Get Premium</em></button>`}</div>
-    <div id="dyp" style="margin-top:16px"></div><div id="ptk"></div>
-    <button class="dashc" data-act="go" data-r="space"><div class="dh"><span class="dti">${ic("grid")}</span><div class="tb"><small>Dashboard</small><b>Your posts and uploads</b></div>${ic("next", "mute")}</div>
-      <div class="dst"><div><b id="dp1">-</b><span>Posts</span></div><div><b id="dp2">-</b><span>Views</span></div><div><b id="dp3">-</b><span>Likes</span></div><div><b id="dp4">-</b><span>Pending</span></div></div><div class="dnote">Views update every day at 12:00 AM</div></button>
-    <button class="invcard" data-act="go" data-r="referral"><small>INVITE &amp; EARN</small><h3>Invite friends,<br>unlock Premium</h3><p>Reach 5, 10, 20 and 50 friends to earn Rose and Royal access.</p><span class="big">${me.ref_count || 0}</span><span class="go">${ic("next")}</span></button>
-    <button class="savedbox" data-act="go" data-r="saved"><div class="sh"><b>Saved</b><em id="svc">${favs.size ? plural(favs.size, "item") : ""}</em></div><div class="pv4" id="pv4">${'<div class="s empty">' + ic("heart") + "</div>"}${'<div class="s empty">' + ic("heart") + "</div>"}${'<div class="s empty">' + ic("heart") + "</div>"}${'<div class="s empty">' + ic("heart") + "</div>"}</div></button>
-    <div class="menu">${mi("edit", "Edit profile", "", "edit")}${mi("ticket", "Support", "chat with us", "tickets")}${mi("sliders", "Settings", "", "settings")}</div></div>`;
-  taskInto("ptk"); dailyInto("dyp");
-  api("my_list", { page: 1, size: 1 }).then(r => { const t = r.totals; if (!t || !$("dp1")) return; $("dp1").textContent = t.posts; $("dp2").textContent = short(t.views); $("dp3").textContent = short(t.likes); $("dp4").textContent = t.pending; }).catch(() => {});
-  try {
-    const r = await api("fav_preview"); if (!$("pv4")) return;
-    const c = r.counts || {}, tot = (c.free || 0) + (c.premium || 0); $("svc").textContent = tot ? plural(tot, "item") : "";
-    const sv = (r.items || []).slice(0, 4), cells = [];
-    for (let i = 0; i < 4; i++) { const t = sv[i]; cells.push(t ? `<div class="s ${t.locked ? "locked" : ""}">${slidesHTML(t.thumbs && t.thumbs.length ? (FLOW_ON ? flowItems(t.thumbs) : picsOnly(t.thumbs).slice(0, 1)) : [t], t.locked)}</div>` : `<div class="s empty">${ic("heart")}</div>`); }
-    $("pv4").innerHTML = cells.join("");
-  } catch { /* the saved preview is optional */ }
+  app.innerHTML = `<div class="pad"><div class="xp"><div class="xcover" ${me.cover_url ? `style="background-image:url('${esc(me.cover_url)}')"` : ""}></div>
+    <div class="xrow"><div class="xav">${avatarHTML()}</div><div class="xact"><button class="btn gh sm" data-act="go" data-r="edit">Edit profile</button><button class="hbtn" data-act="go" data-r="settings" aria-label="Settings">${ic("sliders")}</button></div></div>
+    <div class="xname">${esc(nameOf(me))}${me.tier !== "none" ? `<span class="xbadge ${tr}">${ic(me.tier === "lite" ? "gem" : "crown")}</span>` : ""}</div>
+    <div class="xmeta">${me.username ? "@" + esc(me.username) + " · " : ""}${me.created_at ? ic("clock") + "Joined " + fmtDate(me.created_at) : ""}</div>
+    <div class="xplan">${me.tier !== "none" ? `<div class="mstrip ${tr}">${ic(me.tier === "lite" ? "gem" : "crown")}<span>${TIER[me.tier].full}</span>${until ? `<em>until ${new Date(until).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</em>` : ""}</div>` : `<button class="mstrip free" data-act="go" data-r="plans">${ic("crown")}<span>Free member</span><em>Get Premium</em></button>`}</div>
+    <div class="xstats"><button data-act="ptab" data-v="posts"><b id="ps1">-</b><span>Posts</span></button><div><b id="ps2">-</b><span>Views</span></div><div><b id="ps3">-</b><span>Likes</span></div><button data-act="go" data-r="referral"><b>${me.ref_count || 0}</b><span>Invited</span></button></div>
+    <div class="dnote">Views update every day at 12:00 AM</div></div>
+    <div class="xtabs"><button data-act="ptab" data-v="posts" class="on">Posts</button><button data-act="ptab" data-v="saved">Saved</button><button data-act="ptab" data-v="more">More</button></div><div id="ptab"></div></div>`;
+  const stats = r => { const t = r.totals; if (!t || !$("ps1")) return; $("ps1").textContent = t.posts; $("ps2").textContent = short(t.views); $("ps3").textContent = short(t.likes); };
+  const draw = tab => {
+    document.querySelectorAll(".xtabs button").forEach(b => b.classList.toggle("on", b.dataset.v === tab));
+    const box = $("ptab"); if (!box) return;
+    if (tab === "posts") return mountList(box, { src: "mine", grid: "list", fetch: async (pg, sz) => { const r = await api("my_list", { page: pg, size: sz }); stats(r); return r; }, empty: `<b>No posts yet</b>Share your first photo or video from the Dashboard.<br><button class="btn sm" style="margin-top:12px" data-act="go" data-r="space">Share a post</button>` });
+    if (tab === "saved") {
+      box.innerHTML = `<button class="savedbox" data-act="go" data-r="saved" style="margin:0"><div class="sh"><b>Saved</b><em id="svc">${favs.size ? plural(favs.size, "item") : ""}</em></div><div class="pv4" id="pv4">${'<div class="s empty">' + ic("heart") + "</div>".repeat(1)}${'<div class="s empty">' + ic("heart") + "</div>".repeat(1)}${'<div class="s empty">' + ic("heart") + "</div>".repeat(1)}${'<div class="s empty">' + ic("heart") + "</div>".repeat(1)}</div></button>`;
+      return api("fav_preview").then(r => { if (!$("pv4")) return; const c = r.counts || {}, tot = (c.free || 0) + (c.premium || 0); $("svc").textContent = tot ? plural(tot, "item") : ""; const sv = (r.items || []).slice(0, 4), cells = [];
+        for (let i = 0; i < 4; i++) { const t = sv[i]; cells.push(t ? `<div class="s ${t.locked ? "locked" : ""}">${slidesHTML(t.thumbs && t.thumbs.length ? (FLOW_ON ? flowItems(t.thumbs) : picsOnly(t.thumbs).slice(0, 1)) : [t], t.locked)}</div>` : `<div class="s empty">${ic("heart")}</div>`); }
+        $("pv4").innerHTML = cells.join(""); }).catch(() => {});
+    }
+    box.innerHTML = `<div class="xmore"><div id="dyp"></div><div id="ptk"></div>
+      <button class="dashc" data-act="go" data-r="space"><div class="dh"><span class="dti">${ic("grid")}</span><div class="tb"><small>Dashboard</small><b>Your posts and uploads</b></div>${ic("next", "mute")}</div></button>
+      <button class="invcard" data-act="go" data-r="referral"><small>INVITE &amp; EARN</small><h3>Invite friends,<br>unlock Premium</h3><p>Reach 5, 10, 20 and 50 friends to earn Rose and Royal access.</p><span class="big">${me.ref_count || 0}</span><span class="go">${ic("next")}</span></button>
+      <div class="menu">${mi("ticket", "Support", "chat with us", "tickets")}${mi("sliders", "Settings", "", "settings")}</div></div>`;
+    taskInto("ptk"); dailyInto("dyp");
+  };
+  profDraw = draw; draw("posts");
 };
 PAGES.edit = async function () {
   app.innerHTML = `<div class="pad"><div class="pcv ${me.cover_url ? "" : "empty"}" ${me.cover_url ? `style="background-image:url('${esc(me.cover_url)}')"` : ""}><button class="cam" data-act="pickimg" data-k="cover" aria-label="Change cover">${ic("cam")}</button></div>
@@ -2174,13 +2287,19 @@ ACT.chdel = async d => {
 /* ---------- settings ---------- */
 PAGES.settings = async function () {
   const seg = (a, items, cur) => `<div class="seg">${items.map(([v, l]) => `<button class="${cur === v ? "on" : ""}" data-act="${a}" data-v="${v}">${l}</button>`).join("")}</div>`;
-  app.innerHTML = `<div class="pad"><div class="box" style="padding:6px 20px">
-    <div class="srow"><div>Theme<small>Auto follows your phone</small></div>${seg("setmode", [["auto", "Auto"], ["light", "Ivory"], ["dark", "Dark"]], prefs.mode)}</div>
+  const TH = [["ivory", "Ivory", "Classic gold", ["#F7F2E6", "#9C7A2E", "#0B0B0D"]], ["white", "Light White", "Clean azure", ["#FFFFFF", "#2F6BDB", "#0C0F16"]], ["ash", "Ash", "Cool grey, teal", ["#EDEEF0", "#3F7F86", "#101113"]], ["offwhite", "Off White", "Warm paper, clay", ["#F3EFE8", "#B4543A", "#131110"]]];
+  app.innerHTML = `<div class="pad"><div class="box" style="padding:6px 20px 14px">
+    <div class="srow" style="border:0;padding-bottom:0"><div>Theme<small>Pick a look, then Dark or Light</small></div></div>
+    <div class="thg">${TH.map(([v, n, d, c]) => `<button class="tht ${prefs.theme === v ? "on" : ""}" data-act="settheme" data-v="${v}"><div class="thsw">${c.map(x => `<i style="background:${x}"></i>`).join("")}</div><b>${n}</b><small>${d}</small></button>`).join("")}</div>
+    <div class="srow"><div>Mode<small>Auto follows your phone</small></div>${seg("setmode", [["dark", "Dark"], ["light", "Light"], ["auto", "Auto"]], prefs.mode)}</div>
+    <div class="srow"><div>Original size cards<small>Folders keep each picture's own shape (no crop). Preview is off.</small></div><button class="switch ${prefs.orig === "1" ? "on" : ""}" data-act="setorig" aria-label="Original size cards"></button></div>
     <div class="srow"><div>Notifications<small>New posts and rewards</small></div><button class="switch ${me.notify ? "on" : ""}" data-act="notify" aria-label="Notifications"></button></div></div>
     ${inTg ? "" : `<div class="box" style="padding:6px 20px"><button class="srow" data-act="logout"><span>Log out</span>${ic("out")}</button></div>`}
     <p class="mute" style="text-align:center;font-size:12.5px;margin-top:18px">${esc(C.APP_TITLE)}</p></div>`;
 };
 ACT.setmode = d => { prefs.mode = d.v; savePrefs(); applyTheme(); PAGES.settings(); };
+ACT.settheme = d => { prefs.theme = d.v; savePrefs(); applyTheme(); PAGES.settings(); };
+ACT.setorig = () => { prefs.orig = prefs.orig === "1" ? "0" : "1"; savePrefs(); applyFlow(); applyTheme(); PAGES.settings(); toast(prefs.orig === "1" ? "Original size on" : "Original size off"); };
 ACT.logout = () => { LS.del("gv_web"); location.reload(); };
 ACT.notify = async () => {
   const want = !me.notify;
