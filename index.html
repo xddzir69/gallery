@@ -798,7 +798,8 @@
   .xtask .taskc, .xtask .xup { margin-bottom: 14px; }
   .taskc.tc2 { padding: 12px 14px; gap: 14px; } .taskc.tc2 .ti { width: 46px; height: 46px; border-radius: 14px; } .taskc.tc2 .ti .i { width: 23px; height: 23px; }
   .taskc.tc2 .tb { min-width: 0; } .taskc.tc2 b { display: block; font-size: 14px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .taskc.tc2 .tp { display: block; margin-top: 3px; font-size: 12px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .vbadge { position: absolute; left: 6px; top: 6px; z-index: 4; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 6px; border-radius: 999px; background: rgba(0,0,0,.72); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .08em; } .vbadge .i { width: 13px; height: 13px; }
+  .vbadge { position: absolute; left: 7px; top: 7px; z-index: 5; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 8px; border-radius: 999px; background: rgba(0,0,0,.8); border: 1px solid rgba(255,255,255,.35); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .08em; } .vbadge .i { width: 15px; height: 15px; }
+  .vplay { position: absolute; left: 50%; top: 50%; width: clamp(30px, 34%, 56px); aspect-ratio: 1; transform: translate(-50%, -50%); z-index: 4; border-radius: 50%; background: rgba(0,0,0,.6); border: 2px solid rgba(255,255,255,.9); color: #fff; display: grid; place-items: center; pointer-events: none; } .vplay .i { width: 52%; height: 52%; }
   .cch .by { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left; } .cch .by b { font-size: 14px; } .cch .av { flex: none; }
   .cmsort { display: flex; gap: 6px; margin: 2px 0 8px; } .cmsort button { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--mute); border: 1px solid var(--line); } .cmsort button.on { background: var(--mid); color: var(--onmetal); border-color: var(--mid); }
   .cc .cmz { position: relative; width: 100%; overflow: hidden; background: var(--card); }
@@ -878,6 +879,7 @@
   <symbol id="i-like" viewBox="0 0 24 24"><path class="a" d="M7 11v9H4v-9z"/><path d="M7 11v9H4v-9zM7 11l4-8c1.6 0 2.6 1.1 2.3 2.7L12.8 9H19a2 2 0 0 1 2 2.4l-1.2 6A2 2 0 0 1 17.8 19H7"/></symbol>
   <symbol id="i-feed" viewBox="0 0 24 24"><rect class="a" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><rect class="a" x="7" y="7" width="10" height="5.5" rx="1.2"/><rect x="7" y="7" width="10" height="5.5" rx="1.2"/><path d="M7 15.5h10M7 18h6"/></symbol>
   <symbol id="i-gem" viewBox="0 0 24 24"><path class="a" d="M6.5 3.5h11l4 5.5L12 21 2.5 9z"/><path d="M6.5 3.5h11l4 5.5L12 21 2.5 9z"/><path d="M2.5 9h19M9 3.5L12 9l3-5.5M12 9v12"/></symbol>
+  <symbol id="i-playc" viewBox="0 0 24 24"><path class="f" d="M8 5.5v13l11-6.5z"/></symbol>
   <symbol id="i-video" viewBox="0 0 24 24"><rect class="a" x="2.5" y="6" width="13" height="12" rx="2.5"/><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path class="a" d="M15.5 10.5L21.5 7v10l-6-3.5z"/><path d="M15.5 10.5L21.5 7v10l-6-3.5z"/></symbol>
   <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle class="a" cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="3"/></symbol>
@@ -1074,26 +1076,33 @@ function mirrorTick() { clearInterval(mirrorHb); if ($("viewer").classList.conta
 
 /* ---------- router ---------- */
 const tabHist = ["home"]; let lastBackAt = 0;
+function dropKept(e) { if (e.keep) { e.keep.observers.forEach(o => o.disconnect()); e.keep.timers.forEach(t => { clearInterval(t); clearTimeout(t); }); e.keep = null; } }
 function nav(r, p = {}, noHist) {
-  if (TABS.includes(r)) { stack.length = 0; if (!noHist && tabHist[tabHist.length - 1] !== r) { tabHist.push(r); if (tabHist.length > 30) tabHist.shift(); } }
+  if (TABS.includes(r)) { stack.forEach(dropKept); stack.length = 0; if (!noHist && tabHist[tabHist.length - 1] !== r) { tabHist.push(r); if (tabHist.length > 30) tabHist.shift(); } }
+  else { // opening a sub page: the page we leave stays alive (list, scroll place, loaded pages) and comes back untouched on Back
+    const cur = stack[stack.length - 1];
+    if (cur && !cur.keep && app.childNodes.length) { cur.keep = { nodes: [...app.childNodes], observers, timers, viewIO, y: window.scrollY }; observers = []; timers = []; viewIO = null; app.replaceChildren(); }
+  }
   stack.push({ r, p }); render();
+}
+function restorePage(e) {
+  timers.forEach(t => { clearInterval(t); clearTimeout(t); }); observers.forEach(o => o.disconnect());
+  const k = e.keep; e.keep = null; chrome(e.r, e.p);
+  app.replaceChildren(...k.nodes); observers = k.observers; timers = k.timers; viewIO = k.viewIO; window.scrollTo(0, k.y);
+  try { pingScreen(true); } catch {} syncBack();
 }
 /* Back: closes an open sheet / viewer first, then goes to the previous page, then the previous tab, down to Home.
    On Home the first Back says "Press back again to exit"; a second Back within 2 s closes the app. */
 function back() {
-  if (stack.length > 1) { stack.pop(); render(); return; }
+  if (stack.length > 1) { stack.pop(); const e = stack[stack.length - 1]; if (e.keep) restorePage(e); else render(); return; }
   if (tabHist.length > 1) { tabHist.pop(); nav(tabHist[tabHist.length - 1], {}, true); return; }
   if (Date.now() - lastBackAt < 2000) { try { hitFlush(true); } catch {} if (tg?.close) tg.close(); return; }
   lastBackAt = Date.now(); toast("Press back again to exit");
 }
-function render() {
-  timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = [];
-  observers.forEach(o => o.disconnect()); observers = []; viewIO = null;
+function chrome(r, p) { // header, bell, bottom bar of a page (also used when a kept page comes back)
   document.body.classList.remove("chatmode");
-  const { r, p } = stack[stack.length - 1];
   const sub = !TABS.includes(r);
   $("top").hidden = false; $("nav").hidden = false;
-  pingScreen(true);
   $("hl").innerHTML = sub
     ? `<button class="back" data-act="back">${ic("back")}<span>Back</span></button><span id="pgtitle">${esc(p.title || TITLES[r] || "")}</span>`
     : `<svg><use href="#logo"/></svg><b>${esc(C.APP_TITLE)}</b>`;
@@ -1101,6 +1110,13 @@ function render() {
   drawBell();
   const navTab = TABS.includes(r) ? r : (stack.find(s => TABS.includes(s.r))?.r || "profile");
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.r === navTab));
+}
+function render() {
+  timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = [];
+  observers.forEach(o => o.disconnect()); observers = []; viewIO = null;
+  const { r, p } = stack[stack.length - 1];
+  chrome(r, p);
+  pingScreen(true);
   window.scrollTo(0, 0);
   const fn = PAGES[r];
   Promise.resolve(fn ? fn(p) : PAGES.home()).catch(e => { $("app").innerHTML = `<div class="msg"><b>Couldn't load</b>${esc(e.message)}<br><button class="btn" data-act="reload">Try again</button></div>`; });
@@ -1336,7 +1352,7 @@ const CMZ_MAX = 9;
 function commMedia(m, i, src) {
   const all = m.thumbs || [], t = all.slice(0, CMZ_MAX), more = Math.max(0, (m.count || all.length) - t.length), at = `data-act="open" data-src="${src}" data-i="${i}"`;
   if (!t.length) t.push({ type: "image", preview: null });
-  return `<div class="cmz" style="aspect-ratio:4/5">${t.map((x, k) => `<div class="cz" ${at} data-k="${k}" data-vid="${x.type === "video" ? 1 : ""}"><div class="th">${slidesHTML([x], false)}</div>${x.type === "video" ? `<span class="vbadge">${ic("video")}VIDEO</span>` + playHTML : ""}${k === t.length - 1 && more > 0 ? `<span class="more">+${more}</span>` : ""}</div>`).join("")}</div>`;
+  return `<div class="cmz" style="aspect-ratio:4/5">${t.map((x, k) => `<div class="cz" ${at} data-k="${k}" data-vid="${x.type === "video" ? 1 : ""}"><div class="th">${slidesHTML([x], false)}</div>${x.type === "video" ? `<span class="vbadge">${ic("video")}VIDEO</span><span class="vplay">${ic("playc")}</span>` : ""}${k === t.length - 1 && more > 0 ? `<span class="more">+${more}</span>` : ""}</div>`).join("")}</div>`;
 }
 function mosaic(rs0) { // rs0 = width / height of every picture; returns { H, rects } in units of the box width
   const cl = r => Math.min(1.6, Math.max(.62, r || .8)), rs = rs0.map(cl), n = rs.length, rects = new Array(n);
@@ -1560,7 +1576,7 @@ PAGES.home = async function () {
   app.innerHTML = `<div class="pad"><div id="spot"></div>
     <button class="allbtn" data-act="go" data-r="allfolders"><span class="ai">${ic("folder")}</span><span class="at"><b>All Folders</b></span><span class="ag">${ic("next")}</span></button>
     <div class="sec">Latest</div><div id="hl2"></div></div>`;
-  mountList($("hl2"), { src: "feed", grid: "g2", fetch: (p, s) => api("list", { sort: "new", deep: true, feed: "home2", page: p, size: s }), empty: "<b>Nothing here yet</b>New folders will appear here." });
+  mountList($("hl2"), { src: "feed", grid: "g2", fetch: (p, s) => api("list", { sort: "new", deep: true, feed: "home", page: p, size: s }), empty: "<b>Nothing here yet</b>New folders will appear here." });
   try { if (!HOME) HOME = await api("home"); if (stack[stack.length - 1].r === "home") drawSpot(HOME.spot); } catch { HOME = null; }
 };
 
@@ -1590,7 +1606,7 @@ PAGES.uprof = async function (p) {
   const r = await api("user_profile", { post_id: p.post, page: 1, size: 12 }), u = r.user;
   app.innerHTML = `<div class="pad"><div class="xp"><div class="xcover"></div><div class="xrow"><div class="xav">${u.avatar_url ? `<img src="${esc(u.avatar_url)}" alt="">` : esc(initial(u.name))}</div></div>
     <div class="xname">${esc(u.name)}</div><div class="xmeta">${ic("clock")}Joined ${fmtDate(u.joined)}</div>
-    <div class="xstats"><div><b>${short(r.stats.posts)}</b><span>Posts</span></div><div><b>${short(r.stats.likes)}</b><span>Likes</span></div></div></div>
+    <div class="xstats"><div><b>${short(r.stats.posts)}</b><span>Posts</span></div><div><b>${short(r.stats.views || 0)}</b><span>Views</span></div><div><b>${short(r.stats.likes)}</b><span>Likes</span></div></div></div>
     <div class="sec">Posts</div><div id="upl"></div></div>`;
   mountList($("upl"), { src: "uprof", grid: "list", render: commHTML, fetch: (pg, sz) => api("user_profile", { post_id: p.post, page: pg, size: sz }), empty: "<b>No posts</b>" });
 };
