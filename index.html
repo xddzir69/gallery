@@ -731,7 +731,7 @@
   .tht { border: 1px solid var(--line); border-radius: 16px; padding: 10px; text-align: left; background: var(--card2); }
   .tht.on { border: 2px solid var(--gold); padding: 9px; } .tht b { display: block; font-size: 13.5px; margin-top: 8px; } .tht small { color: var(--mute); font-size: 11.5px; }
   .thsw { display: flex; height: 38px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); } .thsw i { flex: 1; }
-  body[data-page="album"].orig .tile .th { aspect-ratio: auto; min-height: 90px; }
+  body[data-page="album"].orig .tile .th { aspect-ratio: 3 / 4; width: 100%; }
   body[data-page="album"].orig .g2 { display: block !important; column-count: 2; column-gap: 12px; } /* no empty space in the middle: tall and wide items stack up and down */
   body[data-page="album"].orig .g2 > * { break-inside: avoid; display: block; width: 100%; margin: 0 0 12px; }
   /* =================== V27 new looks: X / Facebook style Profile, Invite page, Plans page =================== */
@@ -797,6 +797,7 @@
   .pq .pqi { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--mid); color: var(--onmetal); } .pq .pqi .i { width: 18px; height: 18px; }
   .pq .pqt { order: 3; flex: 0 0 100%; min-width: 0; } .pq .pqt small { display: block; font-size: 10.5px; font-weight: 700; color: var(--gold); margin-bottom: 2px; } .pq .pqt b { display: block; font-size: 12px; line-height: 1.25; font-weight: 700; }
   .pq .pqf { display: flex; align-items: center; gap: 5px; padding-top: 7px; border-top: 1px solid var(--line); font-size: 10.5px; color: var(--mute); } .pq .pqf .i { width: 14px; height: 14px; color: var(--gold); flex: none; } .pq .pqf span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile .th .pl { width: 56px; height: 56px; } .tile .th .pl .i { width: 24px; height: 24px; }
   body::before { display: none; }
   header#top, nav, #sheet, #vsheet { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   header#top { background: var(--bg); border-bottom: 1px solid var(--line2); }
@@ -825,7 +826,7 @@
   .taskc.tc2 { padding: 12px 14px; gap: 14px; } .taskc.tc2 .ti { width: 46px; height: 46px; border-radius: 14px; } .taskc.tc2 .ti .i { width: 23px; height: 23px; }
   .taskc.tc2 .tb { min-width: 0; } .taskc.tc2 b { display: block; font-size: 14px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .taskc.tc2 .tp { display: block; margin-top: 3px; font-size: 12px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .vbadge { position: absolute; left: 7px; top: 7px; z-index: 5; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 8px; border-radius: 999px; background: rgba(0,0,0,.8); border: 1px solid rgba(255,255,255,.35); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .08em; } .vbadge .i { width: 15px; height: 15px; }
-  .vplay { position: absolute; left: 50%; top: 50%; width: clamp(30px, 34%, 56px); aspect-ratio: 1; transform: translate(-50%, -50%); z-index: 4; border-radius: 50%; background: rgba(0,0,0,.6); border: 2px solid rgba(255,255,255,.9); color: #fff; display: grid; place-items: center; pointer-events: none; } .vplay .i { width: 52%; height: 52%; }
+  .vplaybtn { position: absolute; left: 50%; top: 50%; width: clamp(30px, 34%, 56px); aspect-ratio: 1; transform: translate(-50%, -50%); z-index: 4; border-radius: 50%; background: rgba(0,0,0,.6); border: 2px solid rgba(255,255,255,.9); color: #fff; display: grid; place-items: center; pointer-events: none; } .vplaybtn .i { width: 52%; height: 52%; }
   .cch .by { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left; } .cch .by b { font-size: 14px; } .cch .av { flex: none; }
   .cmsort { display: flex; gap: 6px; margin: 2px 0 8px; } .cmsort button { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--mute); border: 1px solid var(--line); } .cmsort button.on { background: var(--mid); color: var(--onmetal); border-color: var(--mid); }
   .cc .cmz { position: relative; width: 100%; overflow: hidden; background: var(--card); }
@@ -1331,16 +1332,17 @@ const flowDur = (x, canVid) => x.dataset.vp ? (canVid ? FLOW_VIDEO_MS : 0) : FLO
 const flowPick = (du, t) => { let j = 0; while (j < du.length - 1 && t >= du[j]) { t -= du[j]; j++; } return j; }; // which slide is showing at time t of the loop
 
 const thumbsOf = m => (m.thumbs && m.thumbs.length) ? (FLOW_ON ? flowItems(m.thumbs) : picsOnly(m.thumbs).slice(0, 1)) : [{ type: m.type || "image", url: null, preview: m.preview || null, locked: !!m.locked }];
+const AUTOPLAY = false; // V29: videos never start by themselves
 function slidesHTML(list, locked) {
   return `<div class="ss" data-n="${list.length}" data-i="0">${list.map((t, k) => {
     const on = k === 0 ? " on" : "", v = t.type === "video" ? ' data-v="1"' : "";
     const fy = t.fy != null ? `object-position:50% ${+t.fy}%;` : "", pv = fy + pvCss(t.preview);
     // V23: a locked (premium) video still PLAYS in the flow, blurred by the card's lock style, but it never counts a view; a locked picture stays a blurred still
-    const lk = locked || t.locked, blurVid = lk && t.type === "video" && !!t.url && goodNet();
+    const lk = locked || t.locked, blurVid = AUTOPLAY && lk && t.type === "video" && !!t.url && goodNet();
     if ((lk && !blurVid) || (!t.url && !t.thumb)) return `<div class="sl${on}"${v} style="${pv}"></div>`;
     const mid = lk ? "" : (t.mid || t.id || ""), md = mid ? ` data-mid="${esc(mid)}"${t.file ? ' data-file="1"' : ""}${t.views != null ? ` data-views="${+t.views || 0}"` : ""}` : "";
     const key = k ? "data-src" : "src";
-    if (t.type === "video" && goodNet()) { // V22: a short muted preview (8 s) on a good connection; the flow timer starts and stops it
+    if (AUTOPLAY && t.type === "video" && goodNet()) { // V22: a short muted preview (8 s) on a good connection; the flow timer starts and stops it
       return `<video class="sl${on}" data-v="1" data-vp="1"${md} muted loop playsinline preload="metadata" style="${pv}" ${key}="${esc(t.url)}#t=0.001"></video>`; // the video itself (first frame until it plays), never its thumbnail picture
     }
     if (t.type === "video") {
@@ -1397,7 +1399,7 @@ const CMZ_MAX = 9;
 function commMedia(m, i, src) {
   const all = m.thumbs || [], t = all.slice(0, CMZ_MAX), more = Math.max(0, (m.count || all.length) - t.length), at = `data-act="open" data-src="${src}" data-i="${i}"`;
   if (!t.length) t.push({ type: "image", preview: null });
-  return `<div class="cmz" style="aspect-ratio:4/5">${t.map((x, k) => `<div class="cz" ${at} data-k="${k}" data-vid="${x.type === "video" ? 1 : ""}"><div class="th">${slidesHTML([x], false)}</div>${x.type === "video" ? `<span class="vbadge">${ic("video")}VIDEO</span><span class="vplay">${ic("playc")}</span>` : ""}${k === t.length - 1 && more > 0 ? `<span class="more">+${more}</span>` : ""}</div>`).join("")}</div>`;
+  return `<div class="cmz" style="aspect-ratio:4/5">${t.map((x, k) => `<div class="cz" ${at} data-k="${k}" data-vid="${x.type === "video" ? 1 : ""}"><div class="th">${slidesHTML([x], false)}</div>${x.type === "video" ? `<span class="vbadge">${ic("video")}VIDEO</span><span class="vplaybtn">${ic("playc")}</span>` : ""}${k === t.length - 1 && more > 0 ? `<span class="more">+${more}</span>` : ""}</div>`).join("")}</div>`;
 }
 function mosaic(rs0) { // rs0 = width / height of every picture; returns { H, rects } in units of the box width
   const cl = r => Math.min(1.6, Math.max(.62, r || .8)), rs = rs0.map(cl), n = rs.length, rects = new Array(n);
