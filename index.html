@@ -7,7 +7,7 @@
 <title>Gallery</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script src="config.js?v=7"></script>
@@ -731,8 +731,9 @@
   .tht { border: 1px solid var(--line); border-radius: 16px; padding: 10px; text-align: left; background: var(--card2); }
   .tht.on { border: 2px solid var(--gold); padding: 9px; } .tht b { display: block; font-size: 13.5px; margin-top: 8px; } .tht small { color: var(--mute); font-size: 11.5px; }
   .thsw { display: flex; height: 38px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); } .thsw i { flex: 1; }
-  body.orig .fcard .th, body.orig .tile .th { aspect-ratio: auto; min-height: 90px; }
-  body.orig .feedbox.g2, body.orig .g2 { align-items: start; }
+  body[data-page="album"].orig .tile .th { aspect-ratio: auto; min-height: 90px; }
+  body[data-page="album"].orig .g2 { display: block !important; column-count: 2; column-gap: 12px; } /* no empty space in the middle: tall and wide items stack up and down */
+  body[data-page="album"].orig .g2 > * { break-inside: avoid; display: block; width: 100%; margin: 0 0 12px; }
   /* =================== V27 new looks: X / Facebook style Profile, Invite page, Plans page =================== */
   .xp { background: var(--card); border: 1px solid var(--line2); border-radius: 22px; overflow: hidden; margin-bottom: 14px; }
   .xcover { height: 120px; background: var(--card2) center/cover no-repeat; background-image: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--mid) 14%, transparent) 14px 16px), linear-gradient(135deg, color-mix(in srgb, var(--mid) 38%, var(--card2)), var(--card2)); }
@@ -771,6 +772,31 @@
   .pc2 h3 { font-family: var(--serif); font-size: 26px; margin: 12px 0 2px; } .pc2 .sub { color: var(--mute); font-size: 13.5px; }
   .pc2 ul { list-style: none; margin: 14px 0; display: grid; gap: 9px; } .pc2 li { display: flex; gap: 9px; align-items: flex-start; font-size: 14px; } .pc2 li .i { width: 17px; height: 17px; color: var(--gold); flex: none; margin-top: 2px; } .pc2.rose li .i { color: var(--rose); }
   .pc2 .tdur { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; } .pc2 .tdur span { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line2); font-size: 12px; font-weight: 700; }
+  /* =================== V28: smaller interface, pink + gold frames, brand =================== */
+  html[data-size="s"] body { zoom: .78; } html[data-size="m"] body { zoom: .88; } html[data-size="l"] body { zoom: 1; }
+  :root { --pink: #FF4FA3; --pinkg: rgba(255,79,163,.42); --fbg: var(--card); --fglow: 0 0 0 0 transparent; }
+  :root[data-mode="light"] { --pink: #D81B7A; --pinkg: rgba(216,27,122,.28); }
+  :root:not([data-theme="ivory"]) { --fglow: 0 14px 34px -20px var(--glowc); }
+  .brand2 { display: inline-flex; align-items: baseline; gap: 6px; line-height: 1; } .brand2 .b1 { font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--text); }
+  .brand2 .b2, #splash .b2 { font-family: "Great Vibes", "Snell Roundhand", cursive; font-style: normal; font-weight: 400; font-size: 27px; letter-spacing: .01em; color: var(--pink); text-shadow: 0 0 14px var(--pinkg); text-transform: none; }
+  #splash #sn .b1 { font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--text); } #splash #sn .b2 { font-size: 40px; }
+  /* gold double frame (outer line + inner line) */
+  .cc, .menu, .xp, .box, .rv, .rshare, .pc2, .dashc, .invcard, .savedbox, .xup, .lcard, .pq, .mcard { box-shadow: inset 0 0 0 4px var(--fbg), inset 0 0 0 5px color-mix(in srgb, var(--mid) 50%, transparent), var(--fglow) !important; }
+  .adbn, .rhero, .mcc2 { --fbg: var(--ink); box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 5px color-mix(in srgb, var(--inkacc) 55%, transparent), var(--fglow) !important; }
+  /* pink frame: Free Rose task and Rose things */
+  .taskc, .pc2.rose, .mstrip.t-lite { border: 1px solid var(--pink) !important; box-shadow: inset 0 0 0 4px var(--card), inset 0 0 0 5px color-mix(in srgb, var(--pink) 55%, transparent), 0 0 22px -8px var(--pinkg) !important; }
+  .taskc .ti { background: var(--pink) !important; color: #fff !important; } .taskc small { color: var(--pink) !important; }
+  .taskc .bar i, .taskc .pbar i { background: var(--pink) !important; }
+  .taskc.tc3 { padding: 16px 16px 16px 14px; gap: 14px; align-items: center; } .taskc.tc3 .ti { width: 54px; height: 54px; border-radius: 16px; } .taskc.tc3 .ti .i { width: 28px; height: 28px; }
+  .taskc.tc3 small { display: flex; align-items: center; gap: 8px; letter-spacing: .16em; font-size: 10.5px; font-weight: 800; } .taskc.tc3 small::before, .taskc.tc3 small::after { content: ""; width: 18px; height: 1px; background: currentColor; opacity: .7; } .taskc.tc3 small::after { flex: none; }
+  .taskc.tc3 b { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.3; margin: 6px 0; white-space: normal; } .taskc.tc3 .tp { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--mute); } .taskc.tc3 .tp .i { width: 16px; height: 16px; color: var(--pink); }
+  /* Premium page: three framed boxes in one row */
+  .pq3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .pq { border: 1px solid var(--line2) !important; border-radius: 18px; background: var(--card); padding: 10px 8px 8px; text-align: left; display: flex; flex-direction: column; gap: 8px; --fbg: var(--card); min-width: 0; }
+  .pq .pqh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; min-width: 0; } .pq .pqh > .i { width: 14px; height: 14px; color: var(--gold); flex: none; }
+  .pq .pqi { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--mid); color: var(--onmetal); } .pq .pqi .i { width: 18px; height: 18px; }
+  .pq .pqt { order: 3; flex: 0 0 100%; min-width: 0; } .pq .pqt small { display: block; font-size: 10.5px; font-weight: 700; color: var(--gold); margin-bottom: 2px; } .pq .pqt b { display: block; font-size: 12px; line-height: 1.25; font-weight: 700; }
+  .pq .pqf { display: flex; align-items: center; gap: 5px; padding-top: 7px; border-top: 1px solid var(--line); font-size: 10.5px; color: var(--mute); } .pq .pqf .i { width: 14px; height: 14px; color: var(--gold); flex: none; } .pq .pqf span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body::before { display: none; }
   header#top, nav, #sheet, #vsheet { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   header#top { background: var(--bg); border-bottom: 1px solid var(--line2); }
@@ -979,23 +1005,23 @@ function cdParts(until) {
 const activeUntil = k => { const u = me?.[k + "_until"]; return u && new Date(u).getTime() > nowMs() ? u : null; };
 
 /* ---------- theme / prefs (Auto, Ivory, Dark) ---------- */
-const prefs = { mode: LS.get("gv_mode", "dark"), theme: LS.get("gv_theme", "ivory"), orig: LS.get("gv_orig", "0") }; // new members: Ivory theme in Dark mode
+const prefs = { mode: LS.get("gv_mode", "dark"), theme: LS.get("gv_theme", "ivory"), orig: LS.get("gv_orig", "0"), size: LS.get("gv_size", "m") }; // new members: Ivory theme in Dark mode
 if (!["auto", "light", "dark"].includes(prefs.mode)) prefs.mode = "auto";
-const savePrefs = () => { LS.set("gv_mode", prefs.mode); LS.set("gv_theme", prefs.theme); LS.set("gv_orig", prefs.orig); };
+const savePrefs = () => { LS.set("gv_mode", prefs.mode); LS.set("gv_theme", prefs.theme); LS.set("gv_orig", prefs.orig); LS.set("gv_size", prefs.size); };
 function resolvedMode() {
   if (prefs.mode !== "auto") return prefs.mode;
   if (tg?.colorScheme) return tg.colorScheme === "light" ? "light" : "dark";
   return matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 function applyTheme() {
-  document.documentElement.dataset.mode = resolvedMode(); document.documentElement.dataset.theme = prefs.theme || "ivory"; document.body.classList.toggle("orig", prefs.orig === "1");
+  document.documentElement.dataset.mode = resolvedMode(); document.documentElement.dataset.theme = prefs.theme || "ivory"; document.documentElement.dataset.size = prefs.size || "m"; document.body.classList.toggle("orig", prefs.orig === "1");
   try { const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(); tg?.setHeaderColor?.(bg); tg?.setBackgroundColor?.(bg); tg?.setBottomBarColor?.(bg); } catch {}
   if ($("themeBtn")) $("themeBtn").innerHTML = ic(resolvedMode() === "dark" ? "sun" : "moon");
 }
 
 matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", () => prefs.mode === "auto" && applyTheme());
 applyTheme();
-$("sn").textContent = C.APP_TITLE; document.title = C.APP_TITLE;
+$("sn").innerHTML = brandHTML(); document.title = C.APP_TITLE;
 
 /* ---------- api ---------- */
 const refParam = new URLSearchParams(location.search).get("ref");
@@ -1007,6 +1033,7 @@ const goodNet = () => {
   if (c) { if (c.saveData) return false; if (c.effectiveType && c.effectiveType !== "4g") return false; if (c.downlink && c.downlink < 3) return false; if (c.rtt && c.rtt > 400) return false; return true; }
   return NET.ms !== null && NET.ms < 800; // no Network API (iPhone): judge by how fast the app's own requests were
 };
+const INVAL = new Set(["redeem", "profile_update", "pm_set", "pm_clear", "my_post_create", "my_post_edit", "my_post_delete", "daily_claim", "ticket_create", "fav_clear"]);
 async function api(action, data = {}, opts = {}) {
   const t0 = performance.now();
   const r = await fetch(`${C.SUPABASE_URL}/functions/v1/api`, {
@@ -1017,8 +1044,10 @@ async function api(action, data = {}, opts = {}) {
   { const dt = performance.now() - t0; NET.ms = NET.ms === null ? dt : NET.ms * .7 + dt * .3; }
   if (r.status === 401 && !inTg) { LS.del("gv_web"); webAuth = null; }
   if (!r.ok) throw new Error(j.error || ("Error " + r.status));
+  if (INVAL.has(action)) dropTabCache();
   return j;
 }
+(() => { const si = window.setInterval; window.setInterval = (f, ms, ...a) => si(typeof f === "function" ? () => { try { f(...a); } catch { /* the page is kept alive but its nodes are away */ } } : f, ms); })();
 let toastT;
 function toast(t) { const el = $("toast"); el.textContent = t; el.style.display = "block"; clearTimeout(toastT); toastT = setTimeout(() => el.style.display = "none", 2300); }
 
@@ -1077,12 +1106,26 @@ function mirrorTick() { clearInterval(mirrorHb); if ($("viewer").classList.conta
 /* ---------- router ---------- */
 const tabHist = ["home"]; let lastBackAt = 0;
 function dropKept(e) { if (e.keep) { e.keep.observers.forEach(o => o.disconnect()); e.keep.timers.forEach(t => { clearInterval(t); clearTimeout(t); }); e.keep = null; } }
+/* Pages stay alive: when you leave a page (sub page or tab) its list, scroll place and loaded pages are kept and come back untouched,
+   so changing page never reloads. A tab is rebuilt only after 10 minutes, after the app was away for 5 minutes, after something important
+   changed (code redeemed, profile edited, post created ...) or when you tap the tab you are already on. */
+const tabStacks = {}, tabAt = {}, CACHED_TABS = ["home", "explore", "premium", "profile"], TAB_TTL = 10 * 60 * 1000;
+function keepPage(e) { if (e && !e.keep && app.childNodes.length) { e.keep = { nodes: [...app.childNodes], observers, timers, viewIO, y: window.scrollY }; observers = []; timers = []; viewIO = null; app.replaceChildren(); } }
+function dropTabCache() { Object.keys(tabStacks).forEach(k => { tabStacks[k].forEach(dropKept); delete tabStacks[k]; }); }
 function nav(r, p = {}, noHist) {
-  if (TABS.includes(r)) { stack.forEach(dropKept); stack.length = 0; if (!noHist && tabHist[tabHist.length - 1] !== r) { tabHist.push(r); if (tabHist.length > 30) tabHist.shift(); } }
-  else { // opening a sub page: the page we leave stays alive (list, scroll place, loaded pages) and comes back untouched on Back
-    const cur = stack[stack.length - 1];
-    if (cur && !cur.keep && app.childNodes.length) { cur.keep = { nodes: [...app.childNodes], observers, timers, viewIO, y: window.scrollY }; observers = []; timers = []; viewIO = null; app.replaceChildren(); }
+  if (TABS.includes(r)) {
+    const top = stack[stack.length - 1], curTab = stack[0] && stack[0].r;
+    if (r === curTab) stack.forEach(dropKept);
+    else if (top && CACHED_TABS.includes(curTab)) { keepPage(top); tabStacks[curTab] = stack.slice(); }
+    else stack.forEach(dropKept);
+    if (!noHist && tabHist[tabHist.length - 1] !== r) { tabHist.push(r); if (tabHist.length > 30) tabHist.shift(); }
+    const saved = r !== curTab && CACHED_TABS.includes(r) ? tabStacks[r] : null;
+    stack.length = 0;
+    if (saved && saved.length && saved[saved.length - 1].keep && Date.now() - (tabAt[r] || 0) < TAB_TTL) { delete tabStacks[r]; stack.push(...saved); restorePage(stack[stack.length - 1]); return; }
+    if (tabStacks[r]) { tabStacks[r].forEach(dropKept); delete tabStacks[r]; }
+    stack.push({ r, p }); tabAt[r] = Date.now(); render(); return;
   }
+  keepPage(stack[stack.length - 1]);
   stack.push({ r, p }); render();
 }
 function restorePage(e) {
@@ -1099,13 +1142,14 @@ function back() {
   if (Date.now() - lastBackAt < 2000) { try { hitFlush(true); } catch {} if (tg?.close) tg.close(); return; }
   lastBackAt = Date.now(); toast("Press back again to exit");
 }
+function brandHTML() { const w = String(C.APP_TITLE || "Gallery").split(" "), last = w.pop(); return (w.length ? `<span class="b1">${esc(w.join(" "))}</span> ` : "") + `<em class="b2">${esc(last)}</em>`; }
 function chrome(r, p) { // header, bell, bottom bar of a page (also used when a kept page comes back)
-  document.body.classList.remove("chatmode");
+  document.body.classList.remove("chatmode"); document.body.dataset.page = r;
   const sub = !TABS.includes(r);
   $("top").hidden = false; $("nav").hidden = false;
   $("hl").innerHTML = sub
     ? `<button class="back" data-act="back">${ic("back")}<span>Back</span></button><span id="pgtitle">${esc(p.title || TITLES[r] || "")}</span>`
-    : `<svg><use href="#logo"/></svg><b>${esc(C.APP_TITLE)}</b>`;
+    : `<svg><use href="#logo"/></svg><b class="brand2">${brandHTML()}</b>`;
   $("themeBtn").innerHTML = ic(resolvedMode() === "dark" ? "sun" : "moon");
   drawBell();
   const navTab = TABS.includes(r) ? r : (stack.find(s => TABS.includes(s.r))?.r || "profile");
@@ -1187,7 +1231,7 @@ function openDeepLink() {
 let FLOW_ON = true, FLOW_VIDEO = false, FLOW_STEP = 5000, FLOW_STAGGER = 0, FLOW_WAVE = 10; // set from Admin > Preview flow
 function applyFlow() {
   const n = (k, d, lo, hi) => { const v = Number(settings[k]); return isFinite(v) && settings[k] !== "" && settings[k] != null ? Math.min(hi, Math.max(lo, v)) : d; };
-  FLOW_ON = settings.flow_on !== "0" && prefs.orig !== "1"; FLOW_VIDEO = settings.flow_video === "1"; FLOW_STEP = n("flow_step", 5, 2, 20) * 1000; FLOW_STAGGER = n("flow_gap", 0, 0, 3) * 1000; FLOW_WAVE = Math.round(n("flow_wave", 10, 1, 20));
+  FLOW_ON = settings.flow_on !== "0"; FLOW_VIDEO = settings.flow_video === "1"; FLOW_STEP = n("flow_step", 5, 2, 20) * 1000; FLOW_STAGGER = n("flow_gap", 0, 0, 3) * 1000; FLOW_WAVE = Math.round(n("flow_wave", 10, 1, 20));
 }
 function flowLoad(ss, from, count) { // load the next pictures early so a slide is never empty
   const sl = ss.children, n = sl.length;
@@ -1248,7 +1292,8 @@ function hitFlush(keepalive) {
   while ((hitQ.m.length || hitQ.f.length || hitQ.p.length) && guard++ < 12) api("views", { ids: hitQ.m.splice(0, 60), files: hitQ.f.splice(0, 60), posts: hitQ.p.splice(0, 60) }, { keepalive: !!keepalive }).catch(() => {});
 }
 function hit(id, kind) { if (!id) return; (kind === "post" ? hitQ.p : kind ? hitQ.f : hitQ.m).push(String(id)); if (hitQ.m.length + hitQ.f.length + hitQ.p.length >= 400) hitFlush(); }
-document.addEventListener("visibilitychange", () => { if (document.hidden) hitFlush(true); });
+let awayAt = 0;
+document.addEventListener("visibilitychange", () => { if (document.hidden) { awayAt = Date.now(); hitFlush(true); } else if (awayAt && Date.now() - awayAt > 5 * 60 * 1000) dropTabCache(); });
 addEventListener("pagehide", () => hitFlush(true));
 window.addEventListener("pagehide", hitFlush);
 
@@ -1384,7 +1429,7 @@ function cmzSoon(box) { cmzQ.add(box); if (!cmzRaf) cmzRaf = requestAnimationFra
 function fitBox(el) {
   const box = el && el.closest && el.closest(".cmz"); if (box) return cmzSoon(box);
   if (document.body.classList.contains("orig") && el && el.closest) { // Settings > Original size: a folder / file card takes the shape of its picture
-    const th = el.closest(".fcard .th, .tile .th"); if (!th) return; const w = el.naturalWidth || el.videoWidth, h = el.naturalHeight || el.videoHeight;
+    const th = document.body.dataset.page === "album" && el.closest(".tile .th"); if (!th) return; const w = el.naturalWidth || el.videoWidth, h = el.naturalHeight || el.videoHeight;
     if (w > 8 && h > 8 && !th.dataset.fit) { th.dataset.fit = "1"; th.style.aspectRatio = String(Math.min(2.4, Math.max(.4, w / h))); }
   }
 }
@@ -1588,6 +1633,9 @@ PAGES.allfolders = async function () {
 
 /* ---------- explore: search + category rail + community ---------- */
 let xq = "";
+function taskPremium(t) {
+  return `<button class="taskc tc3" data-act="go" data-r="space"><span class="ti">${ic("gift")}</span><div class="tb"><small>FREE ROSE TASK</small><b>${esc(t.text || t.title || "Free Rose task")}</b><span class="tp">${ic("check")}${t.approved} of ${t.need} approved${t.pending ? ` · ${t.pending} waiting` : ""}</span></div>${ic("next")}</button>`;
+}
 function taskFeed(t) { // Feed: no progress bar, the text in 2 lines
   const parts = String(t.text || t.title || "Free Rose task").split(/(?<=[.!?])\s+/), l1 = parts[0], l2 = parts.slice(1).join(" ");
   return `<button class="taskc tc2" data-act="go" data-r="space"><span class="ti">${ic("gift")}</span><div class="tb"><b>${esc(l1)}</b>${l2 ? `<span class="tp">${esc(l2)}</span>` : ""}</div>${ic("next", "mute")}</button>`;
@@ -1672,11 +1720,11 @@ const tierTag = m => { const t = tierOfM(m); return t === "lite" ? `<span class=
 async function taskInto(id) { try { const t = await api("task_info"), el = $(id); if (el && t.on) el.innerHTML = taskHTML(t); } catch { /* task not set up yet */ } }
 PAGES.premium = async function () {
   const ads = settings.premium_ads_on !== "0", tn = activeUntil("expensive") ? "expensive" : activeUntil("lite") ? "lite" : "none";
-  app.innerHTML = `<div class="pad">${ads ? `<button class="adbn" data-act="go" data-r="referral"><svg class="i art"><use href="#i-gift"/></svg><span class="ai">${ic("gift")}</span><div class="at"><small>Invite &amp; earn</small><b>Invite friends,<br>get Premium</b><span class="s">${me.ref_count || 0} joined · more friends, more free days</span></div><span class="go">Invite${ic("next")}</span></button>
-    <button class="adbn plb" data-act="go" data-r="plans"><span class="bdg r"><span class="gm">${ic("gem")}</span><em>Rose</em></span><div class="at"><small>Premium plans</small><b>View plans</b><span class="s" id="plbs">${tn === "none" ? "See what Rose and Royal unlock" : TIER[tn].full + " is active"}</span></div><span class="bdg g"><span class="gm">${ic("crown")}</span><em>Royal</em></span></button>` : `<div class="minibtns"><button class="btn sm" data-act="go" data-r="plans">${ic("crown")}View plans</button><button class="btn gh sm" data-act="go" data-r="plans" data-p='{"code":1}'>${ic("key")}I have a code</button></div>`}
+  const box = (r, ico, t, b, fi, ft) => `<button class="pq" data-act="go" data-r="${r}"><div class="pqh"><span class="pqi">${ic(ico)}</span><div class="pqt"><small>${t}</small><b>${b}</b></div>${ic("next")}</div><div class="pqf">${ic(fi)}<span>${ft}</span></div></button>`;
+  app.innerHTML = `<div class="pad">${ads ? `<div class="pq3">${box("referral", "gift", "Invite &amp; Earn", "Invite Friends, get Premium", "users", `${me.ref_count || 0} joined`)}${box("plans", "gem", "Premium Plans", tn === "none" ? "View plans" : TIER[tn].full, "crown", "more benefits")}${box("plans", "crown", "Rose", "Rose &amp; Royal", "gem", "unlock more")}</div>` : `<div class="minibtns"><button class="btn sm" data-act="go" data-r="plans">${ic("crown")}View plans</button></div>`}
     <div id="tkc"></div><div id="dyc"></div>
     <div class="sec">Premium folders</div><div id="pl"></div></div>`;
-  taskInto("tkc"); dailyInto("dyc");
+  api("task_info").then(t => { const el = $("tkc"); if (el && t && t.on) el.innerHTML = taskPremium(t); }).catch(() => {}); dailyInto("dyc");
   mountList($("pl"), { src: "prem", grid: "g2", fetch: (p, s) => api("list", { tier: "locked", sort: "new", page: p, size: s }), empty: "<b>No premium folders yet</b>New collections will appear here soon." }); // sub folders and single premium files, no main folders
 };
 
@@ -2308,14 +2356,16 @@ PAGES.settings = async function () {
     <div class="srow" style="border:0;padding-bottom:0"><div>Theme<small>Pick a look, then Dark or Light</small></div></div>
     <div class="thg">${TH.map(([v, n, d, c]) => `<button class="tht ${prefs.theme === v ? "on" : ""}" data-act="settheme" data-v="${v}"><div class="thsw">${c.map(x => `<i style="background:${x}"></i>`).join("")}</div><b>${n}</b><small>${d}</small></button>`).join("")}</div>
     <div class="srow"><div>Mode<small>Auto follows your phone</small></div>${seg("setmode", [["dark", "Dark"], ["light", "Light"], ["auto", "Auto"]], prefs.mode)}</div>
-    <div class="srow"><div>Original size cards<small>Folders keep each picture's own shape (no crop). Preview is off.</small></div><button class="switch ${prefs.orig === "1" ? "on" : ""}" data-act="setorig" aria-label="Original size cards"></button></div>
+    <div class="srow"><div>Interface size<small>Smaller text and icons everywhere</small></div>${seg("setsize", [["s", "Compact"], ["m", "Normal"], ["l", "Large"]], prefs.size)}</div>
+    <div class="srow"><div>Original size inside folders<small>Files keep their own shape (no crop) when you open a folder. Home, All Folders and categories stay as they are.</small></div><button class="switch ${prefs.orig === "1" ? "on" : ""}" data-act="setorig" aria-label="Original size cards"></button></div>
     <div class="srow"><div>Notifications<small>New posts and rewards</small></div><button class="switch ${me.notify ? "on" : ""}" data-act="notify" aria-label="Notifications"></button></div></div>
     ${inTg ? "" : `<div class="box" style="padding:6px 20px"><button class="srow" data-act="logout"><span>Log out</span>${ic("out")}</button></div>`}
     <p class="mute" style="text-align:center;font-size:12.5px;margin-top:18px">${esc(C.APP_TITLE)}</p></div>`;
 };
 ACT.setmode = d => { prefs.mode = d.v; savePrefs(); applyTheme(); PAGES.settings(); };
+ACT.setsize = d => { prefs.size = d.v; savePrefs(); applyTheme(); PAGES.settings(); };
 ACT.settheme = d => { prefs.theme = d.v; savePrefs(); applyTheme(); PAGES.settings(); };
-ACT.setorig = () => { prefs.orig = prefs.orig === "1" ? "0" : "1"; savePrefs(); applyFlow(); applyTheme(); PAGES.settings(); toast(prefs.orig === "1" ? "Original size on" : "Original size off"); };
+ACT.setorig = () => { prefs.orig = prefs.orig === "1" ? "0" : "1"; savePrefs(); applyTheme(); PAGES.settings(); toast(prefs.orig === "1" ? "Original size on" : "Original size off"); };
 ACT.logout = () => { LS.del("gv_web"); location.reload(); };
 ACT.notify = async () => {
   const want = !me.notify;
