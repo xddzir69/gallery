@@ -798,6 +798,8 @@
   .pq .pqt { order: 3; flex: 0 0 100%; min-width: 0; } .pq .pqt small { display: block; font-size: 10.5px; font-weight: 700; color: var(--gold); margin-bottom: 2px; } .pq .pqt b { display: block; font-size: 12px; line-height: 1.25; font-weight: 700; }
   .pq .pqf { display: flex; align-items: center; gap: 5px; padding-top: 7px; border-top: 1px solid var(--line); font-size: 10.5px; color: var(--mute); } .pq .pqf .i { width: 14px; height: 14px; color: var(--gold); flex: none; } .pq .pqf span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tile .th .pl { width: 56px; height: 56px; } .tile .th .pl .i { width: 24px; height: 24px; }
+  div.sl[data-v] { background-color: #15151a; }
+  .th[data-vid="1"] .sl, .th[data-vid="1"] .ss { border-radius: inherit; }
   body::before { display: none; }
   header#top, nav, #sheet, #vsheet { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   header#top { background: var(--bg); border-bottom: 1px solid var(--line2); }
@@ -1348,7 +1350,7 @@ function slidesHTML(list, locked) {
     if (t.type === "video") {
       // V21: a video never plays by itself. A cover/thumbnail shows when there is one, otherwise the first frame; it plays when opened.
       if (t.thumb) return `<img class="sl${on}" data-v="1"${md} draggable="false" alt="" decoding="async" style="${pv}" ${key}="${esc(t.thumb)}"${t.url ? ` data-full="${esc(t.url)}"` : ""} onerror="thumbFail(this)">`;
-      return `<video class="sl${on}" data-v="1"${md} muted playsinline preload="metadata" style="${pv}" ${key}="${esc(t.url)}#t=0.001"></video>`;
+      return `<div class="sl${on}" data-v="1"${md} style="${pv}"></div>`; // V31: no <video> element in a grid (some phones draw it as a small oval); run Settings > Thumbnails to give old videos a picture
     }
     if (t.thumb) return `<img class="sl${on}"${md} draggable="false" alt="" decoding="async" style="${pv}" ${key}="${esc(t.thumb)}"${t.url ? ` data-full="${esc(t.url)}"` : ""} onerror="thumbFail(this)">`; // a picture with a small thumbnail is sent as the thumbnail only
     return `<img class="sl${on}"${md} draggable="false" alt="" decoding="async" style="${pv}" ${key}="${esc(t.url)}">`;
@@ -1358,7 +1360,7 @@ document.addEventListener("load", e => { const t = e.target; if (t && t.tagName 
 /* a card thumbnail that is missing (older files) falls back to the original file */
 function thumbFail(i) {
   const f = i.dataset.full; if (!f) return; i.removeAttribute("onerror"); i.removeAttribute("data-full");
-  if (i.dataset.v) { const v = document.createElement("video"); v.className = i.className; v.dataset.v = "1"; if (i.dataset.mid) { v.dataset.mid = i.dataset.mid; if (i.dataset.views) v.dataset.views = i.dataset.views; if (i.dataset.file) v.dataset.file = "1"; } v.muted = true; v.playsInline = true; v.preload = "metadata"; v.setAttribute("style", i.getAttribute("style") || ""); v.src = f + "#t=0.001"; i.replaceWith(v); } else i.src = f;
+  if (i.dataset.v) { const v = document.createElement("div"); v.className = i.className; v.dataset.v = "1"; if (i.dataset.mid) { v.dataset.mid = i.dataset.mid; if (i.dataset.views) v.dataset.views = i.dataset.views; if (i.dataset.file) v.dataset.file = "1"; } v.setAttribute("style", i.getAttribute("style") || ""); i.replaceWith(v); } else i.src = f;
 }
 const eyeHTML = (th, locked) => { const t = th[0]; return !locked && t && !t.locked && t.views != null && (t.mid || t.id) ? `<span class="eye">${ic("eye")}<b>${short(t.views)}</b></span>` : ""; };
 const lockHTML = `<div class="lk"><span class="lkc">${ic("lock")}</span></div>`;
