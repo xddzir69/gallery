@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Admin</title>
@@ -453,7 +455,8 @@
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
   <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><path d="M7.5 7.5a6.4 6.4 0 000 9M16.5 7.5a6.4 6.4 0 010 9M4.6 4.6a10.5 10.5 0 000 14.8M19.4 4.6a10.5 10.5 0 010 14.8"/></symbol>
   <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 005 5L12 19l-3-3 5.5-9.5zM5 19l3-3"/></symbol>
-  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 010 12"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4.5h12.5l-2.3 4 2.3 4H5"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 010 12"/></symbol>
 </svg>
 
 <div class="login" id="loginBox">
@@ -617,6 +620,9 @@
     </section>
 
     <!-- USER UPLOADS -->
+    <section id="t-reports" hidden><div class="hero"><h2>Reports</h2><span class="orn"></span></div>
+      <div class="card"><div class="row between"><div class="chips" id="rpF"><button data-v="open" class="on">Open</button><button data-v="done">Handled</button><button data-v="all">All</button></div><span class="sm mute" id="rpC"></span></div><div id="rpList" style="margin-top:12px"></div></div>
+    </section>
     <section id="t-uploads" hidden><div class="hero"><h2>Member posts</h2><span class="orn"></span></div>
       <div class="card"><div class="row"><select id="uuS" style="width:auto;min-width:190px"></select><input type="text" id="uuQ" placeholder="Telegram ID (optional)" style="flex:1;min-width:160px"><button class="btn" id="uuGo">Show</button></div><div class="mute sm" id="uuInfo" style="margin-top:8px"></div></div>
       <div id="uuBulk" class="bulk" hidden><b id="uuSelN">0 selected</b><button class="btn xs" id="uuBA">Approve</button><button class="btn dg xs" id="uuBR">Decline</button><button class="btn gh xs" id="uuBC">Clear</button></div>
@@ -636,7 +642,6 @@
     <section id="t-flow" hidden><div class="hero"><h2>Preview flow</h2><span class="orn"></span></div>
       <div class="card"><div class="row between"><div><h3 style="margin:0">Preview flow</h3><div class="sm mute">Folder cards show their pictures one after another.</div></div><label class="ck" style="margin:0"><input type="checkbox" id="flOnAll"> On</label></div>
         <div style="margin-top:16px"><div class="row between"><span class="sm mute">Picture time</span><b class="stat" id="flStepV" style="font-size:22px">5 s</b></div><input type="range" id="flStep" min="2" max="20" step="1" style="width:100%"></div>
-        <label class="ck" style="margin-top:14px"><input type="checkbox" id="flLv"> Blurred video preview in locked folders</label>
         <details class="mored"><summary>Advanced: delay between cards</summary>
           <div style="margin-top:10px"><div class="row between"><span class="sm mute">Delay between cards (0 = all change together)</span><b class="stat" id="flGapV" style="font-size:22px">0 s</b></div><input type="range" id="flGap" min="0" max="3" step="0.5" style="width:100%"></div>
           <div style="margin-top:10px"><div class="row between"><span class="sm mute">Delay restarts after this many cards</span><b class="stat" id="flWaveV" style="font-size:22px">10</b></div><input type="range" id="flWave" min="1" max="20" step="1" style="width:100%"></div></details>
@@ -690,6 +695,7 @@
         <label class="ck" style="margin-bottom:12px"><input type="checkbox" id="avOn"> Auto views and likes are ON</label>
         <div class="cols"><label class="f"><span>Views: at least (per post, per day)</span><input type="number" id="avMin" min="0" max="1000"></label><label class="f"><span>Views: at most</span><input type="number" id="avMax" min="0" max="1000"></label><label class="f"><span>Likes: at least</span><input type="number" id="alMin" min="0" max="1000"></label><label class="f"><span>Likes: at most</span><input type="number" id="alMax" min="0" max="1000"></label></div>
         <button class="btn" id="avSave">Save</button> <span class="sm mute">Needs supabase_v27.sql</span></div>
+      <div class="card"><div class="row between"><h3 style="margin:0">App errors</h3><span><button class="btn gh xs" id="erRef">Refresh</button> <button class="btn dg xs" id="erClr">Clear</button></span></div><p class="sm mute" style="margin:8px 0">Short reports of real bugs sent by members' phones (latest 40). Shows the phone, page and message.</p><div id="erList"></div></div>
       <div class="card"><h3>File storage (Cloudflare R2)</h3><p class="sm mute" id="stInfo" style="margin-bottom:12px"></p>
         <div id="stUse" style="margin-bottom:14px"></div>
         <div class="row"><button class="btn gh" id="stTest">Test storage</button><button class="btn gh" id="stUseBtn">Refresh usage</button><button class="btn" id="stMove">Move old files to R2</button><button class="btn gh" id="stStop" hidden>Stop</button></div>
@@ -735,9 +741,9 @@ $("pass").addEventListener("keydown", e => { if (e.key === "Enter") $("loginBtn"
 $("logoutBtn").onclick = async () => { await sb.auth.signOut(); refreshUI(); };
 
 /* tabs */
-const TABS = [["dash", "chart", "Dashboard"], ["upload", "up", "Upload"], ["structure", "tree", "Structure"], ["media", "img", "Data"], ["cats", "grid", "Category"], ["trash", "trash", "Recycle bin"], ["schedule", "cal", "Schedule"], ["live", "live", "Live screen"], ["users", "user", "Users"], ["tickets", "ticket", "Support chats"], ["uploads", "folder", "Member posts"], ["premium", "crown", "Plans and codes"], ["notify", "bell", "Announce"], ["flow", "sliders", "Preview flow"], ["chat", "chat", "Community chat"], ["settings", "sliders", "Settings"]];
+const TABS = [["dash", "chart", "Dashboard"], ["upload", "up", "Upload"], ["structure", "tree", "Structure"], ["media", "img", "Data"], ["cats", "grid", "Category"], ["trash", "trash", "Recycle bin"], ["reports", "flag", "Reports"], ["schedule", "cal", "Schedule"], ["live", "live", "Live screen"], ["users", "user", "Users"], ["tickets", "ticket", "Support chats"], ["uploads", "folder", "Member posts"], ["premium", "crown", "Plans and codes"], ["notify", "bell", "Announce"], ["flow", "sliders", "Preview flow"], ["chat", "chat", "Community chat"], ["settings", "sliders", "Settings"]];
 function buildTabs() {
-  const GROUPS = [["Overview", ["dash"]], ["Content", ["upload", "schedule", "structure", "media", "cats", "flow", "trash"]], ["People", ["live", "users", "chat", "tickets", "uploads"]], ["Premium", ["premium"]], ["System", ["notify", "settings"]]];
+  const GROUPS = [["Overview", ["dash"]], ["Content", ["upload", "schedule", "structure", "media", "cats", "flow", "trash"]], ["People", ["live", "users", "chat", "tickets", "uploads", "reports"]], ["Premium", ["premium"]], ["System", ["notify", "settings"]]];
   const cur = document.querySelector(".tab.on")?.dataset.t;
   $("tabs").innerHTML = GROUPS.map(([g, ks]) => `<div class="grp">${g}</div>` + ks.map(k => { const [, i, l] = TABS.find(t => t[0] === k); return `<button class="tab ${k === cur ? "on" : ""}" data-t="${k}">${ic(i)}<span class="lb">${l}</span>${k === "tickets" ? '<span class="bd" id="tkBd" hidden></span>' : ""}${k === "uploads" ? '<span class="bd" id="uuBd" hidden></span>' : ""}${k === "settings" ? '<span class="bd" id="stBd" hidden></span>' : ""}</button>`; }).join("")).join("");
 }
@@ -752,7 +758,7 @@ function show(t) {
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.t === t));
   document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== "t-" + t);
   clearInterval(tkTimer);
-  ({ dash: loadDash, media: () => loadMedia(true), cats: loadCats, structure: loadStructure, trash: loadTrash, schedule: loadSchedule, live: () => { loadLive(); tkTimer = setInterval(loadLive, 5000); }, users: loadUsers, premium: loadPremium, notify: loadNotify, tickets: () => { emptyThread(); loadTickets(); tkTimer = setInterval(() => { loadTickets(); if (tkOpen && !($("tkR") && $("tkR").value)) openTicket(tkOpen, true); }, 8000); }, uploads: () => loadUU(true), flow: loadFlow, chat: () => { loadChatAdmin(); tkTimer = setInterval(drawChatAdmin, 6000); }, settings: loadSettings }[t] || (() => {}))();
+  ({ dash: loadDash, reports: loadReports, media: () => loadMedia(true), cats: loadCats, structure: loadStructure, trash: loadTrash, schedule: loadSchedule, live: () => { loadLive(); tkTimer = setInterval(loadLive, 5000); }, users: loadUsers, premium: loadPremium, notify: loadNotify, tickets: () => { emptyThread(); loadTickets(); tkTimer = setInterval(() => { loadTickets(); if (tkOpen && !($("tkR") && $("tkR").value)) openTicket(tkOpen, true); }, 8000); }, uploads: () => loadUU(true), flow: loadFlow, chat: () => { loadChatAdmin(); tkTimer = setInterval(drawChatAdmin, 6000); }, settings: loadSettings }[t] || (() => {}))();
   scrollTo(0, 0);
 }
 $("tabs").onclick = e => { const b = e.target.closest(".tab"); if (b) show(b.dataset.t); };
@@ -761,6 +767,32 @@ async function badges() {
   const uu = $("uuBd"); if (uu) { uu.hidden = !u.count; uu.textContent = u.count || ""; }
   const b = $("tkBd"); if (b) { b.hidden = !t.count; b.textContent = t.count || ""; }
   thCheck(); // files without a thumbnail show as a number on the Settings tab
+}
+
+/* ---------- reports (community posts and comments) ---------- */
+let rpFilter = "open";
+$("rpF").onclick = e => { const b = e.target.closest("button"); if (!b) return; rpFilter = b.dataset.v; document.querySelectorAll("#rpF button").forEach(x => x.classList.toggle("on", x === b)); loadReports(); };
+async function loadReports() {
+  let q = sb.from("reports").select("*").order("created_at", { ascending: false }).limit(60);
+  if (rpFilter !== "all") q = rpFilter === "open" ? q.eq("status", "open") : q.neq("status", "open");
+  const { data, error } = await q; if (error) { $("rpList").innerHTML = `<p class="mute">${esc(error.message)} (run supabase_v27.sql)</p>`; return; }
+  const rows = data || []; $("rpC").textContent = rows.length + " shown";
+  const pids = rows.filter(r => r.kind === "post").map(r => r.target_id), cids = rows.filter(r => r.kind === "comment").map(r => r.target_id), tgs = [...new Set(rows.flatMap(r => [r.reporter, r.author]).filter(Boolean))];
+  const [P, C, U] = await Promise.all([
+    pids.length ? sb.from("user_posts").select("id,title,status,user_media(path,type,preview)").in("id", pids) : { data: [] },
+    cids.length ? sb.from("comm_comments").select("id,body,post_id").in("id", cids) : { data: [] },
+    tgs.length ? sb.from("profiles").select("tg_id,first_name,last_name,display_name,username,is_banned").in("tg_id", tgs) : { data: [] },
+  ]);
+  const pm = new Map((P.data || []).map(x => [x.id, x])), cm = new Map((C.data || []).map(x => [x.id, x])), um = new Map((U.data || []).map(x => [x.tg_id, x]));
+  const thumbs = await sign((P.data || []).map(x => (x.user_media || [])[0]).filter(m => m && m.type === "image" && !m.preview).map(m => m.path), 1800);
+  $("rpList").innerHTML = rows.map(r => { const a = um.get(r.author), rp = um.get(r.reporter), t = r.kind === "post" ? pm.get(r.target_id) : cm.get(r.target_id), m = r.kind === "post" && t ? (t.user_media || [])[0] : null, src = m && (m.preview || thumbs[m.path]);
+    return `<div class="card" style="margin:0 0 10px;padding:12px" data-r="${r.id}"><div class="row between" style="gap:10px;flex-wrap:nowrap"><div class="row" style="gap:10px;flex-wrap:nowrap;min-width:0">${src ? `<img src="${esc(src)}" alt="" style="width:54px;height:54px;border-radius:10px;object-fit:cover;flex:none">` : ""}<div style="min-width:0"><span class="pill ${r.reason.startsWith("Underage") ? "r" : ""}">${esc(r.reason)}</span> <span class="pill">${r.kind}</span> <span class="pill ${r.status === "open" ? "g" : ""}">${r.status}</span><div style="margin-top:4px">${t ? esc(r.kind === "post" ? (t.title || "(no title)") : t.body) : '<span class="mute">content already removed</span>'}</div><div class="mute sm">by ${a ? esc(nm(a)) : r.author} · reported by ${rp ? esc(nm(rp)) : r.reporter} · ${ago(r.created_at)} ago${r.note ? ` · “${esc(r.note)}”` : ""}</div></div></div></div>
+      <div class="row" style="margin-top:10px">${r.status === "open" ? `${t ? `<button class="btn dg xs rm">${r.kind === "post" ? "Remove post" : "Delete comment"}</button>` : ""}${a && !a.is_banned ? '<button class="btn dg xs bn">Ban author</button>' : ""}<button class="btn gh xs dm">Dismiss</button><button class="btn gh xs dn">Mark handled</button>` : '<span class="mute sm">closed</span>'}</div></div>`; }).join("") || '<p class="mute">No reports here.</p>';
+  $("rpList").querySelectorAll("[data-r]").forEach(c => { const r = rows.find(x => x.id === c.dataset.r), set = async st => { const { error: e } = await sb.from("reports").update({ status: st }).eq("id", r.id); e ? toast(e.message) : (toast("Done"), loadReports()); };
+    c.querySelector(".dm")?.addEventListener("click", () => set("dismissed")); c.querySelector(".dn")?.addEventListener("click", () => set("done"));
+    c.querySelector(".rm")?.addEventListener("click", async () => { if (!confirm(r.kind === "post" ? "Remove this post from the Feed?" : "Delete this comment (and its replies)?")) return; const { error: e } = r.kind === "post" ? await sb.from("user_posts").update({ status: "rejected" }).eq("id", r.target_id) : await sb.from("comm_comments").delete().eq("id", r.target_id); e ? toast(e.message) : set("done"); });
+    c.querySelector(".bn")?.addEventListener("click", async () => { if (!confirm("Ban this member? They lose access to the bot.")) return; const { error: e } = await sb.from("profiles").update({ is_banned: true }).eq("tg_id", r.author); e ? toast(e.message) : (toast("Banned"), loadReports()); });
+  });
 }
 
 /* helpers */
@@ -886,7 +918,8 @@ async function loadDash() {
   ]);
   let views = 0; try { const { data } = await sb.rpc("album_tree"); (data || []).forEach(f => views += Number(f.views) || 0); } catch {}
   const mset = await getSettings(["maintenance", "maintenance_on"]), mOn = mset.maintenance_on === "1" || !!mset.maintenance;
-  const at = [[postP.count, "member post", "waiting for your review", "uploads"], [tkO.count, "support chat", "waiting for your reply", "tickets"]].filter(x => x[0]).concat(mOn ? [["", "", "Maintenance mode is ON, members are locked out", "settings"]] : []);
+  const rpN = await sb.from("reports").select("id", { count: "exact", head: true }).eq("status", "open").then(r => r.count || 0, () => 0);
+  const at = [[postP.count, "member post", "waiting for your review", "uploads"], [tkO.count, "support chat", "waiting for your reply", "tickets"], [rpN, "report", "waiting for a decision", "reports"]].filter(x => x[0]).concat(mOn ? [["", "", "Maintenance mode is ON, members are locked out", "settings"]] : []);
   $("dAttn").hidden = !at.length; $("dAttn").innerHTML = "<h3>Needs your attention</h3>" + at.map(x => `<div class="row between line"><span><b>${x[0]}</b> ${x[1]}${x[0] > 1 ? "s" : ""} ${x[2]}</span><button class="btn xs" data-go="${x[3]}">Open</button></div>`).join("");
   let dau = {}, refs = []; try { const [a, b] = await Promise.all([sb.rpc("admin_dau"), sb.rpc("admin_top_referrers", { p_n: 10 })]); dau = a.data || {}; refs = b.data || []; } catch { /* run supabase_v20.sql */ }
   $("dRef").innerHTML = refs.length ? refs.map((r, i) => `<div class="row between line"><span><b>${i + 1}.</b> <a href="#" data-user="${r.tg_id}" style="color:inherit">${esc(r.name || "Member")}</a> <span class="mute sm">${r.username ? "@" + esc(r.username) : ""}</span></span><span class="pill">${r.invited} invited</span></div>`).join("") : '<p class="mute sm">No invites yet.</p>';
@@ -2184,13 +2217,13 @@ async function loadFlow() {
   loadFlowFolders();
   $("flMsg").textContent = "";
   const s = await getSettings(["flow_on", "flow_step", "flow_gap", "flow_wave", "locked_video_preview"]), n = (v, d) => (v === undefined || v === "" || isNaN(Number(v)) ? d : Number(v));
-  setFlow(n(s.flow_step, 5), n(s.flow_gap, 0), n(s.flow_wave, 10)); $("flLv").checked = s.locked_video_preview !== "0";
+  setFlow(n(s.flow_step, 5), n(s.flow_gap, 0), n(s.flow_wave, 10));
   $("flOnAll").checked = s.flow_on !== "0";
 }
 ["flStep", "flGap", "flWave"].forEach(id => $(id).oninput = () => setFlow(+$("flStep").value, +$("flGap").value, +$("flWave").value));
 $("flReset").onclick = () => setFlow(5, 0, 10);
 $("flSave").onclick = async () => {
-  const rs = await Promise.all([setSetting("flow_step", $("flStep").value), setSetting("flow_gap", $("flGap").value), setSetting("flow_wave", $("flWave").value), setSetting("locked_video_preview", $("flLv").checked ? "1" : "0")]);
+  const rs = await Promise.all([setSetting("flow_step", $("flStep").value), setSetting("flow_gap", $("flGap").value), setSetting("flow_wave", $("flWave").value)]);
   const er = rs.find(r => r.error)?.error; $("flMsg").textContent = er ? "Failed: " + er.message : "Saved. Members get it the next time they open the app.";
   if (!er) toast("Preview flow saved");
 };
@@ -2207,7 +2240,7 @@ $("blSave").onclick = async () => {
   if (!error) toast("Premium blur saved");
 };
 async function loadSettings() {
-  loadStorageInfo(); thCheck(); loadMaint();
+  loadStorageInfo(); thCheck(); loadMaint(); loadErrors();
   const s = await getSettings(["maintenance", "user_upload_on", "user_file_max_mb", "user_folder_max_mb", "user_upload_premium_only", "popup_seconds", "community_on", "community_auto", "task_on", "task_posts", "task_hours", "task_title", "task_text", "premium_ads_on", "streak_on", "streak_days", "streak_hours", "auto_views_on", "auto_views_min", "auto_views_max", "auto_likes_min", "auto_likes_max", "ref_milestones", "ref_step", "ref_step_days", "ref_big_every", "ref_big_days", "spot_new_days", "spot_new_opens", "spot_new_max", "spot_pop_n"]);
   $("spDays").value = s.spot_new_days || 14; $("spOpens").value = s.spot_new_opens || 3; $("spMax").value = s.spot_new_max || 8; $("spPop").value = s.spot_pop_n || 5;
   $("setComm").checked = s.community_on !== "0"; $("setCommAuto").checked = s.community_auto === "1";
@@ -2233,6 +2266,11 @@ $("msSave").onclick = async () => {
   const { error } = await setSetting("ref_milestones", JSON.stringify(list)); toast(error ? error.message : "Saved. New rewards apply to future invites.");
 };
 $("setUpSave").onclick = async () => { const r = await Promise.all([setSetting("user_upload_on", $("setUp").checked ? "1" : "0"), setSetting("community_on", $("setComm").checked ? "1" : "0"), setSetting("community_auto", $("setCommAuto").checked ? "1" : "0"), setSetting("user_upload_premium_only", $("setUpPrem").value), setSetting("user_file_max_mb", Math.min(100, Math.max(1, num($("setFileMb").value) || 20))), setSetting("user_folder_max_mb", Math.min(500, Math.max(1, num($("setFolderMb").value) || 50))), setSetting("popup_seconds", Math.min(10, Math.max(2, num($("setPop").value) || 5)))]); toast(r.some(x => x.error) ? "Error saving" : "Saved"); };
+async function loadErrors() {
+  const { data, error } = await sb.from("client_errors").select("*").order("created_at", { ascending: false }).limit(40);
+  $("erList").innerHTML = error ? `<p class="mute sm">${esc(error.message)} (run supabase_v27.sql)</p>` : (data || []).map(e => `<div class="line" style="padding:8px 0"><div class="sm"><b>${esc(e.v || "")}</b> · ${esc(e.page || "")} · ${esc(e.ctx || "")} · ${ago(e.created_at)} ago</div><div style="word-break:break-word">${esc(e.msg || "")}</div><div class="mute sm" style="word-break:break-word">${esc((e.ua || "").replace(/^Mozilla\/5\.0 /, ""))}</div></div>`).join("") || '<p class="mute sm">No errors reported. 🎉</p>';
+}
+$("erRef").onclick = loadErrors; $("erClr").onclick = async () => { if (!confirm("Delete all error reports?")) return; await sb.from("client_errors").delete().gt("id", 0); loadErrors(); };
 $("avSave").onclick = async () => {
   const rng = (a, b, d1, d2) => { const lo = Math.max(0, Math.min(1000, Math.round(num($(a).value)) || d1)), hi = Math.max(lo, Math.min(1000, Math.round(num($(b).value)) || d2)); $(a).value = lo; $(b).value = hi; return [lo, hi]; };
   const [lo, hi] = rng("avMin", "avMax", 20, 30), [llo, lhi] = rng("alMin", "alMax", 20, 30);
