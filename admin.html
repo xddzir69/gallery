@@ -579,7 +579,7 @@
     <section id="t-users" hidden><div class="hero"><h2>Users</h2><span class="orn"></span></div>
       <div id="uListWrap"><div class="card"><div class="row"><input type="search" id="uQ" placeholder="Name, @username or Telegram ID" style="flex:1;min-width:200px">
         <select id="uF" style="width:auto"><option value="">Everyone</option><option value="rose">Rose members</option><option value="royal">Royal members</option><option value="banned">Banned</option><option value="online">Online now</option></select>
-        <button class="btn" id="uGo">Search</button><button class="btn gh" id="uCsv">Export CSV</button></div><div class="row" id="uSum" style="margin:12px 0 4px;gap:8px"></div><div id="uList" style="margin-top:6px"></div></div></div>
+        <button class="btn" id="uGo">Search</button><button class="btn gh" id="uCsv">Export CSV</button><button class="btn gh" id="uIssue" title="Make an app ID + password for every member who has none">App logins</button></div><div class="row" id="uSum" style="margin:12px 0 4px;gap:8px"></div><div id="uList" style="margin-top:6px"></div></div></div>
       <div id="uDetail" hidden></div>
     </section>
 
@@ -1839,6 +1839,14 @@ function userQuery(limit) {
   const f = $("uF").value, iso = new Date().toISOString(); if (f === "rose") q = q.gt("lite_until", iso); else if (f === "royal") q = q.gt("expensive_until", iso); else if (f === "banned") q = q.eq("is_banned", true);
   return q;
 }
+$("uIssue").onclick = async () => { // V28: ID + password for the Android app (200 members per click; the passwords are shown only in this file)
+  if (!confirm("Make an app ID + password for every member who has none yet (200 at a time)?\n\nA CSV file with the passwords will download. This is the ONLY time those passwords are shown.")) return;
+  const { data, error } = await sb.rpc("admin_app_cred_issue_missing"); if (error) return toast(/function|does not exist/i.test(error.message) ? "Run supabase_v28.sql first" : error.message);
+  if (!data.length) return toast("Everyone already has an app login");
+  const safe = v => /^[=+\-@\t\r]/.test(String(v ?? "")) ? "'" + v : (v ?? "");   // a name that starts with = + - @ must never run as a spreadsheet formula
+  csv("app-logins-" + new Date().toISOString().slice(0, 10) + ".csv", [["Telegram ID", "Name", "Username", "App ID", "Password"], ...data.map(r => [r.tg_id, safe(r.name), r.username || "", r.login_id, r.password])]);
+  toast(`${data.length} logins made${data.length >= 200 ? ". Click again for more" : ""}`);
+};
 $("uCsv").onclick = async () => { const { data, error } = await userQuery(5000); if (error) return toast(error.message); csv("users.csv", [["tg_id", "name", "username", "rose_until", "royal_until", "banned", "invites", "joined"], ...data.map(u => [u.tg_id, nm(u), u.username, u.lite_until, u.expensive_until, u.is_banned, u.ref_count, u.created_at])]); };
 const tleft = d => { const ms = new Date(d) - Date.now(); if (ms <= 0) return "ended"; const dd = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4); return `${dd}d ${h}h ${m}m left`; };
 const initial = u => (nm(u) || "?").trim().charAt(0).toUpperCase();
@@ -1864,6 +1872,23 @@ async function loadUsers() {
 }
 /* any element with data-user opens that member's page */
 document.addEventListener("click", e => { const a = e.target.closest("[data-user]"); if (a) { e.preventDefault(); openUser(Number(a.dataset.user)); } });
+/* V28: Android app login of one member (ID + password; the password is shown only when it is made) */
+async function drawAppLogin(tg, c, fresh) {
+  const { data: i, error } = await sb.rpc("admin_app_cred_info", { p_tg: tg });
+  if (error) { c.innerHTML = '<h3>App login</h3><div class="mute">Run supabase_v28.sql first.</div>'; return; }
+  const st = !i.has ? "" : i.disabled ? "Switched off" : i.locked ? "Locked (wrong tries)" : "Active";
+  c.innerHTML = `<h3>App login</h3>${i.has ? `<div class="kv" style="grid-template-columns:1fr 1fr"><div><small>ID</small><b>${esc(i.login_id)}</b></div><div><small>Status</small>${st}</div><div><small>Last login</small>${i.last_login_at ? ago(i.last_login_at) + " ago" : "never"}</div><div><small>Signed in phones</small>${i.sessions}</div></div>` : '<div class="mute">No app login yet. The member can still use Telegram login.</div>'}
+    ${fresh ? `<div class="tinfo" style="margin-top:12px"><b>Give this to the member (shown only now):</b><br>ID: <b>${esc(fresh.login_id)}</b><br>Password: <b>${esc(fresh.password)}</b><div class="row" style="margin-top:8px"><button class="btn xs" id="uaCp">Copy</button></div></div>` : ""}
+    <div class="row" style="margin-top:12px"><button class="btn xs" id="uaMk">${i.has ? "New password" : "Create ID + password"}</button>${i.has ? `<button class="btn gh xs" id="uaOut">Sign out of app</button><button class="btn gh xs" id="uaOff">${i.disabled ? "Switch on" : "Switch off"}</button>` : ""}</div>`;
+  const set = async a => { const { error: e } = await sb.rpc("admin_app_cred_set", { p_tg: tg, p_action: a }); e ? toast(e.message) : (toast("Done"), drawAppLogin(tg, c)); };
+  $("uaMk").onclick = async () => {
+    if (i.has && !confirm("Make a new password? The old one stops working and the member is signed out of the app.")) return;
+    const { data, error: e } = await sb.rpc("admin_app_cred_issue", { p_tg: tg }); if (e) return toast(e.message);
+    drawAppLogin(tg, c, data);
+  };
+  if (fresh) $("uaCp").onclick = () => navigator.clipboard.writeText(`Adult Gallery app\nID: ${fresh.login_id}\nPassword: ${fresh.password}`).then(() => toast("Copied"));
+  if (i.has) { $("uaOut").onclick = () => set("logout"); $("uaOff").onclick = () => set(i.disabled ? "enable" : "disable"); }
+}
 async function openUser(tg) {
   if (!document.querySelector("#t-users:not([hidden])")) show("users");
   $("uListWrap").hidden = true; const box = $("uDetail"); box.hidden = false; box.innerHTML = '<div class="card mute">Loading…</div>'; scrollTo(0, 0);
@@ -1892,6 +1917,7 @@ async function openUser(tg) {
       <div><div class="card"><div class="row between"><h3 style="margin:0">Posts (${pl.length}${pl.length === 12 ? "+" : ""})</h3>${pl.length ? '<button class="btn gh xs" id="uPosts">Open in Member posts</button>' : ""}</div><div class="pg" style="margin-top:12px">${pl.map(p => { const m = (p.user_media || [])[0], src = m && (m.preview || urls[m.path]); return `<div class="po" title="${esc(p.title || "")}">${src ? `<img src="${esc(src)}" alt="">` : ""}<span class="pill ${p.status === "approved" ? "g" : p.status === "rejected" ? "r" : ""}">${stl[p.status] || p.status}</span></div>`; }).join("") || '<p class="mute sm" style="grid-column:1/-1">No posts yet.</p>'}</div></div>
         <div class="card"><h3>Referrals (${rl.length})</h3>${rl.map(r => `<div class="refrow" data-user="${r.tg_id}"><div class="ua" style="width:36px;height:36px" ${avStyle(r, urls)}>${(r.avatar_path && urls[r.avatar_path]) || r.photo_url ? "" : esc(initial(r))}</div><div style="flex:1;min-width:0"><b>${esc(nm(r))}</b><div class="mute sm">${r.username ? "@" + esc(r.username) + " · " : ""}Joined ${fdate(r.created_at)}</div></div>${active(r.expensive_until) ? '<span class="pill roy">Royal</span>' : active(r.lite_until) ? '<span class="pill rose">Rose</span>' : ""}<span class="mute">›</span></div>`).join("") || '<p class="mute sm">Nobody invited yet.</p>'}</div></div></div></div>`;
   $("uBack").onclick = loadUsers;
+  { const col = box.querySelector(".cols2 > div"); if (col) { const c = document.createElement("div"); c.className = "card"; col.appendChild(c); drawAppLogin(tg, c); } }
   const grant = async days => { if (!days) return toast("Enter days"); const { error } = await sb.rpc("admin_grant_tier", { p_tg: tg, p_tier: box.querySelector(".tr").value, p_days: days }); error ? toast(error.message) : (toast("Updated"), openUser(tg)); };
   $("uOn").onclick = () => grant(Math.abs(num($("uDays").value))); $("uCut").onclick = () => grant(-Math.abs(num($("uDays").value)));
   box.querySelectorAll(".btn[data-d]").forEach(b => b.onclick = () => grant(+b.dataset.d));

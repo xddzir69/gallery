@@ -57,6 +57,12 @@ body { display: none !important; }
   .land h1 { font-family: var(--serif); font-weight: 500; font-size: 36px; letter-spacing: -.02em; margin-top: 12px; }
   .land p { color: var(--mute); max-width: 30ch; margin-bottom: 18px; }
   .land small { color: var(--mute); margin-top: 16px; max-width: 34ch; }
+  .land .lgb, .land .lgf { width: min(320px, 100%); }
+  .land .lgb { display: flex; justify-content: center; }
+  .land .lgf { text-align: left; }
+  .land .lgf .field { margin-bottom: 10px; }
+  .land .lgor { display: flex; align-items: center; gap: 12px; width: min(320px, 100%); margin: 16px 0 8px; color: var(--mute); font-size: 12px; }
+  .land .lgor i { flex: 1; height: 1px; background: var(--line); }
   #agegate { position: fixed; inset: 0; z-index: 250; display: none; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(700px 500px at 50% 0%, var(--glow), transparent 70%), var(--bg); }
   #agegate.on { display: flex; }
   .ag { width: min(380px, 100%); text-align: center; }
@@ -638,6 +644,17 @@ body { display: none !important; }
   .pop .x .i { width: 13px; height: 13px; }
   .pop .bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: linear-gradient(90deg, var(--a1), var(--a2)); transform-origin: left; animation: drain var(--dur, 5s) linear forwards; }
   @keyframes drain { to { transform: scaleX(0); } }
+  #upd { position: fixed; inset: 0; z-index: 260; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; padding: 22px; }
+  #upd.open { display: flex; }
+  #upd .ub { width: min(420px, 100%); background: var(--card); border: 1px solid var(--line2); border-radius: 22px; padding: 22px 20px 18px; }
+  #upd .uk { font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  #upd h3 { font-family: var(--serif); font-weight: 500; font-size: 22px; margin-bottom: 8px; }
+  #upd p { color: var(--mute); font-size: 14px; line-height: 1.55; white-space: pre-line; max-height: 30vh; overflow: auto; }
+  #upd small { display: block; color: var(--mute); margin-top: 8px; }
+  #upd .ubar { height: 6px; border-radius: 6px; background: var(--card2); margin-top: 14px; overflow: hidden; }
+  #upd .ubar i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .2s; }
+  #upd .ubt { font-size: 12.5px; color: var(--mute); min-height: 18px; margin-top: 6px; }
+  #upd .btns { display: grid; gap: 10px; margin-top: 14px; }
   #toast { position: fixed; z-index: 300; left: 50%; bottom: calc(100px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--card2); border: 1px solid var(--line2); color: var(--text); box-shadow: var(--shadow); padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 600; display: none; max-width: calc(100% - 40px); text-align: center; }
   #sheet .filerow .fnm {flex:1;width:auto;min-width:0;margin:0;padding:6px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font-size:13.5px}
   #sheet .filerow .fnm:focus {border-bottom-color:var(--mid);box-shadow:none}
@@ -1126,11 +1143,17 @@ body { display: none !important; }
     <div class="btns"><button class="btn gh" id="creset">Reset</button><button class="btn" id="cok">Save</button></div>
   </div>
 </div>
+<div id="upd"></div>
 <div id="toast"></div>
 
 <script>
 const tg = window.Telegram?.WebApp;
 const inTg = !!(tg && tg.initData);
+/* V28: Android app (Capacitor). On a plain page (no bundler) the native plugins are window.Capacitor.Plugins.<Name> */
+const NATIVE = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
+const NP = n => (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins[n]) || null;
+function nativeOpen(u) { const k = NP("AppKit"); if (k) return k.openUrl({ url: u }).catch(() => {}); window.open(u, "_blank"); } // opens Telegram / the browser outside the app
+function nativeExit() { try { NP("App").exitApp(); } catch {} }
 if (tg) { try { tg.ready(); tg.expand(); tg.disableVerticalSwipes?.(); } catch {} }
 const C = window.APP_CONFIG;
 const $ = id => document.getElementById(id);
@@ -1192,6 +1215,8 @@ $("sn").innerHTML = brandHTML(); document.title = C.APP_TITLE;
 /* ---------- api ---------- */
 const refParam = new URLSearchParams(location.search).get("ref");
 let webAuth = inTg ? null : LS.get("gv_web", null);
+let sess = inTg ? null : LS.get("gv_sess", null); // V28: saved login of the app (ID + password, or Telegram bot login)
+const authed = () => inTg || !!webAuth || !!sess;
 /* V22: a rough idea of the member's connection. Video previews (8 s, muted) only start on a good one; otherwise cards stay pictures only. */
 const NET = { ms: null };
 const goodNet = () => {
@@ -1200,13 +1225,13 @@ const goodNet = () => {
   return NET.ms !== null && NET.ms < 800; // no Network API (iPhone): judge by how fast the app's own requests were
 };
 const INVAL = new Set(["redeem", "profile_update", "pm_set", "pm_clear", "my_post_create", "my_post_edit", "my_post_delete", "daily_claim", "ticket_create", "fav_clear"]);
-const APP_VER = "v32";
+const APP_VER = "v33";
 const ERRQ = { n: 0, t: 0 };
 function logErr(e, ctx) { // a short report of a real bug to the admin (max 5 per hour per phone); network problems are not bugs
   try {
     const m = String((e && e.message) || e || "").slice(0, 300); if (!m || /No connection|connection is slow|Script error|ResizeObserver/i.test(m)) return;
     console.warn("gv", ctx || "", m); const now = Date.now(); if (now - ERRQ.t > 36e5) { ERRQ.t = now; ERRQ.n = 0; } if (ERRQ.n >= 5) return; ERRQ.n++;
-    if (!inTg && !webAuth) return;
+    if (!authed()) return;
     api("client_error", { msg: m, stack: String((e && e.stack) || "").slice(0, 600), ctx: ctx || "", page: (stack[stack.length - 1] || {}).r || "", ua: navigator.userAgent.slice(0, 200), v: APP_VER }).catch(() => {});
   } catch { /* never throw from the logger */ }
 }
@@ -1226,7 +1251,7 @@ async function api(action, data = {}, opts = {}) {
     try {
       r = await fetch(`${C.SUPABASE_URL}/functions/v1/api`, {
         method: "POST", headers: { "Content-Type": "application/json" }, keepalive: !!opts.keepalive, signal: ctl ? ctl.signal : undefined,
-        body: JSON.stringify({ initData: tg?.initData || "", webAuth, start: refParam ? "ref_" + refParam : "", action, ...data }),
+        body: JSON.stringify({ initData: tg?.initData || "", webAuth, sess, start: refParam ? "ref_" + refParam : "", action, ...data }),
       });
       j = await r.json().catch(() => ({ error: "Could not read the server response" }));
     } catch (e) {
@@ -1238,7 +1263,7 @@ async function api(action, data = {}, opts = {}) {
     clearTimeout(to); setOffline(false);
     if (read && attempt < 1 && r.status >= 502 && r.status <= 504) { await sleep(700); continue; }
     { const dt = performance.now() - t0; NET.ms = NET.ms === null ? dt : NET.ms * .7 + dt * .3; }
-    if (r.status === 401 && !inTg) { LS.del("gv_web"); webAuth = null; }
+    if (r.status === 401 && !inTg) { LS.del("gv_web"); webAuth = null; LS.del("gv_sess"); sess = null; }
     if (!r.ok) throw new Error(j.error || ("Error " + r.status));
     if (INVAL.has(action)) dropTabCache();
     return j;
@@ -1355,7 +1380,7 @@ function restorePage(e) {
 function back() {
   if (stack.length > 1) { stack.pop(); const e = stack[stack.length - 1]; if (e.keep) restorePage(e); else render(); return; }
   if (tabHist.length > 1) { tabHist.pop(); nav(tabHist[tabHist.length - 1], {}, true); return; }
-  if (Date.now() - lastBackAt < 2000) { try { hitFlush(true); } catch {} if (tg?.close) tg.close(); return; }
+  if (Date.now() - lastBackAt < 2000) { try { hitFlush(true); } catch {} if (NATIVE) nativeExit(); else if (tg?.close) tg.close(); return; }
   lastBackAt = Date.now(); toast("Press back again to exit");
 }
 function brandHTML() { const w = String(C.APP_TITLE || "Gallery").split(" "), last = w.pop(); return (w.length ? `<span class="b1">${esc(w.join(" "))}</span> ` : "") + `<em class="b2">${esc(last)}</em>`; }
@@ -1392,10 +1417,13 @@ function handleBack() {
   if ($("modal").classList.contains("open")) return closeSheet();
   if ($("viewer").classList.contains("open")) return closeViewer();
   if ($("popup").classList.contains("open")) return closePopup();
+  if ($("upd").classList.contains("open")) { if (!UPD.busy && !(UPD.info && UPD.info.force)) closeUpd(); return; }
   back();
 }
 tg?.BackButton?.onClick(handleBack);
-if (!tg?.BackButton) { // browser: the phone / browser back button does the same
+if (NATIVE) { // V28: Android app: the phone's Back button (the app's own Back logic runs instead of closing the app)
+  try { NP("App").addListener("backButton", () => handleBack()); } catch {}
+} else if (!tg?.BackButton) { // browser: the phone / browser back button does the same
   try { history.pushState({ gv: 1 }, ""); addEventListener("popstate", () => { history.pushState({ gv: 1 }, ""); handleBack(); }); } catch {}
 }
 $("nav").innerHTML = [["home", "home", "Home"], ["explore", "feed", "Feed"], ["chat", "chat", "Chat"], ["premium", "gem", "Premium"], ["profile", "user", "Profile"]]
@@ -1434,6 +1462,7 @@ function copyText(t) {
 const itemLink = (id, k) => `https://t.me/${C.BOT_USERNAME}/${C.APP_SHORT_NAME}?startapp=${k}_${id}`;
 function tgShare(url, text) {
   const u = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text || "")}`;
+  if (NATIVE) return nativeOpen(u);
   tg?.openTelegramLink ? tg.openTelegramLink(u) : window.open(u, "_blank");
 }
 function shareFolder(id, title) { tgShare(itemLink(id, "a"), (title || "Take a look") + " on " + C.APP_TITLE); }
@@ -2199,6 +2228,7 @@ PAGES.profile = async function () {
     <div class="xrow"><div class="xav">${avatarHTML()}</div><div class="xact"><button class="btn gh sm" data-act="go" data-r="edit">Edit profile</button><button class="hbtn" data-act="go" data-r="settings" aria-label="Settings">${ic("sliders")}</button></div></div>
     <div class="xname">${esc(nameOf(me))}${me.tier !== "none" ? `<span class="xbadge ${tr}">${ic(me.tier === "lite" ? "gem" : "crown")}</span>` : ""}</div>
     <div class="xmeta">${me.username ? "@" + esc(me.username) + " · " : ""}${me.created_at ? ic("clock") + "Joined " + fmtDate(me.created_at) : ""}</div>
+    ${inTg ? "" : `<div class="xmeta"><span class="pill ok">${ic("check")}Telegram connected</span></div>`}
     <div class="xplan">${me.tier !== "none" ? `<div class="mstrip ${tr}">${ic(me.tier === "lite" ? "gem" : "crown")}<span>${TIER[me.tier].full}</span>${until ? `<em>until ${new Date(until).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</em>` : ""}</div>` : `<button class="mstrip free" data-act="go" data-r="plans">${ic("crown")}<span>Free member</span><em>Get Premium</em></button>`}</div>
     <div class="xstats"><button data-act="ptab" data-v="posts"><b id="ps1">-</b><span>Posts</span></button><div><b id="ps2">-</b><span>Views</span></div><div><b id="ps3">-</b><span>Likes</span></div><button data-act="go" data-r="referral"><b>${me.ref_count || 0}</b><span>Invited</span></button></div>
     <div class="dnote">Views update every day at 12:00 AM</div></div>
@@ -2601,13 +2631,15 @@ PAGES.settings = async function () {
     <button class="srow" data-act="go" data-r="blocked"><div>Blocked members<small>People you blocked</small></div>${ic("next", "mute")}</button>
     <div class="srow"><div>Notifications<small>New posts and rewards</small></div><button class="switch ${me.notify ? "on" : ""}" data-act="notify" aria-label="Notifications"></button></div></div>
     ${inTg ? "" : `<div class="box" style="padding:6px 20px"><button class="srow" data-act="logout"><span>Log out</span>${ic("out")}</button></div>`}
+    ${NATIVE ? `<div class="box" style="padding:6px 20px"><div class="srow"><div>App version<small id="appv">…</small></div><button class="btn gh sm" data-act="updcheck">Check for updates</button></div></div>` : ""}
     <p class="mute" style="text-align:center;font-size:12.5px;margin-top:18px">${esc(C.APP_TITLE)}</p></div>`;
+  if (NATIVE) appBuild().then(i => { const e = $("appv"); if (e) e.textContent = i.version ? `${i.version} (${i.build})` : "-"; });
 };
 ACT.setmode = d => { prefs.mode = d.v; savePrefs(); applyTheme(); PAGES.settings(); };
 ACT.setsize = d => { prefs.size = d.v; savePrefs(); applyTheme(); PAGES.settings(); };
 ACT.settheme = d => { prefs.theme = d.v; savePrefs(); applyTheme(); PAGES.settings(); };
 ACT.setorig = () => { prefs.orig = prefs.orig === "1" ? "0" : "1"; savePrefs(); applyTheme(); PAGES.settings(); toast(prefs.orig === "1" ? "Original size on" : "Original size off"); };
-ACT.logout = () => { LS.del("gv_web"); location.reload(); };
+ACT.logout = async () => { try { if (sess) await api("app_logout", {}, { timeout: 5000 }); } catch {} LS.del("gv_web"); LS.del("gv_sess"); location.reload(); };
 ACT.notify = async () => {
   const want = !me.notify;
   try {
@@ -2753,19 +2785,110 @@ ACT.popgo = () => { const n = popN; closePopup(); if (!n) return; if (["premium"
 /* ---------- start ---------- */
 function endSplash() { setTimeout(() => $("splash").classList.add("done"), 1500); }
 function landing() {
-  $("top").hidden = true; $("nav").hidden = true;
-  app.innerHTML = `<div class="land"><svg><use href="#logo"/></svg><h1>${esc(C.APP_TITLE)}</h1><p>Log in with Telegram to view the collection.</p><div id="tgw"></div><small>We only read your Telegram name and photo. No password needed.</small></div>`;
+  $("top").hidden = true; $("nav").hidden = true; clearInterval(LG.t);
+  app.innerHTML = `<div class="land"><svg><use href="#logo"/></svg><h1>${esc(C.APP_TITLE)}</h1><p>Log in with Telegram to view the collection.</p>
+    <div id="tgw" class="lgb"></div>
+    <div class="lgor"><i></i><span>or</span><i></i></div>
+    <div class="lgf"><label class="field"><span>ID</span><input id="lgId" autocomplete="username" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="GV12345678"></label>
+    <label class="field"><span>Password</span><input id="lgPw" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="Password"></label>
+    <button class="btn block" data-act="idlogin">Log in</button></div>
+    <small>Your ID and password are given by the team. We only read your Telegram name and photo.</small></div>`;
+  $("lgPw").addEventListener("keydown", e => { if (e.key === "Enter") ACT.idlogin(); });
+  if (NATIVE) { $("tgw").innerHTML = `<button class="btn block" data-act="tgbot">Log in with Telegram</button>`; return; }
   const s = document.createElement("script"); s.async = true; s.src = "https://telegram.org/js/telegram-widget.js?22";
   s.dataset.telegramLogin = C.BOT_USERNAME; s.dataset.size = "large"; s.dataset.radius = "14"; s.dataset.requestAccess = "write"; s.dataset.onauth = "onTgAuth(user)";
   $("tgw").appendChild(s);
 }
 window.onTgAuth = u => { LS.set("gv_web", u); location.reload(); };
+
+/* ---------- V28: login with ID + password, or with Telegram through the bot (works in the Android app and in a browser) ---------- */
+const LG = { t: 0 };
+const deviceName = () => (NATIVE ? "Android app · " : "Browser · ") + ((navigator.userAgent.match(/\(([^)]+)\)/) || [])[1] || "").slice(0, 80);
+ACT.idlogin = async () => {
+  const id = ($("lgId") || {}).value || "", pw = ($("lgPw") || {}).value || "", b = document.querySelector('[data-act="idlogin"]');
+  if (!id.trim() || !pw.trim()) return toast("Enter your ID and password");
+  if (b) b.disabled = true;
+  try { const r = await api("app_login", { login: id.trim(), pass: pw.trim(), device: deviceName() }); LS.set("gv_sess", r.sess); location.reload(); }
+  catch (e) { if (b) b.disabled = false; toast(e.message); }
+};
+ACT.tgbot = async () => {
+  try { const r = await api("app_tg_start"); const p = { code: r.code, secret: r.secret, t: Date.now() }; LS.set("gv_lgp", p); lgWait(p, true); }
+  catch (e) { toast(e.message); }
+};
+function lgWait(p, open) {
+  $("top").hidden = true; $("nav").hidden = true;
+  app.innerHTML = `<div class="land"><svg><use href="#logo"/></svg><h1>Waiting for Telegram…</h1><p>Open Telegram, tap Start, then tap Yes to confirm.</p>
+    <div class="lgf"><button class="btn block" data-act="tgopen">Open Telegram</button><button class="btn gh block" style="margin-top:10px" data-act="tgcancel">Cancel</button></div></div>`;
+  LG.p = p; if (open) nativeOpen(`tg://resolve?domain=${C.BOT_USERNAME}&start=lg_${p.code}`);
+  clearInterval(LG.t);
+  LG.t = setInterval(async () => {
+    if (Date.now() - p.t > 10 * 60e3) { LS.del("gv_lgp"); toast("This login expired. Please try again."); return landing(); }
+    try {
+      const r = await api("app_tg_poll", { code: p.code, secret: p.secret, device: deviceName() });
+      if (r.state === "ok") { clearInterval(LG.t); LS.del("gv_lgp"); LS.set("gv_sess", r.sess); location.reload(); }
+      else if (r.state === "denied") { LS.del("gv_lgp"); toast("Login cancelled"); landing(); }
+      else if (r.state === "expired") { LS.del("gv_lgp"); toast("This login expired. Please try again."); landing(); }
+    } catch { /* offline for a moment: keep waiting */ }
+  }, 2000);
+}
+ACT.tgopen = () => { if (LG.p) nativeOpen(`tg://resolve?domain=${C.BOT_USERNAME}&start=lg_${LG.p.code}`); };
+ACT.tgcancel = () => { LS.del("gv_lgp"); landing(); };
+
+/* ---------- V28: Android app update (checks the newest GitHub Release, downloads the APK inside the app, then Android installs it over the old one) ---------- */
+const UPD = { info: null, busy: false, last: 0, later: 0 };
+async function appBuild() { try { const i = await NP("App").getInfo(); return { build: Number(i.build) || 0, version: i.version || "" }; } catch { return { build: 0, version: "" }; } }
+async function checkUpdate(manual) {
+  if (!NATIVE || !C.UPDATE_REPO) { if (manual) toast("Could not check for updates"); return null; }
+  UPD.last = Date.now();
+  try {
+    const cur = await appBuild(), r = await fetch(`https://api.github.com/repos/${C.UPDATE_REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } });
+    if (!r.ok) throw new Error("http " + r.status);
+    const j = await r.json(), n = Number(String(j.tag_name || "").replace(/\D/g, "")) || 0, a = (j.assets || []).find(x => /\.apk$/i.test(x.name || ""));
+    if (!a || !n || !cur.build || n <= cur.build) { UPD.info = null; if (manual) toast("You have the latest version"); return null; }
+    const body = String(j.body || "");
+    UPD.info = { n, name: j.name || ("Version " + n), notes: body.replace(/\[force\]/gi, "").trim().slice(0, 600), force: /\[force\]/i.test(body), url: a.browser_download_url || "", size: a.size || 0 };
+    return UPD.info;
+  } catch (e) { if (manual) toast("Could not check for updates"); return null; }
+}
+function showUpdate() {
+  const u = UPD.info; if (!u) return; UPD.busy = false;
+  $("upd").innerHTML = `<div class="ub"><div class="uk">Update available</div><h3>${esc(u.name)}</h3><p>${esc(u.notes || "A new version of the app is ready.")}</p>${u.size ? `<small>${fmtMB(u.size)}</small>` : ""}
+    <div class="ubar" id="ubar" hidden><i id="ubi"></i></div><div class="ubt" id="ubt"></div>
+    <div class="btns"><button class="btn block" id="ubgo" data-act="updgo">Update now</button>${u.force ? "" : `<button class="btn gh block" id="ublater" data-act="updlater">Later</button>`}</div></div>`;
+  $("upd").classList.add("open");
+}
+function closeUpd() { $("upd").classList.remove("open"); if (UPD.info) UPD.later = UPD.info.n; }
+ACT.updlater = () => closeUpd();
+ACT.updcheck = async () => { toast("Checking…"); const i = await checkUpdate(true); if (i) showUpdate(); };
+ACT.updgo = async () => {
+  const u = UPD.info, K = NP("AppKit"); if (!u || !K || UPD.busy) return;
+  if (!u.url.startsWith(`https://github.com/${C.UPDATE_REPO}/releases/download/`)) return toast("Could not check for updates");
+  UPD.busy = true; $("ubgo").disabled = true; $("ubgo").textContent = "Downloading…"; if ($("ublater")) $("ublater").hidden = true; $("ubar").hidden = false;
+  let h = null;
+  try { h = K.addListener("progress", e => { const pc = e && e.total ? Math.min(100, Math.round(e.done / e.total * 100)) : 0; $("ubi").style.width = pc + "%"; $("ubt").textContent = pc + "%"; }); } catch {}
+  try { await K.download({ url: u.url }); try { h && h.remove && h.remove(); } catch {} UPD.busy = false; await ACT.updinstall(); }
+  catch (e) { try { h && h.remove && h.remove(); } catch {} UPD.busy = false; $("ubgo").disabled = false; $("ubgo").textContent = "Update now"; if ($("ublater")) $("ublater").hidden = false; $("ubar").hidden = true; $("ubt").textContent = ""; toast("Download failed. Check your internet and try again."); }
+};
+ACT.updinstall = async () => {
+  const K = NP("AppKit"); if (!K) return;
+  try {
+    const r = await K.install();
+    $("ubgo").disabled = false; $("ubgo").textContent = "Install"; $("ubgo").dataset.act = "updinstall"; if ($("ublater") && !(UPD.info && UPD.info.force)) $("ublater").hidden = false;
+    $("ubt").textContent = r && r.needPermission ? "Allow installs from this app, then come back and tap Install." : "";
+  } catch { toast("Download failed. Check your internet and try again."); }
+};
+function startUpdates() { // after login: check now, and again whenever the app comes back after 30+ minutes
+  if (!NATIVE || !C.UPDATE_REPO) return;
+  const run = async () => { const i = await checkUpdate(false); if (i && i.n !== UPD.later && !UPD.busy) showUpdate(); };
+  setTimeout(run, 3500);
+  try { NP("App").addListener("appStateChange", st => { if (st && st.isActive && Date.now() - UPD.last > 30 * 60e3) run(); }); } catch {}
+}
 function ageCheck() {
   return new Promise(res => {
     if (LS.get("gv_age", "") === "1") return res();
     $("agegate").classList.add("on");
     $("ageYes").onclick = () => { LS.set("gv_age", "1"); $("agegate").classList.remove("on"); res(); };
-    $("ageNo").onclick = () => { try { if (tg?.close) return tg.close(); } catch {} $("agegate").querySelector("h1").textContent = "Come back when you're 18"; $("agegate").querySelector("p").textContent = "You can close this window now."; $("ageYes").hidden = true; $("ageNo").hidden = true; };
+    $("ageNo").onclick = () => { try { if (NATIVE) return nativeExit(); if (tg?.close) return tg.close(); } catch {} $("agegate").querySelector("h1").textContent = "Come back when you're 18"; $("agegate").querySelector("p").textContent = "You can close this window now."; $("ageYes").hidden = true; $("ageNo").hidden = true; };
   });
 }
 
@@ -2799,6 +2922,13 @@ const BN = {
   "Details": "বিস্তারিত", "Info": "তথ্য", "Top": "সবার উপরে", "Next": "পরের", "Previous": "আগের", "Zoom in": "জুম ইন", "Zoom out": "জুম আউট", "Rotate": "ঘোরান", "Reset": "রিসেট", "Photos only": "শুধু ছবি",
   "Log in with Telegram to view the collection.": "সংগ্রহ দেখতে টেলিগ্রামে লগইন করুন।", "We only read your Telegram name and photo. No password needed.": "আমরা শুধু আপনার টেলিগ্রামের নাম ও ছবি পড়ি। কোনো পাসওয়ার্ড লাগে না।",
   "Reach 5, 10, 20 and 50 friends to earn Rose and Royal access.": "৫, ১০, ২০ ও ৫০ জন বন্ধু আনলে রোজ ও রয়্যাল অ্যাক্সেস পাবেন।", "Invite friends,": "বন্ধুদের আমন্ত্রণ জানান,", "unlock Premium": "প্রিমিয়াম আনলক করুন",
+  "Log in": "লগ ইন", "Log in with Telegram": "টেলিগ্রাম দিয়ে লগ ইন", "ID": "আইডি", "Password": "পাসওয়ার্ড", "or": "অথবা", "Enter your ID and password": "আপনার আইডি ও পাসওয়ার্ড লিখুন",
+  "Your ID and password are given by the team. We only read your Telegram name and photo.": "আপনার আইডি ও পাসওয়ার্ড টিম থেকে দেওয়া হয়। আমরা শুধু আপনার টেলিগ্রামের নাম ও ছবি পড়ি।",
+  "Waiting for Telegram…": "টেলিগ্রামের জন্য অপেক্ষা করছি…", "Open Telegram, tap Start, then tap Yes to confirm.": "টেলিগ্রাম খুলুন, Start চাপুন, তারপর নিশ্চিত করতে Yes চাপুন।", "Open Telegram": "টেলিগ্রাম খুলুন",
+  "Login cancelled": "লগইন বাতিল হয়েছে", "This login expired. Please try again.": "এই লগইনের সময় শেষ। আবার চেষ্টা করুন।", "Telegram connected": "টেলিগ্রাম সংযুক্ত",
+  "Update available": "আপডেট এসেছে", "Update now": "এখনই আপডেট", "Later": "পরে", "Downloading…": "ডাউনলোড হচ্ছে…", "Install": "ইনস্টল", "App version": "অ্যাপ ভার্সন", "Check for updates": "আপডেট দেখুন", "Checking…": "দেখা হচ্ছে…",
+  "You have the latest version": "আপনার কাছে সর্বশেষ ভার্সন আছে", "Could not check for updates": "আপডেট দেখা যায়নি", "A new version of the app is ready.": "অ্যাপের নতুন ভার্সন প্রস্তুত।",
+  "Download failed. Check your internet and try again.": "ডাউনলোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।", "Allow installs from this app, then come back and tap Install.": "এই অ্যাপ থেকে ইনস্টল করার অনুমতি দিন, তারপর ফিরে এসে Install চাপুন।",
 };
 const BN_RX = [
   [/^(\d+) joined$/, (m, a) => `${a} জন যোগ দিয়েছেন`], [/^(\d+) of (\d+) approved( · (\d+) waiting( for review)?)?$/, (m, a, b, c, d) => `${a}/${b} অনুমোদিত${d ? ` · ${d} অপেক্ষায়` : ""}`],
@@ -2828,15 +2958,16 @@ ACT.setlang = d => { LS.set("gv_lang", d.v); location.reload(); };
 
 (async function init() {
   await ageCheck();
-  if (!inTg && !webAuth) { landing(); return endSplash(); }
+  if (!authed()) { const lp = LS.get("gv_lgp", null); if (lp && Date.now() - lp.t < 10 * 60e3) lgWait(lp, false); else landing(); return endSplash(); }
   try {
     const r = await api("init");
     me = r.me; cats = r.categories || []; plans = r.plans || []; settings = r.settings || {}; applyBlur(); applyFlow(); unread = r.unread || 0; favs = new Set(r.favs || []);
     const st = Date.parse(r.server_time); if (!isNaN(st)) clockSkew = st - Date.now();
     render(); openDeepLink();
     if (r.popup) setTimeout(() => showPopup(r.popup), 1500);
+    startUpdates();
   } catch (e) {
-    if (!inTg && !webAuth) landing();
+    if (!authed()) landing();
     else { $("top").hidden = true; $("nav").hidden = true; app.innerHTML = `<div class="land"><svg><use href="#logo"/></svg><h1>${/maintenance|back/i.test(e.message) ? "Be right back" : "Couldn't load"}</h1><p>${esc(e.message)}</p><button class="btn" onclick="location.reload()">Try again</button></div>`; }
   }
   endSplash();
