@@ -2837,17 +2837,26 @@ ACT.tgcancel = () => { LS.del("gv_lgp"); landing(); };
 /* ---------- V28: Android app update (checks the newest GitHub Release, downloads the APK inside the app, then Android installs it over the old one) ---------- */
 const UPD = { info: null, busy: false, last: 0, later: 0 };
 async function appBuild() { try { const i = await NP("App").getInfo(); return { build: Number(i.build) || 0, version: i.version || "" }; } catch { return { build: 0, version: "" }; } }
+/* newest release: first latest.json that the build publishes in the repository (raw.githubusercontent.com has no rate limit),
+   then GitHub's API as a fallback (that one allows only 60 requests an hour per IP, and phones on mobile data share IPs, so it often answers 403) */
+async function latestRelease(repo) {
+  try {
+    const r = await fetch(`https://raw.githubusercontent.com/${repo}/HEAD/latest.json?t=${Math.floor(Date.now() / 300000)}`, { cache: "no-store" });
+    if (r.ok) { const j = await r.json(); if (j && Number(j.build) && j.url) return { n: Number(j.build), name: j.name || "", body: String(j.notes || ""), url: String(j.url), size: Number(j.size) || 0 }; }
+  } catch { /* fall back to the API below */ }
+  const r = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } });
+  if (!r.ok) throw new Error("http " + r.status);
+  const j = await r.json(), a = (j.assets || []).find(x => /\.apk$/i.test(x.name || ""));
+  if (!a) throw new Error("the release has no APK file");
+  return { n: Number(String(j.tag_name || "").replace(/\D/g, "")) || 0, name: j.name || "", body: String(j.body || ""), url: a.browser_download_url || "", size: a.size || 0 };
+}
 async function checkUpdate(manual) {
   if (!NATIVE || !C.UPDATE_REPO) { if (manual) toast("Could not check for updates" + (NATIVE ? " (no repository set)" : "")); return null; }
   UPD.last = Date.now();
   try {
-    const cur = await appBuild(), r = await fetch(`https://api.github.com/repos/${C.UPDATE_REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } });
-    if (!r.ok) throw new Error("http " + r.status);
-    const j = await r.json(), n = Number(String(j.tag_name || "").replace(/\D/g, "")) || 0, a = (j.assets || []).find(x => /\.apk$/i.test(x.name || ""));
-    if (!a) throw new Error("the release has no APK file");
-    if (!n || !cur.build || n <= cur.build) { UPD.info = null; if (manual) toast("You have the latest version"); return null; }
-    const body = String(j.body || "");
-    UPD.info = { n, name: j.name || ("Version " + n), notes: body.replace(/\[force\]/gi, "").trim().slice(0, 600), force: /\[force\]/i.test(body), url: a.browser_download_url || "", size: a.size || 0 };
+    const cur = await appBuild(), j = await latestRelease(C.UPDATE_REPO);
+    if (!j.n || !cur.build || j.n <= cur.build) { UPD.info = null; if (manual) toast("You have the latest version"); return null; }
+    UPD.info = { n: j.n, name: j.name || ("Version " + j.n), notes: j.body.replace(/\[force\]/gi, "").trim().slice(0, 600), force: /\[force\]/i.test(j.body), url: j.url, size: j.size };
     return UPD.info;
   } catch (e) { if (manual) toast("Could not check for updates" + (e && e.message ? " (" + String(e.message).slice(0, 60) + ")" : "")); return null; }
 }
