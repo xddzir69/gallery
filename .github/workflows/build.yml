@@ -342,3 +342,21 @@ jobs:
             echo '```'
             echo "This certificate fingerprint must be the same in every build."
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish update info (latest.json, read by the app)
+        env:
+          INPUT_NOTES: ${{ github.event.inputs.notes }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          set -e
+          NOTES="${INPUT_NOTES:-$COMMIT_MSG}"
+          if [ -z "$NOTES" ] || [[ "$NOTES" =~ ^(Add\ files\ via\ upload|Update\ [A-Za-z0-9_.-]+|Create\ [A-Za-z0-9_.-]+|Merge\ .*)$ ]]; then NOTES="Improvements and fixes."; fi
+          jq -n --argjson build "$BUILD" --arg name "Version $VERSION" --arg notes "$NOTES" --arg url "https://github.com/$GITHUB_REPOSITORY/releases/download/b$BUILD/AdultGallery.apk" --argjson size "$(stat -c%s AdultGallery.apk)" \
+            '{build:$build,name:$name,notes:$notes,url:$url,size:$size}' > latest.json
+          cat latest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add latest.json
+          git commit -m "latest.json: build $BUILD [skip ci]" || exit 0
+          git pull --rebase origin "$GITHUB_REF_NAME" || true
+          git push origin "HEAD:$GITHUB_REF_NAME"
