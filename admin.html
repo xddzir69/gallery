@@ -521,6 +521,8 @@
       <div class="card"><div class="row"><input type="search" id="mQ" placeholder="Search a name or number (F3, P12, V7)" style="flex:1;min-width:200px"><button class="btn" id="mGo">Search</button><button class="btn gh" id="mClr">Clear</button></div><div class="crumbs" id="mCrumbs" style="margin:12px 0 0"></div></div>
       <div id="mBulk" class="bulk" hidden><b id="mSelN">0 selected</b><button class="btn xs" id="bMove">Move…</button>
         <select id="bAcc" style="width:auto"><option value="public">Public</option><option value="lite">Rose</option><option value="expensive">Royal</option></select><button class="btn xs" id="bAccGo">Set access</button>
+        <button class="btn xs" id="bFree" title="Stays open to everyone even inside a Premium folder">Open to everyone</button><button class="btn gh xs" id="bUnfree">Follow the folder</button>
+        <select id="bFit" style="width:auto"><option value="auto">Full screen: Auto</option><option value="fit">Full screen: whole picture</option><option value="fill">Full screen: fill</option></select><button class="btn xs" id="bFitGo">Set</button>
         <button class="btn dg xs" id="bDel">Move to recycle bin</button><button class="btn gh xs" id="bClr">Clear</button></div>
       <div id="mArea"></div><button class="btn gh" id="mMore" hidden style="margin-top:14px">Load more</button>
     </section>
@@ -1255,6 +1257,10 @@ function drawSel() { $("mBulk").hidden = !sel.size; $("mSelN").textContent = sel
 function clrSel() { sel.clear(); document.querySelectorAll("#mArea .sk").forEach(c => c.checked = false); drawSel(); }
 $("bClr").onclick = clrSel;
 $("bMove").onclick = async () => { await moveFiles([...sel]); clrSel(); };
+const bulkSet = async (patch, msg) => { const ids = [...sel]; if (!ids.length) return; const { error } = await sb.from("media").update(patch).in("id", ids); if (error) return toast(/column|schema/i.test(error.message) ? "Run supabase_v29.sql first" : error.message); toast(`${msg} (${ids.length})`); clrSel(); loadMedia(true); };
+$("bFree").onclick = () => bulkSet({ free: true }, "Open to everyone");
+$("bUnfree").onclick = () => bulkSet({ free: false }, "Follows the folder again");
+$("bFitGo").onclick = () => bulkSet({ view_fit: $("bFit").value }, "Full screen look set");
 $("bAccGo").onclick = async () => { const { error } = await sb.from("media").update({ access: $("bAcc").value }).in("id", [...sel]); error ? toast(error.message) : (toast("Access updated"), clrSel(), loadMedia(true)); };
 $("bDel").onclick = async () => { if (!confirm(`Move ${sel.size} file(s) to the recycle bin?`)) return; if (await trashMedia([...sel])) { clrSel(); await refreshContent(); } };
 const accCls = a => a === "lite" ? "rose" : a === "expensive" ? "roy" : "";
@@ -1361,13 +1367,20 @@ function filePanel(id) {
     <div class="row" style="margin-bottom:8px">${nChip(m)}${accPill(m.access)}<span class="mute sm">${m.views} views · ${m.type === "video" ? "video" : "photo"} · ${m.size_bytes ? fmtKB(m.size_bytes) + " · " : ""}in <b>${esc(folderPath(m.album_id) || "no folder")}</b></span></div>
     <div class="cols"><label class="f"><span>Title (members see this)</span><input type="text" class="lb" value="${esc(m.label || "")}" placeholder="Write a title"></label><label class="f"><span>File name (only you)</span><input type="text" class="n" value="${esc(m.title || "")}"></label>
     <label class="f"><span>Category</span><select class="ct">${catOpts(m.category_id)}</select></label><label class="f"><span>Premium access</span>${accSel(m.access)}</label><label class="f"><span>Time shown to members</span><input type="datetime-local" step="1" class="ta" value="${lcl(m.created_at)}"></label></div>
-    <div class="row" style="margin-bottom:12px"><label class="ck"><input type="checkbox" class="pin" ${m.pinned ? "checked" : ""}> Pin to Spotlight</label></div>
-    <div class="row"><button class="btn xs sv">Save</button><button class="btn gh xs fc2">Make folder cover</button><button class="btn gh xs lk">Card look…</button><button class="btn gh xs op">Open original</button><button class="btn gh xs mv">Move…</button><button class="btn dg xs dl">Delete (recycle bin)</button></div></div></div>`); if (!p) return;
+    <div class="cols" style="margin-bottom:8px"><label class="f"><span>When opened full screen (photos)</span><select class="vf"><option value="auto" ${(m.view_fit || "auto") === "auto" ? "selected" : ""}>Auto (fills the screen when the shape suits it)</option><option value="fit" ${m.view_fit === "fit" ? "selected" : ""}>Always show the whole picture</option><option value="fill" ${m.view_fit === "fill" ? "selected" : ""}>Always fill the screen (edges are cropped)</option></select></label>
+    <label class="f"><span>Which part stays when cropped: left ↔ right (up ↕ down is “Card look”)</span><input type="range" class="vx" min="0" max="100" value="${m.view_x == null ? 50 : m.view_x}"></label></div>
+    <div class="row" style="margin-bottom:12px"><label class="ck"><input type="checkbox" class="pin" ${m.pinned ? "checked" : ""}> Pin to Spotlight</label><label class="ck"><input type="checkbox" class="fr" ${m.free ? "checked" : ""}> Open to everyone (stays free inside a Premium folder)</label></div>
+    <div class="row"><button class="btn xs sv">Save</button><button class="btn gh xs fc2">Make folder cover</button><button class="btn gh xs pc">Public cover for this folder</button><button class="btn gh xs lk">Card look…</button><button class="btn gh xs op">Open original</button><button class="btn gh xs mv">Move…</button><button class="btn dg xs dl">Delete (recycle bin)</button></div></div></div>`); if (!p) return;
   const q = s => p.querySelector(s);
   q(".sv").onclick = async () => {
-    const { error } = await sb.from("media").update({ title: q(".n").value.trim() || m.title, label: q(".lb").value.trim() || null, category_id: q(".ct").value || null, access: q(".ac").value, ...(toIso(q(".ta").value) ? { created_at: toIso(q(".ta").value) } : {}) }).eq("id", id); if (error) return toast(error.message);
+    const { error } = await sb.from("media").update({ title: q(".n").value.trim() || m.title, label: q(".lb").value.trim() || null, category_id: q(".ct").value || null, access: q(".ac").value, view_fit: q(".vf").value, view_x: +q(".vx").value === 50 && m.view_x == null ? null : +q(".vx").value, free: q(".fr").checked, ...(toIso(q(".ta").value) ? { created_at: toIso(q(".ta").value) } : {}) }).eq("id", id); if (error) return toast(error.message);
     if (q(".pin").checked !== !!m.pinned) await setPin("m", id, q(".pin").checked);
     toast("Saved"); loadMedia(true);
+  };
+  q(".pc").onclick = async () => { // V29: this picture becomes the folder's cover AND stays open to everyone, so a Premium folder still shows a real cover
+    if (!m.album_id) return toast("This file has no folder");
+    const a = await sb.from("media").update({ free: true }).eq("id", id); if (a.error) return toast(a.error.message);
+    const b = await sb.from("albums").update({ cover_media_id: id }).eq("id", m.album_id); b.error ? toast(b.error.message) : (toast("Public cover set"), loadMedia(true));
   };
   q(".fc2").onclick = async () => { if (!m.album_id) return toast("This file has no folder"); const { error } = await sb.from("albums").update({ cover_media_id: id }).eq("id", m.album_id); error ? toast(error.message) : toast("Folder cover updated"); };
   q(".op").onclick = async () => { const u = (await sign([m.path], 600))[m.path]; u ? window.open(u, "_blank", "noopener") : toast("Could not open the file"); };
