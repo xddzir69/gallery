@@ -656,12 +656,29 @@ body { display: none !important; }
   .thr .tr em { font-style: normal; }
   .dmn { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--gold); color: #1a1405; font-size: 11px; font-weight: 700; display: inline-grid; place-items: center; }
   .dmh { display: flex; align-items: center; gap: 12px; padding: 4px 0 12px; } .dmh b { flex: 1; font-family: var(--serif); font-weight: 500; font-size: 20px; }
-  .dml { display: flex; flex-direction: column; gap: 6px; padding-bottom: 86px; }
+  .dml { display: flex; flex-direction: column; gap: 2px; padding-bottom: 86px; }
+  .dmb.end { margin-bottom: 6px; }
+  .dmd { align-self: center; margin: 12px 0 6px; padding: 3px 12px; border-radius: 12px; background: var(--card2); color: var(--mute); font-size: 11.5px; font-weight: 600; }
+  .dmseen { align-self: flex-end; margin: -2px 6px 6px; color: var(--mute); font-size: 11px; }
+  .dmt { flex: 1; min-width: 0; } .dmt b { display: block; font-family: var(--serif); font-weight: 500; font-size: 19px; } .dmt small { color: var(--mute); font-size: 12px; }
+  .dmh { position: sticky; top: calc(var(--hh, 56px) - 1px); z-index: 20; background: var(--bg); }
+  .dav.gold { color: #1a1405; background: var(--metal); border: 0; } .dav.gold svg { width: 22px; height: 22px; }
+  .thr.un .tb b { font-weight: 800; } .thr.un .tb small { color: var(--text); }
+  .chs { display: flex; align-items: center; gap: 10px; margin: 2px 0 14px; padding: 0 14px; height: 44px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); color: var(--mute); }
+  .chs svg { width: 18px; height: 18px; flex: none; } .chs input { flex: 1; min-width: 0; margin: 0 !important; background: transparent !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+  .newmsg { position: fixed; right: 16px; bottom: calc(150px + env(safe-area-inset-bottom)); z-index: 40; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--metal); color: #1a1405; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  .newmsg svg { width: 24px; height: 24px; }
+  .ndot { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: var(--gold); color: #1a1405; font-size: 10px; font-weight: 800; display: grid; place-items: center; letter-spacing: 0; }
+  .fbc { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 14px; padding: 10px 14px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); color: var(--mute); text-align: left; }
+  .fbc .fbt { flex: 1; font-size: 14.5px; } .fbc > svg { width: 22px; height: 22px; color: var(--gold); }
+  .chhd b { display: none; } /* the page title already says "Community chat" */
   .dmb { max-width: 80%; padding: 8px 12px 6px; border-radius: 18px; border-bottom-left-radius: 6px; align-self: flex-start; background: var(--card); border: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; white-space: pre-wrap; word-break: break-word; -webkit-user-select: none; user-select: none; }
   .dmb.me { align-self: flex-end; border-radius: 18px; border-bottom-right-radius: 6px; border-color: var(--gold); background: color-mix(in srgb, var(--gold) 16%, var(--card)); }
   .dmb small { display: block; margin-top: 2px; font-size: 10.5px; opacity: .55; text-align: right; }
   .dmbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; gap: 8px; align-items: flex-end; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
-  .dmbar textarea { flex: 1; margin: 0 !important; min-height: 44px; max-height: 110px; resize: none; }
+  .dmbar textarea { flex: 1; margin: 0 !important; min-height: 44px; max-height: 110px; resize: none; padding: 11px 16px; border-radius: 22px; background: var(--card); border: 1px solid var(--line2); color: var(--text); font: inherit; font-size: 15px; line-height: 1.35; outline: none; }
+  .dmbar textarea:focus { border-color: var(--gold); }
+  .dmbar .btn { height: 44px; width: 48px; padding: 0; border-radius: 22px; display: grid; place-items: center; }
   #upd { position: fixed; inset: 0; z-index: 260; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; padding: 22px; }
   #upd.open { display: flex; }
   #upd .ub { width: min(420px, 100%); background: var(--card); border: 1px solid var(--line2); border-radius: 22px; padding: 22px 20px 18px; }
@@ -1247,7 +1264,7 @@ const goodNet = () => {
   return NET.ms !== null && NET.ms < 800; // no Network API (iPhone): judge by how fast the app's own requests were
 };
 const INVAL = new Set(["redeem", "profile_update", "pm_set", "pm_clear", "my_post_create", "my_post_edit", "my_post_delete", "daily_claim", "ticket_create", "fav_clear"]);
-const APP_VER = "v34";
+const APP_VER = "v35";
 const ERRQ = { n: 0, t: 0 };
 function logErr(e, ctx) { // a short report of a real bug to the admin (max 5 per hour per phone); network problems are not bugs
   try {
@@ -1300,7 +1317,7 @@ let me = null, cats = [], plans = [], settings = {}, unread = 0, favs = new Set(
 const SRC = {};
 const stack = [{ r: "home", p: {} }];
 const TABS = ["home", "explore", "chat", "premium", "profile"];
-const TITLES = { inbox: "My inbox", dmthread: "Message", edit: "Edit profile", saved: "Saved", plans: "Premium plans", referral: "Invite and earn", tickets: "Support", ticket: "Support chat", ticketnew: "New message", settings: "Settings", notifs: "Notifications", album: "Folder", allfolders: "All Folders", uprof: "Profile", blocked: "Blocked members", space: "Dashboard", topic: "Topic" };
+const TITLES = { gchat: "Community chat", inbox: "Chats", dmthread: "Message", edit: "Edit profile", saved: "Saved", plans: "Premium plans", referral: "Invite and earn", tickets: "Support", ticket: "Support chat", ticketnew: "New message", settings: "Settings", notifs: "Notifications", album: "Folder", allfolders: "All Folders", uprof: "Profile", blocked: "Blocked members", space: "Dashboard", topic: "Topic" };
 let timers = [], observers = [], viewIO = null;
 const viewed = new Set(); // files already counted as seen in this session
 const nameOf = p => p.display_name || [p.first_name, p.last_name].filter(Boolean).join(" ") || "User";
@@ -1417,6 +1434,7 @@ function chrome(r, p) { // header, bell, bottom bar of a page (also used when a 
   drawBell();
   const navTab = TABS.includes(r) ? r : (stack.find(s => TABS.includes(s.r))?.r || "profile");
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.r === navTab));
+  dmBadge(); dmPoll(); // V30: unread personal messages on the Chats tab
 }
 function render() {
   timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = [];
@@ -1448,7 +1466,7 @@ if (NATIVE) { // V28: Android app: the phone's Back button (the app's own Back l
 } else if (!tg?.BackButton) { // browser: the phone / browser back button does the same
   try { history.pushState({ gv: 1 }, ""); addEventListener("popstate", () => { history.pushState({ gv: 1 }, ""); handleBack(); }); } catch {}
 }
-$("nav").innerHTML = [["home", "home", "Home"], ["explore", "feed", "Feed"], ["chat", "chat", "Chat"], ["premium", "gem", "Premium"], ["profile", "user", "Profile"]]
+$("nav").innerHTML = [["home", "home", "Home"], ["explore", "feed", "Feed"], ["chat", "chat", "Chats"], ["premium", "gem", "Premium"], ["profile", "user", "Profile"]]
   .map(([r, i, l]) => `<button data-r="${r}" data-act="tab">${ic(i)}${l}</button>`).join("");
 
 /* ---------- sheets ---------- */
@@ -1738,12 +1756,15 @@ function mountList(el, o) {
     if (!S.page) box.innerHTML = `<div class="grid ${o.grid || "g2"}">${Array.from({ length: 4 }, () => '<div class="skel"></div>').join("")}</div>`;
     try {
       const r = await o.fetch(S.page + 1, 24); if (t !== S.t) return;
+      const bad = !r || !Array.isArray(r.items); // an unexpected answer is shown as an empty list instead of crashing
+      if (bad) { logErr(new Error("answer without items"), "list " + o.src); }
+      const rr = bad ? { items: [], total: 0 } : r;
       if (!S.page) { box.innerHTML = ""; S.grid = null; }
-      S.page++; o.onData?.(r); add(r.items);
+      S.page++; o.onData?.(rr); add(rr.items);
       // the server hides empty or not-yet-published folders, so a page can come back empty while more pages still exist
-      const seen = S.page * 24 >= (r.total || 0);
-      S.done = SRC[o.src].length >= r.total || (!r.items.length && seen);
-      if (!S.done && !r.items.length) { S.busy = false; return load(); }
+      const seen = S.page * 24 >= (rr.total || 0);
+      S.done = bad || SRC[o.src].length >= rr.total || (!rr.items.length && seen);
+      if (!S.done && !rr.items.length) { S.busy = false; return load(); }
       if (!SRC[o.src].length) { msg.hidden = false; msg.innerHTML = o.empty || "<b>Nothing here yet</b>New posts will appear here."; }
     } catch (e) { if (t !== S.t) return; box.innerHTML = ""; msg.hidden = false; msg.innerHTML = `<b>Couldn't load</b>${esc(e.message)}<br><button class="btn sm lr" style="margin-top:12px">Try again</button>`; msg.querySelector(".lr").onclick = () => { msg.hidden = true; S.done = false; S.busy = false; S.page = 0; load(); }; logErr(e, "list " + o.src); }
     S.busy = false;
@@ -1927,7 +1948,8 @@ function taskFeed(t) { // Feed: no progress bar, the text in 2 lines
 }
 PAGES.explore = async function () {
   const commOn = settings.community_on !== "0";
-  app.innerHTML = `<div class="pad">${cats.length ? `<div class="cwrap"><button class="calls" data-act="catmenu" aria-label="All categories">${ic("dots")}<span>ALL</span></button><div class="crow">${cats.map(c => `<button class="cchip" data-act="topic" data-id="${c.id}" data-name="${esc(c.name)}">${ic("folder")}<span>${esc(c.name)}</span></button>`).join("")}</div></div>` : ""}
+  const composer = commOn ? `<button class="fbc" data-act="go" data-r="space"><span class="dav">${me.avatar_url ? `<img src="${esc(me.avatar_url)}" alt="" draggable="false">` : esc(initial(nameOf(me)))}</span><span class="fbt">What's on your mind?</span>${ic("image")}</button>` : "";
+  app.innerHTML = `<div class="pad">${composer}${cats.length ? `<div class="cwrap"><button class="calls" data-act="catmenu" aria-label="All categories">${ic("dots")}<span>ALL</span></button><div class="crow">${cats.map(c => `<button class="cchip" data-act="topic" data-id="${c.id}" data-name="${esc(c.name)}">${ic("folder")}<span>${esc(c.name)}</span></button>`).join("")}</div></div>` : ""}
     ${commOn ? `<div class="xtask" id="xtask"></div><div class="xcomm"><div id="cm"></div></div>` : '<div class="msg"><b>Feed is off</b>Community posts are switched off right now.</div>'}</div>`;
   if (!commOn) return;
   const upBtn = `<button class="xup" data-act="go" data-r="space"><span class="xi">${ic("cloud")}</span><span class="xt"><b>Share your moments</b><small>Upload photos or videos</small></span>${ic("next")}</button>`;
@@ -1947,38 +1969,84 @@ PAGES.uprof = async function (p) {
 const DM = { uid: null, peer: null, t: 0, n: 0 };
 const dmAv = u => `<span class="dav">${u.avatar_url ? `<img src="${esc(u.avatar_url)}" alt="" draggable="false">` : esc(initial(u.name))}</span>`;
 const dmTime = s => new Date(s).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-PAGES.inbox = async function () {
-  app.innerHTML = `<div class="pad"><div class="skel" style="height:120px"></div></div>`;
-  const r = await api("dm_threads");
-  app.innerHTML = `<div class="pad">${r.items.length ? `<div class="box" style="padding:4px 14px">${r.items.map(t => `<button class="thr" data-act="go" data-r="dmthread" data-p="${esc(JSON.stringify({ uid: t.uid }))}">${dmAv(t)}<span class="tb"><b>${esc(t.name)}</b><small>${t.mine ? "You: " : ""}${esc(t.last)}</small></span><span class="tr"><em>${ago(t.at)}</em>${t.unread ? `<span class="dmn">${t.unread > 99 ? "99+" : t.unread}</span>` : ""}</span></button>`).join("")}</div>` : `<div class="msg"><b>No messages yet</b>Open a member's profile from Community and tap Message.</div>`}</div>`;
+/* ---------- V30: Chats = a Messenger-style home: Community chat, Support and personal chats in one list ---------- */
+let DMU = 0, DMU_T = 0;
+function dmBadge() {
+  const b = document.querySelector('#nav button[data-r="chat"]'); if (!b) return;
+  let d = b.querySelector(".ndot");
+  if (DMU > 0) { if (!d) { d = document.createElement("span"); d.className = "ndot"; b.appendChild(d); } d.textContent = DMU > 9 ? "9+" : DMU; } else if (d) d.remove();
+}
+function dmPoll(force) { // unread count, at most once in 45 seconds
+  if (!authed() || document.hidden || (!force && Date.now() - DMU_T < 45e3)) return; DMU_T = Date.now();
+  api("dm_unread").then(r => { DMU = (r && r.unread) || 0; dmBadge(); }).catch(() => {});
+}
+const dmRow = (av, name, sub, attrs, right, un) => `<button class="thr${un ? " un" : ""}" ${attrs} data-n="${esc(String(name).toLowerCase())}">${av}<span class="tb"><b>${esc(name)}</b><small>${sub}</small></span>${right || ""}</button>`;
+PAGES.chat = async function () {
+  app.innerHTML = `<div class="pad"><label class="chs">${ic("search")}<input id="chq" placeholder="Search chats" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <div class="box" style="padding:2px 14px" id="thl">${dmRow(`<span class="dav gold">${ic("users")}</span>`, "Community chat", "Everyone · live chat", 'data-act="go" data-r="gchat"')}${dmRow(`<span class="dav gold">${ic("ticket")}</span>`, "Support", "Talk to the team", 'data-act="go" data-r="tickets"')}<div id="dmrows"></div></div>
+    <div id="chhint"></div></div><button class="newmsg" data-act="dmnew" aria-label="New message">${ic("edit")}</button>`;
+  $("chq").addEventListener("input", e => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll("#thl .thr").forEach(x => { x.hidden = !!q && !(x.dataset.n || "").includes(q); }); });
+  const r = await api("dm_threads"); if (!$("dmrows")) return;
+  DMU = r.unread || 0; dmBadge();
+  $("dmrows").innerHTML = r.items.map(t => dmRow(dmAv(t), t.name, (t.mine ? "You: " : "") + esc(t.last), `data-act="go" data-r="dmthread" data-p="${esc(JSON.stringify({ uid: t.uid }))}"`, `<span class="tr"><em>${ago(t.at)}</em>${t.unread ? `<span class="dmn">${t.unread > 99 ? "99+" : t.unread}</span>` : ""}</span>`, t.unread)).join("");
+  if (!r.items.length) $("chhint").innerHTML = `<div class="msg" style="padding:26px 0"><b>No personal chats yet</b>Tap the pencil to message someone from the feed.</div>`;
 };
-function dmBubbles(items) { return items.map(m => `<div class="dmb ${m.mine ? "me" : ""}" data-act="dmmsg" data-id="${esc(m.id)}" data-mine="${m.mine ? 1 : 0}">${esc(m.body)}<small>${dmTime(m.at)}</small></div>`).join(""); }
+PAGES.inbox = PAGES.chat; // the old name still works
+ACT.dmnew = async () => {
+  openSheet(`<div class="sheadr">Message a member</div><div id="dmpl"><div class="skel" style="height:120px"></div></div>`);
+  try {
+    const r = await api("dm_people"), el = $("dmpl"); if (!el) return;
+    el.innerHTML = r.items.length ? `<div class="mute" style="margin:0 0 4px;font-size:12.5px">People from the feed</div>${r.items.map(u => `<button class="thr" data-act="dmto" data-uid="${esc(u.uid)}">${dmAv(u)}<span class="tb"><b>${esc(u.name)}</b></span></button>`).join("")}` : `<div class="msg" style="padding:20px 0"><b>No one to suggest yet</b>Open a member's profile and tap Message.</div>`;
+  } catch (e) { toast(e.message); closeSheet(); }
+};
+ACT.dmto = d => { closeSheet(); nav("dmthread", { uid: d.uid }); };
+
+/* ---------- V30: one conversation: day separators, grouped bubbles, "Seen", new messages appear by themselves ---------- */
+const dmDay = s => { const d = new Date(s), t = new Date(), y = new Date(t - 864e5), k = x => x.toDateString(); return k(d) === k(t) ? "Today" : k(d) === k(y) ? "Yesterday" : fmtDate(s); };
+function dmBubbles(items) {
+  let out = "", day = "", seenId = null;
+  for (let i = items.length - 1; i >= 0; i--) if (items[i].mine) { if (items[i].read) seenId = items[i].id; break; } // "Seen" goes under my newest message, only if it was read
+  items.forEach((m, i) => {
+    const dk = new Date(m.at).toDateString(); if (dk !== day) { day = dk; out += `<div class="dmd">${esc(dmDay(m.at))}</div>`; }
+    const nx = items[i + 1], end = !nx || nx.mine !== m.mine || new Date(nx.at).toDateString() !== dk;
+    out += `<div class="dmb ${m.mine ? "me" : ""} ${end ? "end" : ""}" data-act="dmmsg" data-id="${esc(m.id)}" data-mine="${m.mine ? 1 : 0}">${esc(m.body)}${end ? `<small>${dmTime(m.at)}</small>` : ""}</div>`;
+    if (m.id === seenId) out += `<div class="dmseen">Seen</div>`;
+  });
+  return out;
+}
+function dmRedraw(scroll) {
+  const l = $("dml"); if (!l) return;
+  l.innerHTML = DM.items.length ? dmBubbles(DM.items) : `<div class="msg"><b>Say hello</b>Your messages are private.</div>`;
+  DM.n = DM.items.length; if (scroll) scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
+}
+const dmSig = items => items.length + ":" + items.filter(m => m.mine && m.read).length;
 PAGES.dmthread = async function (p) {
   $("nav").hidden = true; clearInterval(DM.t);
   app.innerHTML = `<div class="pad"><div class="skel" style="height:90px"></div></div>`;
   const r = await api("dm_thread", { uid: p.uid });
-  DM.uid = p.uid; DM.peer = r.peer; DM.block = r.blocked_by_me ? r.block_id : null; DM.n = r.items.length;
-  app.innerHTML = `<div class="pad"><div class="dmh">${dmAv(r.peer)}<b>${esc(r.peer.name)}</b><button class="hbtn" data-act="dmmenu" aria-label="More">${ic("dots")}</button></div><div class="dml" id="dml">${r.items.length ? dmBubbles(r.items) : `<div class="msg"><b>Say hello</b>Your messages are private.</div>`}</div></div>
+  DM.uid = p.uid; DM.peer = r.peer; DM.block = r.blocked_by_me ? r.block_id : null; DM.items = r.items; DM.sig = dmSig(r.items);
+  app.innerHTML = `<div class="pad"><div class="dmh">${dmAv(r.peer)}<span class="dmt"><b>${esc(r.peer.name)}</b><small>Private chat</small></span><button class="hbtn" data-act="dmmenu" aria-label="More">${ic("dots")}</button></div><div class="dml" id="dml"></div></div>
     ${r.blocked_by_me ? `<div class="dmbar"><button class="btn block" data-act="dmunblock">Unblock to send messages</button></div>` : `<div class="dmbar"><textarea id="dmin" rows="1" maxlength="1000" placeholder="Message"></textarea><button class="btn" id="dmgo" data-act="dmsend" aria-label="Send">${ic("send")}</button></div>`}`;
-  const bot = () => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }); bot();
-  const ta = $("dmin"); if (ta) ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ACT.dmsend(); } });
-  DM.t = setInterval(async () => { // new messages appear by themselves while the chat is open
-    const top = stack[stack.length - 1]; if (!top || top.r !== "dmthread" || document.hidden) { if (!top || top.r !== "dmthread") clearInterval(DM.t); return; }
-    try { const x = await api("dm_thread", { uid: DM.uid }); if (x.items.length !== DM.n && $("dml")) { DM.n = x.items.length; $("dml").innerHTML = x.items.length ? dmBubbles(x.items) : ""; bot(); } } catch { /* try again next time */ }
-  }, 8000);
+  dmRedraw(true);
+  const ta = $("dmin");
+  if (ta) { ta.addEventListener("input", () => { ta.style.height = "auto"; ta.style.height = Math.min(110, ta.scrollHeight) + "px"; }); ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !/Android|iPhone|iPad/i.test(navigator.userAgent)) { e.preventDefault(); ACT.dmsend(); } }); }
+  DM.t = setInterval(async () => {
+    const top = stack[stack.length - 1]; if (!top || top.r !== "dmthread") return clearInterval(DM.t); if (document.hidden) return;
+    try { const x = await api("dm_thread", { uid: DM.uid }); if (!$("dml") || dmSig(x.items) === DM.sig) return; DM.sig = dmSig(x.items); DM.items = x.items; dmRedraw(innerHeight + scrollY >= document.body.scrollHeight - 160); } catch { /* try again next time */ }
+  }, 6000);
+  setTimeout(() => dmPoll(true), 1200); // the messages are now read: refresh the number on the Chats tab
 };
 ACT.dmsend = async () => {
   const ta = $("dmin"), b = $("dmgo"); if (!ta || !b || b.disabled) return; const text = ta.value.trim(); if (!text) return;
   b.disabled = true;
   try {
-    const r = await api("dm_send", { uid: DM.uid, body: text }); ta.value = ""; DM.n++;
-    const l = $("dml"); if (l) { const em = l.querySelector(".msg"); if (em) em.remove(); l.insertAdjacentHTML("beforeend", dmBubbles([r.item])); scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); }
-    hap("light");
+    const r = await api("dm_send", { uid: DM.uid, body: text }); ta.value = ""; ta.style.height = "auto";
+    DM.items.push(r.item); DM.sig = dmSig(DM.items); dmRedraw(true); hap("light");
   } catch (e) { toast(e.message); }
   b.disabled = false; ta.focus();
 };
 ACT.dmmsg = d => openSheet(`<div class="sheadr">Message</div><div class="srows"><button class="bad" data-act="dmdel" data-id="${esc(d.id)}">${ic("trash")}<span>${d.mine === "1" ? "Delete for everyone" : "Delete for me"}</span></button></div>`);
-ACT.dmdel = async d => { try { await api("dm_delete", { id: d.id }); closeSheet(); hap("ok"); const e = document.querySelector(`.dmb[data-id="${CSS.escape(d.id)}"]`); if (e) e.remove(); DM.n = Math.max(0, DM.n - 1); } catch (e) { toast(e.message); } };
+ACT.dmdel = async d => { try { await api("dm_delete", { id: d.id }); closeSheet(); hap("ok"); DM.items = DM.items.filter(m => m.id !== d.id); DM.sig = dmSig(DM.items); dmRedraw(false); } catch (e) { toast(e.message); } };
 ACT.dmmenu = () => openSheet(`<div class="sheadr">${esc(DM.peer ? DM.peer.name : "Message")}</div><div class="srows"><button data-act="dmclear">${ic("trash")}<span>Clear this chat for me</span></button><button class="bad" data-act="dmblock">${ic("ban")}<span>Block ${esc(DM.peer ? DM.peer.name : "this member")}</span></button></div>`);
 ACT.dmclear = async () => { try { await api("dm_clear", { uid: DM.uid }); closeSheet(); hap("ok"); toast("Chat cleared"); PAGES.dmthread({ uid: DM.uid }); } catch (e) { toast(e.message); } };
 ACT.dmblock = () => openSheet(`<div class="sheadr">Block ${esc(DM.peer ? DM.peer.name : "this member")}?</div><p class="mute" style="margin:6px 0 16px">They can no longer message you, and you will not see their posts or comments. You can unblock them in Settings.</p><div class="row"><button class="btn gh" data-act="popclose2">Cancel</button><button class="btn" id="dmbl">Block</button></div>`);
@@ -2307,12 +2375,11 @@ PAGES.profile = async function () {
         for (let i = 0; i < 4; i++) { const t = sv[i]; cells.push(t ? `<div class="s ${t.locked ? "locked" : ""}">${slidesHTML(t.thumbs && t.thumbs.length ? (FLOW_ON ? flowItems(t.thumbs) : picsOnly(t.thumbs).slice(0, 1)) : [t], t.locked)}</div>` : `<div class="s empty">${ic("heart")}</div>`); }
         $("pv4").innerHTML = cells.join(""); }).catch(() => {});
     }
-    box.innerHTML = `<div class="xmore"><div id="dyp"></div><div id="ptk"></div>
+    box.innerHTML = `<div class="xmore"><div class="sec">Rewards</div><div id="dyp"></div><div id="ptk"></div><div class="sec">Your space</div>
       <button class="dashc" data-act="go" data-r="space"><div class="dh"><span class="dti">${ic("grid")}</span><div class="tb"><small>Dashboard</small><b>Your posts and uploads</b></div>${ic("next", "mute")}</div></button>
-      <button class="invcard" data-act="go" data-r="referral"><small>INVITE &amp; EARN</small><h3>Invite friends,<br>unlock Premium</h3><p>Reach 5, 10, 20 and 50 friends to earn Rose and Royal access.</p><span class="big">${me.ref_count || 0}</span><span class="go">${ic("next")}</span></button>
-      <div class="menu">${mi("chat", "My inbox", "", "inbox")}${mi("ticket", "Support", "chat with us", "tickets")}${mi("sliders", "Settings", "", "settings")}</div></div>`;
+      <div class="sec">Invite</div><button class="invcard" data-act="go" data-r="referral"><small>INVITE &amp; EARN</small><h3>Invite friends,<br>unlock Premium</h3><p>Reach 5, 10, 20 and 50 friends to earn Rose and Royal access.</p><span class="big">${me.ref_count || 0}</span><span class="go">${ic("next")}</span></button>
+      <div class="sec">Account</div><div class="menu">${mi("ticket", "Support", "chat with us", "tickets")}${mi("sliders", "Settings", "", "settings")}</div></div>`;
     taskInto("ptk"); dailyInto("dyp");
-    api("dm_unread").then(r => { const e = document.querySelector('.mi[data-r="inbox"] em'); if (e && r.unread) e.innerHTML = `<span class="dmn">${r.unread > 99 ? "99+" : r.unread}</span>`; }).catch(() => {});
   };
   profDraw = draw; draw("posts");
 };
@@ -2474,6 +2541,7 @@ async function chPoll(first) {
   try {
     const last = CH.msgs.length ? CH.msgs[CH.msgs.length - 1].id : 0;
     const r = await api("chat_list", first ? { min: 0 } : { after: last, min: CH.msgs[0]?.id || 0 });
+    if (!$("chat")) return; // the member already left the chat page while this request was on its way
     CH.off = !!r.off; CH.muted = r.muted_until || 0;
     if (r.off) { $("chat").innerHTML = `<div class="msg" style="padding:40px 0"><b>Chat is paused</b>The team has turned the chat off for now.</div>`; chBar(); return; }
     if (first) { CH.msgs = []; CH.more = !!r.more; CH.pinned = r.pinned || null; if (r.members != null) CH.members = r.members; }
@@ -2483,16 +2551,18 @@ async function chPoll(first) {
     if (first) { // V21: find the first message the member has not read yet (older pages are loaded if there are many)
       CH.seen = r.seen || 0; CH.unr = 0; CH.jump = false; let tries = 0;
       while (CH.seen && CH.more && CH.msgs[0] && CH.msgs[0].id > CH.seen && tries++ < 4) { try { const o = await api("chat_list", { before: CH.msgs[0].id }); CH.more = !!o.more; chMerge(o.messages || []); } catch { break; } }
+      if (!$("chat")) return; // left the chat page while older messages were loading
       const u = CH.seen ? CH.msgs.find(m => m.id > CH.seen && !m.mine) : null;
       if (u && u !== CH.msgs[0]) { CH.unr = u.id; CH.jump = true; }
     }
     const before = CH.msgs.length; if (gone.size) CH.msgs = CH.msgs.filter(m => !gone.has(m.id));
     if (!first && r.messages?.some(m => !m.mine)) CH.fresh = true;
+    if (!$("chOn")) return;
     $("chOn").innerHTML = `<i></i>${r.online} online${CH.members ? " · " + CH.members + " members" : ""}`;
     chBar(); if (first || added || rxChanged || before !== CH.msgs.length) chDraw(first);
   } catch (e) { if (first) throw e; } finally { CH.busy = false; }
 }
-PAGES.chat = async function () {
+PAGES.gchat = async function () {
   CH.msgs = []; CH.reply = null; CH.pinned = null; CH.unr = 0; CH.jump = false; CH.seenSent = 0; CH.lastOf = null;
   document.documentElement.style.setProperty("--hh", ($("top")?.offsetHeight || 56) + "px");
   app.innerHTML = `<div class="pad"><div class="chhd"><b>Community chat</b><span id="chOn"></span></div><div id="chPin"></div><div class="chmore" id="chMore" hidden><button class="btn gh" data-act="chmore">Earlier messages</button></div><div class="chat cm" id="chat"><div class="msg" style="padding:40px 0">Loading…</div></div></div>
@@ -2505,7 +2575,7 @@ PAGES.chat = async function () {
   $("chFile").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) chPhoto(f); };
   window.addEventListener("scroll", chScrollHide, { passive: true });
   await chPoll(true); chBar();
-  timers.push(setInterval(() => { if (!document.hidden && stack[stack.length - 1].r === "chat") chPoll(false); }, 3000));
+  timers.push(setInterval(() => { if (!document.hidden && stack[stack.length - 1].r === "gchat") chPoll(false); }, 3000));
 };
 function chScrollHide() {
   const near = innerHeight + scrollY >= document.body.scrollHeight - 160; CH.stick = near; if (near && $("chNew")) $("chNew").hidden = true;
@@ -2515,7 +2585,7 @@ function chScrollHide() {
 function chSeenSave() { // remember the last message the member actually saw
   clearTimeout(chSeenSave.t);
   chSeenSave.t = setTimeout(() => {
-    if (stack[stack.length - 1].r !== "chat") return; let id = 0; const lim = innerHeight - 110;
+    if (stack[stack.length - 1].r !== "gchat") return; let id = 0; const lim = innerHeight - 110;
     document.querySelectorAll(".cmw[data-id]").forEach(el => { if (el.getBoundingClientRect().top < lim) id = Math.max(id, +el.dataset.id); });
     if (id > (CH.seenSent || 0)) { CH.seenSent = id; api("chat_seen", { id }).catch(() => {}); }
   }, 1200);
@@ -3009,6 +3079,10 @@ const BN = {
   "Details": "বিস্তারিত", "Info": "তথ্য", "Top": "সবার উপরে", "Next": "পরের", "Previous": "আগের", "Zoom in": "জুম ইন", "Zoom out": "জুম আউট", "Rotate": "ঘোরান", "Reset": "রিসেট", "Photos only": "শুধু ছবি",
   "Log in with Telegram to view the collection.": "সংগ্রহ দেখতে টেলিগ্রামে লগইন করুন।", "We only read your Telegram name and photo. No password needed.": "আমরা শুধু আপনার টেলিগ্রামের নাম ও ছবি পড়ি। কোনো পাসওয়ার্ড লাগে না।",
   "Reach 5, 10, 20 and 50 friends to earn Rose and Royal access.": "৫, ১০, ২০ ও ৫০ জন বন্ধু আনলে রোজ ও রয়্যাল অ্যাক্সেস পাবেন।", "Invite friends,": "বন্ধুদের আমন্ত্রণ জানান,", "unlock Premium": "প্রিমিয়াম আনলক করুন",
+  "Chats": "চ্যাট", "Search chats": "চ্যাট খুঁজুন", "Community chat": "কমিউনিটি চ্যাট", "Everyone · live chat": "সবাই · লাইভ চ্যাট", "Talk to the team": "টিমের সাথে কথা বলুন", "Private chat": "ব্যক্তিগত চ্যাট",
+  "No personal chats yet": "এখনো কোনো ব্যক্তিগত চ্যাট নেই", "Tap the pencil to message someone from the feed.": "ফিড থেকে কাউকে বার্তা পাঠাতে পেন্সিল চাপুন।", "Message a member": "সদস্যকে বার্তা পাঠান", "People from the feed": "ফিডের মানুষ",
+  "No one to suggest yet": "এখনো কাউকে দেখানোর নেই", "Open a member's profile and tap Message.": "কোনো সদস্যের প্রোফাইল খুলে Message চাপুন।", "Seen": "দেখা হয়েছে", "Today": "আজ", "Yesterday": "গতকাল",
+  "What's on your mind?": "আপনি কী ভাবছেন?", "Rewards": "পুরস্কার", "Your space": "আপনার জায়গা", "Invite": "আমন্ত্রণ", "Account": "অ্যাকাউন্ট",
   "My inbox": "আমার ইনবক্স", "Message": "বার্তা", "No messages yet": "এখনো কোনো বার্তা নেই", "Open a member's profile from Community and tap Message.": "কমিউনিটি থেকে কোনো সদস্যের প্রোফাইল খুলে Message চাপুন।", "Say hello": "হ্যালো বলুন", "Your messages are private.": "আপনার বার্তা শুধু আপনাদের দুজনের।",
   "Delete for everyone": "সবার জন্য মুছুন", "Delete for me": "আমার জন্য মুছুন", "Clear this chat for me": "আমার জন্য চ্যাট মুছুন", "Chat cleared": "চ্যাট মোছা হয়েছে", "Unblock to send messages": "বার্তা পাঠাতে আনব্লক করুন",
   "They can no longer message you, and you will not see their posts or comments. You can unblock them in Settings.": "তারা আর আপনাকে বার্তা পাঠাতে পারবে না, এবং আপনি তাদের পোস্ট বা কমেন্ট দেখবেন না। সেটিংস থেকে আনব্লক করা যাবে।", "Tap the picture to show the buttons": "বোতাম দেখাতে ছবিতে ট্যাপ করুন",
