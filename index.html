@@ -666,12 +666,20 @@ body { display: none !important; }
   .thr.un .tb b { font-weight: 800; } .thr.un .tb small { color: var(--text); }
   .chs { display: flex; align-items: center; gap: 10px; margin: 2px 0 14px; padding: 0 14px; height: 44px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); color: var(--mute); }
   .chs svg { width: 18px; height: 18px; flex: none; } .chs input { flex: 1; min-width: 0; margin: 0 !important; background: transparent !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
-  .newmsg { position: fixed; right: 16px; bottom: calc(150px + env(safe-area-inset-bottom)); z-index: 40; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--metal); color: #1a1405; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
-  .newmsg svg { width: 24px; height: 24px; }
   .ndot { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: var(--gold); color: #1a1405; font-size: 10px; font-weight: 800; display: grid; place-items: center; letter-spacing: 0; }
   .fbc { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 14px; padding: 10px 14px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); color: var(--mute); text-align: left; }
   .fbc .fbt { flex: 1; font-size: 14.5px; } .fbc > svg { width: 22px; height: 22px; color: var(--gold); }
-  .chhd b { display: none; } /* the page title already says "Community chat" */
+  .chhd { align-items: center !important; padding-top: 14px !important; padding-bottom: 12px !important; }
+  .chhd .chon { font-size: 15px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 9px; }
+  .chhd .chon b { display: inline; font-family: inherit; font-size: 20px; font-weight: 800; }
+  .chhd .chon small { display: block; font-size: 11.5px; font-weight: 500; color: var(--mute); margin-left: 2px; }
+  .chhd .chon i { width: 10px; height: 10px; }
+  .chin { position: relative; display: flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px; border-radius: 26px; background: var(--card); border: 1px solid var(--line2); color: var(--text); text-align: left; }
+  .chin .pic { width: 40px; height: 40px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-weight: 700; color: var(--gold); background: var(--bg2); border: 1px solid var(--line2); }
+  .chin .pic img { width: 100%; height: 100%; object-fit: cover; } .chin .pic svg { width: 20px; height: 20px; }
+  .chin .tx { display: block; min-width: 0; max-width: 112px; } .chin .tx b { display: block; font-size: 13.5px; font-weight: 700; } .chin .tx small { display: block; font-size: 11px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chin .dmn { position: absolute; top: -5px; right: -3px; }
+  .cpa { display: flex; gap: 10px; margin: 16px 18px 6px; } .cpa .btn { flex: 1; }
   .dmb { max-width: 80%; padding: 8px 12px 6px; border-radius: 18px; border-bottom-left-radius: 6px; align-self: flex-start; background: var(--card); border: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; white-space: pre-wrap; word-break: break-word; -webkit-user-select: none; user-select: none; }
   .dmb.me { align-self: flex-end; border-radius: 18px; border-bottom-right-radius: 6px; border-color: var(--gold); background: color-mix(in srgb, var(--gold) 16%, var(--card)); }
   .dmb small { display: block; margin-top: 2px; font-size: 10.5px; opacity: .55; text-align: right; }
@@ -1264,7 +1272,7 @@ const goodNet = () => {
   return NET.ms !== null && NET.ms < 800; // no Network API (iPhone): judge by how fast the app's own requests were
 };
 const INVAL = new Set(["redeem", "profile_update", "pm_set", "pm_clear", "my_post_create", "my_post_edit", "my_post_delete", "daily_claim", "ticket_create", "fav_clear"]);
-const APP_VER = "v35";
+const APP_VER = "v36";
 const ERRQ = { n: 0, t: 0 };
 function logErr(e, ctx) { // a short report of a real bug to the admin (max 5 per hour per phone); network problems are not bugs
   try {
@@ -1317,7 +1325,7 @@ let me = null, cats = [], plans = [], settings = {}, unread = 0, favs = new Set(
 const SRC = {};
 const stack = [{ r: "home", p: {} }];
 const TABS = ["home", "explore", "chat", "premium", "profile"];
-const TITLES = { gchat: "Community chat", inbox: "Chats", dmthread: "Message", edit: "Edit profile", saved: "Saved", plans: "Premium plans", referral: "Invite and earn", tickets: "Support", ticket: "Support chat", ticketnew: "New message", settings: "Settings", notifs: "Notifications", album: "Folder", allfolders: "All Folders", uprof: "Profile", blocked: "Blocked members", space: "Dashboard", topic: "Topic" };
+const TITLES = { inbox: "My inbox", dmthread: "Message", edit: "Edit profile", saved: "Saved", plans: "Premium plans", referral: "Invite and earn", tickets: "Support", ticket: "Support chat", ticketnew: "New message", settings: "Settings", notifs: "Notifications", album: "Folder", allfolders: "All Folders", uprof: "Profile", blocked: "Blocked members", space: "Dashboard", topic: "Topic" };
 let timers = [], observers = [], viewIO = null;
 const viewed = new Set(); // files already counted as seen in this session
 const nameOf = p => p.display_name || [p.first_name, p.last_name].filter(Boolean).join(" ") || "User";
@@ -1466,7 +1474,7 @@ if (NATIVE) { // V28: Android app: the phone's Back button (the app's own Back l
 } else if (!tg?.BackButton) { // browser: the phone / browser back button does the same
   try { history.pushState({ gv: 1 }, ""); addEventListener("popstate", () => { history.pushState({ gv: 1 }, ""); handleBack(); }); } catch {}
 }
-$("nav").innerHTML = [["home", "home", "Home"], ["explore", "feed", "Feed"], ["chat", "chat", "Chats"], ["premium", "gem", "Premium"], ["profile", "user", "Profile"]]
+$("nav").innerHTML = [["home", "home", "Home"], ["explore", "feed", "Feed"], ["chat", "chat", "Chat"], ["premium", "gem", "Premium"], ["profile", "user", "Profile"]]
   .map(([r, i, l]) => `<button data-r="${r}" data-act="tab">${ic(i)}${l}</button>`).join("");
 
 /* ---------- sheets ---------- */
@@ -1958,12 +1966,13 @@ PAGES.explore = async function () {
 };
 PAGES.uprof = async function (p) {
   app.innerHTML = `<div class="pad"><div class="skel" style="aspect-ratio:2/1"></div></div>`;
-  const r = await api("user_profile", { post_id: p.post, page: 1, size: 12 }), u = r.user;
+  const who = p.uid ? { uid: p.uid } : { post_id: p.post }; // V30: from the chat card the member is found by public id
+  const r = await api("user_profile", { ...who, page: 1, size: 12 }), u = r.user;
   app.innerHTML = `<div class="pad"><div class="xp"><div class="xcover"></div><div class="xrow"><div class="xav">${u.avatar_url ? `<img src="${esc(u.avatar_url)}" alt="">` : esc(initial(u.name))}</div>${u.uid && !u.mine ? `<div class="xact"><button class="btn sm" data-act="go" data-r="dmthread" data-p="${esc(JSON.stringify({ uid: u.uid }))}">${ic("chat")}Message</button></div>` : ""}</div>
     <div class="xname">${esc(u.name)}</div><div class="xmeta">${ic("clock")}Joined ${fmtDate(u.joined)}</div>
     <div class="xstats"><div><b>${short(r.stats.posts)}</b><span>Posts</span></div><div><b>${short(r.stats.views || 0)}</b><span>Views</span></div><div><b>${short(r.stats.likes)}</b><span>Likes</span></div></div></div>
     <div class="sec">Posts</div><div id="upl"></div></div>`;
-  mountList($("upl"), { src: "uprof", grid: "list", render: commHTML, fetch: (pg, sz) => api("user_profile", { post_id: p.post, page: pg, size: sz }), empty: "<b>No posts</b>" });
+  mountList($("upl"), { src: "uprof", grid: "list", render: commHTML, fetch: (pg, sz) => api("user_profile", { ...who, page: pg, size: sz }), empty: "<b>No posts</b>" });
 };
 /* ---------- V29: private messages ---------- */
 const DM = { uid: null, peer: null, t: 0, n: 0 };
@@ -1981,26 +1990,14 @@ function dmPoll(force) { // unread count, at most once in 45 seconds
   api("dm_unread").then(r => { DMU = (r && r.unread) || 0; dmBadge(); }).catch(() => {});
 }
 const dmRow = (av, name, sub, attrs, right, un) => `<button class="thr${un ? " un" : ""}" ${attrs} data-n="${esc(String(name).toLowerCase())}">${av}<span class="tb"><b>${esc(name)}</b><small>${sub}</small></span>${right || ""}</button>`;
-PAGES.chat = async function () {
-  app.innerHTML = `<div class="pad"><label class="chs">${ic("search")}<input id="chq" placeholder="Search chats" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-    <div class="box" style="padding:2px 14px" id="thl">${dmRow(`<span class="dav gold">${ic("users")}</span>`, "Community chat", "Everyone · live chat", 'data-act="go" data-r="gchat"')}${dmRow(`<span class="dav gold">${ic("ticket")}</span>`, "Support", "Talk to the team", 'data-act="go" data-r="tickets"')}<div id="dmrows"></div></div>
-    <div id="chhint"></div></div><button class="newmsg" data-act="dmnew" aria-label="New message">${ic("edit")}</button>`;
+PAGES.inbox = async function () {
+  app.innerHTML = `<div class="pad"><label class="chs">${ic("search")}<input id="chq" placeholder="Search chats" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="box" style="padding:2px 14px" id="thl"><div id="dmrows"><div class="skel" style="height:120px"></div></div></div><div id="chhint"></div></div>`;
   $("chq").addEventListener("input", e => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll("#thl .thr").forEach(x => { x.hidden = !!q && !(x.dataset.n || "").includes(q); }); });
   const r = await api("dm_threads"); if (!$("dmrows")) return;
   DMU = r.unread || 0; dmBadge();
   $("dmrows").innerHTML = r.items.map(t => dmRow(dmAv(t), t.name, (t.mine ? "You: " : "") + esc(t.last), `data-act="go" data-r="dmthread" data-p="${esc(JSON.stringify({ uid: t.uid }))}"`, `<span class="tr"><em>${ago(t.at)}</em>${t.unread ? `<span class="dmn">${t.unread > 99 ? "99+" : t.unread}</span>` : ""}</span>`, t.unread)).join("");
-  if (!r.items.length) $("chhint").innerHTML = `<div class="msg" style="padding:26px 0"><b>No personal chats yet</b>Tap the pencil to message someone from the feed.</div>`;
+  if (!r.items.length) { $("thl").hidden = true; $("chhint").innerHTML = `<div class="msg" style="padding:30px 0"><b>No messages yet</b>Tap a member's picture in the Community chat or the Feed, then tap Message.</div>`; }
 };
-PAGES.inbox = PAGES.chat; // the old name still works
-ACT.dmnew = async () => {
-  openSheet(`<div class="sheadr">Message a member</div><div id="dmpl"><div class="skel" style="height:120px"></div></div>`);
-  try {
-    const r = await api("dm_people"), el = $("dmpl"); if (!el) return;
-    el.innerHTML = r.items.length ? `<div class="mute" style="margin:0 0 4px;font-size:12.5px">People from the feed</div>${r.items.map(u => `<button class="thr" data-act="dmto" data-uid="${esc(u.uid)}">${dmAv(u)}<span class="tb"><b>${esc(u.name)}</b></span></button>`).join("")}` : `<div class="msg" style="padding:20px 0"><b>No one to suggest yet</b>Open a member's profile and tap Message.</div>`;
-  } catch (e) { toast(e.message); closeSheet(); }
-};
-ACT.dmto = d => { closeSheet(); nav("dmthread", { uid: d.uid }); };
-
 /* ---------- V30: one conversation: day separators, grouped bubbles, "Seen", new messages appear by themselves ---------- */
 const dmDay = s => { const d = new Date(s), t = new Date(), y = new Date(t - 864e5), k = x => x.toDateString(); return k(d) === k(t) ? "Today" : k(d) === k(y) ? "Yesterday" : fmtDate(s); };
 function dmBubbles(items) {
@@ -2016,7 +2013,7 @@ function dmBubbles(items) {
 }
 function dmRedraw(scroll) {
   const l = $("dml"); if (!l) return;
-  l.innerHTML = DM.items.length ? dmBubbles(DM.items) : `<div class="msg"><b>Say hello</b>Your messages are private.</div>`;
+  l.innerHTML = DM.items.length ? dmBubbles(DM.items) : `<div class="msg"><b>Say hello</b>Your messages are only visible to you and the people you're chatting with.</div>`;
   DM.n = DM.items.length; if (scroll) scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
 }
 const dmSig = items => items.length + ":" + items.filter(m => m.mine && m.read).length;
@@ -2378,7 +2375,7 @@ PAGES.profile = async function () {
     box.innerHTML = `<div class="xmore"><div class="sec">Rewards</div><div id="dyp"></div><div id="ptk"></div><div class="sec">Your space</div>
       <button class="dashc" data-act="go" data-r="space"><div class="dh"><span class="dti">${ic("grid")}</span><div class="tb"><small>Dashboard</small><b>Your posts and uploads</b></div>${ic("next", "mute")}</div></button>
       <div class="sec">Invite</div><button class="invcard" data-act="go" data-r="referral"><small>INVITE &amp; EARN</small><h3>Invite friends,<br>unlock Premium</h3><p>Reach 5, 10, 20 and 50 friends to earn Rose and Royal access.</p><span class="big">${me.ref_count || 0}</span><span class="go">${ic("next")}</span></button>
-      <div class="sec">Account</div><div class="menu">${mi("ticket", "Support", "chat with us", "tickets")}${mi("sliders", "Settings", "", "settings")}</div></div>`;
+      <div class="sec">Account</div><div class="menu">${mi("chat", "My inbox", "", "inbox")}${mi("ticket", "Support", "chat with us", "tickets")}${mi("sliders", "Settings", "", "settings")}</div></div>`;
     taskInto("ptk"); dailyInto("dyp");
   };
   profDraw = draw; draw("posts");
@@ -2495,7 +2492,7 @@ ACT.tkreply = async () => {
 
 
 /* ---------- community chat: one group for every member (V17) ---------- */
-const CH = { photo: null, photoUrl: "", stick: true, msgs: [], users: new Map(), reply: null, muted: 0, more: false, pinned: null, off: false, busy: false };
+const CH = { tick: 0, inbox: null, photo: null, photoUrl: "", stick: true, msgs: [], users: new Map(), reply: null, muted: 0, more: false, pinned: null, off: false, busy: false };
 const chHue = u => { let h = 7; for (const c of String(u)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 const chTime = s => new Date(s).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 const chDay = s => { const d = new Date(s), t = new Date(), y = new Date(Date.now() - 864e5); return d.toDateString() === t.toDateString() ? "Today" : d.toDateString() === y.toDateString() ? "Yesterday" : d.toLocaleDateString([], { day: "numeric", month: "short", year: d.getFullYear() === t.getFullYear() ? undefined : "numeric" }); };
@@ -2558,24 +2555,25 @@ async function chPoll(first) {
     const before = CH.msgs.length; if (gone.size) CH.msgs = CH.msgs.filter(m => !gone.has(m.id));
     if (!first && r.messages?.some(m => !m.mine)) CH.fresh = true;
     if (!$("chOn")) return;
-    $("chOn").innerHTML = `<i></i>${r.online} online${CH.members ? " · " + CH.members + " members" : ""}`;
+    $("chOn").innerHTML = `<i></i><b>${r.online}</b> online${CH.members ? `<small>${CH.members} members</small>` : ""}`;
     chBar(); if (first || added || rxChanged || before !== CH.msgs.length) chDraw(first);
   } catch (e) { if (first) throw e; } finally { CH.busy = false; }
 }
-PAGES.gchat = async function () {
-  CH.msgs = []; CH.reply = null; CH.pinned = null; CH.unr = 0; CH.jump = false; CH.seenSent = 0; CH.lastOf = null;
+PAGES.chat = async function () {
+  CH.msgs = []; CH.reply = null; CH.pinned = null; CH.unr = 0; CH.jump = false; CH.seenSent = 0; CH.lastOf = null; CH.tick = 0;
   document.documentElement.style.setProperty("--hh", ($("top")?.offsetHeight || 56) + "px");
-  app.innerHTML = `<div class="pad"><div class="chhd"><b>Community chat</b><span id="chOn"></span></div><div id="chPin"></div><div class="chmore" id="chMore" hidden><button class="btn gh" data-act="chmore">Earlier messages</button></div><div class="chat cm" id="chat"><div class="msg" style="padding:40px 0">Loading…</div></div></div>
+  app.innerHTML = `<div class="pad"><div class="chhd"><span id="chOn" class="chon"></span><button class="chin" id="chIn" data-act="go" data-r="inbox" aria-label="My inbox"></button></div><div id="chPin"></div><div class="chmore" id="chMore" hidden><button class="btn gh" data-act="chmore">Earlier messages</button></div><div class="chat cm" id="chat"><div class="msg" style="padding:40px 0">Loading…</div></div></div>
     <button class="newpill" id="chNew" data-act="chdown" hidden>New messages ↓</button>
     <button class="chdn" id="chDn" data-act="chdown" aria-label="Go to the latest message" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
     <div class="chatbar tab"><div id="chRep"></div><div class="in"><button class="att" id="chAtt" data-act="chpick" aria-label="Add photo">${ic("image")}</button><input type="file" id="chFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden><textarea id="chT" rows="1" maxlength="500" placeholder="Message everyone…"></textarea><button class="btn" id="chSend" data-act="chsend" aria-label="Send">${ic("send")}</button></div></div>`;
+  chInboxDraw(); chInbox();
   const ta = $("chT");
   ta.oninput = () => { ta.style.height = "auto"; ta.style.height = Math.min(120, ta.scrollHeight) + "px"; };
   ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !/Android|iPhone|iPad/i.test(navigator.userAgent)) { e.preventDefault(); ACT.chsend(); } };
   $("chFile").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) chPhoto(f); };
   window.addEventListener("scroll", chScrollHide, { passive: true });
   await chPoll(true); chBar();
-  timers.push(setInterval(() => { if (!document.hidden && stack[stack.length - 1].r === "gchat") chPoll(false); }, 3000));
+  timers.push(setInterval(() => { if (!document.hidden && stack[stack.length - 1].r === "chat") { chPoll(false); if (++CH.tick % 10 === 1) chInbox(); } }, 3000));
 };
 function chScrollHide() {
   const near = innerHeight + scrollY >= document.body.scrollHeight - 160; CH.stick = near; if (near && $("chNew")) $("chNew").hidden = true;
@@ -2585,7 +2583,7 @@ function chScrollHide() {
 function chSeenSave() { // remember the last message the member actually saw
   clearTimeout(chSeenSave.t);
   chSeenSave.t = setTimeout(() => {
-    if (stack[stack.length - 1].r !== "gchat") return; let id = 0; const lim = innerHeight - 110;
+    if (stack[stack.length - 1].r !== "chat") return; let id = 0; const lim = innerHeight - 110;
     document.querySelectorAll(".cmw[data-id]").forEach(el => { if (el.getBoundingClientRect().top < lim) id = Math.max(id, +el.dataset.id); });
     if (id > (CH.seenSent || 0)) { CH.seenSent = id; api("chat_seen", { id }).catch(() => {}); }
   }, 1200);
@@ -2729,6 +2727,14 @@ document.addEventListener("contextmenu", e => { const b = e.target.closest && e.
 /* ---------- V20 chat: time labels, react button on the newest message, tap a member to see the profile ---------- */
 const chStamp = s => { const d = new Date(s), t = new Date(), y = new Date(Date.now() - 864e5), tm = chTime(s); if (d.toDateString() === t.toDateString()) return tm; return (d.toDateString() === y.toDateString() ? "Yesterday" : d.toLocaleDateString([], { day: "numeric", month: "short", year: d.getFullYear() === t.getFullYear() ? undefined : "numeric" })) + " · " + tm; };
 const RXADD = '<svg viewBox="0 0 24 24"><circle cx="11" cy="13" r="8"/><path d="M8 14.5c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><path d="M8.7 10.6h.01M13.3 10.6h.01"/><path d="M19 3v5M16.5 5.5h5"/></svg>';
+/* V30: top right of the Community chat: my inbox. It shows the picture of the person who wrote the newest message, with the unread number (like a notification); a tap opens the inbox */
+function chInboxDraw() {
+  const b = $("chIn"); if (!b) return; const x = CH.inbox || { unread: 0, last: null }, l = x.last;
+  b.innerHTML = `<span class="pic">${l ? (l.avatar_url ? `<img src="${esc(l.avatar_url)}" alt="" draggable="false">` : esc(initial(l.name))) : ic("chat")}</span><span class="tx"><b>My inbox</b><small>${l ? esc(l.name) : "No messages yet"}</small></span>${x.unread ? `<span class="dmn">${x.unread > 99 ? "99+" : x.unread}</span>` : ""}`;
+}
+async function chInbox() {
+  try { const r = await api("dm_threads"); const first = r.items.find(t => t.unread) || r.items[0] || null; CH.inbox = { unread: r.unread || 0, last: first }; DMU = r.unread || 0; dmBadge(); chInboxDraw(); } catch { /* the bar just stays as it is */ }
+}
 ACT.chprof = async d => {
   const m = CH.msgs.find(x => x.id === Number(d.id)); if (!m) return;
   if (m.mine) return nav("profile");
@@ -2740,9 +2746,12 @@ ACT.chprof = async d => {
     openSheet(`<div class="cpf"><div class="cv ${p.cover ? "" : "empty"}" ${p.cover ? `style="background-image:url('${esc(p.cover)}')"` : ""}></div>
       <div class="ring"><div class="avt">${av}</div></div><div class="nm2">${esc(p.name)}</div>
       ${p.tier && p.tier !== "none" ? `<div style="margin-top:8px"><span class="pill g">${ic("crown")}${TIER[p.tier].full}</span></div>` : ""}
-      ${p.bio ? `<div class="bio">${esc(p.bio)}</div>` : ""}${since ? `<div class="since">Member since ${esc(since)}</div>` : ""}</div>`);
+      ${p.bio ? `<div class="bio">${esc(p.bio)}</div>` : ""}${since ? `<div class="since">Member since ${esc(since)}</div>` : ""}
+      ${p.uid && !p.mine ? `<div class="cpa"><button class="btn gh" data-act="chposts" data-uid="${esc(p.uid)}">${ic("image")}Posts${p.posts ? " · " + p.posts : ""}</button><button class="btn" data-act="chmsg" data-uid="${esc(p.uid)}">${ic("chat")}Message</button></div>` : ""}</div>`);
   } catch (e) { closeSheet(); toast(e.message || "Could not open the profile"); }
 };
+ACT.chposts = d => { closeSheet(); nav("uprof", { uid: d.uid }); };
+ACT.chmsg = d => { closeSheet(); nav("dmthread", { uid: d.uid }); };
 ACT.chquote = d => { const el = document.querySelector(`.cmw[data-id="${d.id}"]`); if (!el) return toast("That message is older. Tap Earlier messages."); el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.remove("hl"); void el.offsetWidth; el.classList.add("hl"); };
 ACT.chreply = d => { const m = CH.msgs.find(x => x.id === Number(d.id)); closeSheet(); if (!m) return; chStartReply(m); };
 ACT.chcopy = d => { const m = CH.msgs.find(x => x.id === Number(d.id)); closeSheet(); if (m) copyText(m.text); };
@@ -3079,11 +3088,11 @@ const BN = {
   "Details": "বিস্তারিত", "Info": "তথ্য", "Top": "সবার উপরে", "Next": "পরের", "Previous": "আগের", "Zoom in": "জুম ইন", "Zoom out": "জুম আউট", "Rotate": "ঘোরান", "Reset": "রিসেট", "Photos only": "শুধু ছবি",
   "Log in with Telegram to view the collection.": "সংগ্রহ দেখতে টেলিগ্রামে লগইন করুন।", "We only read your Telegram name and photo. No password needed.": "আমরা শুধু আপনার টেলিগ্রামের নাম ও ছবি পড়ি। কোনো পাসওয়ার্ড লাগে না।",
   "Reach 5, 10, 20 and 50 friends to earn Rose and Royal access.": "৫, ১০, ২০ ও ৫০ জন বন্ধু আনলে রোজ ও রয়্যাল অ্যাক্সেস পাবেন।", "Invite friends,": "বন্ধুদের আমন্ত্রণ জানান,", "unlock Premium": "প্রিমিয়াম আনলক করুন",
-  "Chats": "চ্যাট", "Search chats": "চ্যাট খুঁজুন", "Community chat": "কমিউনিটি চ্যাট", "Everyone · live chat": "সবাই · লাইভ চ্যাট", "Talk to the team": "টিমের সাথে কথা বলুন", "Private chat": "ব্যক্তিগত চ্যাট",
+  "Chats": "চ্যাট", "Posts": "পোস্ট", "No messages yet": "এখনো কোনো বার্তা নেই", "Tap a member's picture in the Community chat or the Feed, then tap Message.": "কমিউনিটি চ্যাট বা ফিডে কোনো সদস্যের ছবিতে ট্যাপ করুন, তারপর Message চাপুন।", "Your messages are only visible to you and the people you're chatting with.": "Your messages are only visible to you and the people you're chatting with.", "Search chats": "চ্যাট খুঁজুন", "Community chat": "কমিউনিটি চ্যাট", "Everyone · live chat": "সবাই · লাইভ চ্যাট", "Talk to the team": "টিমের সাথে কথা বলুন", "Private chat": "ব্যক্তিগত চ্যাট",
   "No personal chats yet": "এখনো কোনো ব্যক্তিগত চ্যাট নেই", "Tap the pencil to message someone from the feed.": "ফিড থেকে কাউকে বার্তা পাঠাতে পেন্সিল চাপুন।", "Message a member": "সদস্যকে বার্তা পাঠান", "People from the feed": "ফিডের মানুষ",
   "No one to suggest yet": "এখনো কাউকে দেখানোর নেই", "Open a member's profile and tap Message.": "কোনো সদস্যের প্রোফাইল খুলে Message চাপুন।", "Seen": "দেখা হয়েছে", "Today": "আজ", "Yesterday": "গতকাল",
   "What's on your mind?": "আপনি কী ভাবছেন?", "Rewards": "পুরস্কার", "Your space": "আপনার জায়গা", "Invite": "আমন্ত্রণ", "Account": "অ্যাকাউন্ট",
-  "My inbox": "আমার ইনবক্স", "Message": "বার্তা", "No messages yet": "এখনো কোনো বার্তা নেই", "Open a member's profile from Community and tap Message.": "কমিউনিটি থেকে কোনো সদস্যের প্রোফাইল খুলে Message চাপুন।", "Say hello": "হ্যালো বলুন", "Your messages are private.": "আপনার বার্তা শুধু আপনাদের দুজনের।",
+  "My inbox": "আমার ইনবক্স", "Message": "বার্তা", "No messages yet": "এখনো কোনো বার্তা নেই", "Open a member's profile from Community and tap Message.": "কমিউনিটি থেকে কোনো সদস্যের প্রোফাইল খুলে Message চাপুন।", "Say hello": "হ্যালো বলুন",
   "Delete for everyone": "সবার জন্য মুছুন", "Delete for me": "আমার জন্য মুছুন", "Clear this chat for me": "আমার জন্য চ্যাট মুছুন", "Chat cleared": "চ্যাট মোছা হয়েছে", "Unblock to send messages": "বার্তা পাঠাতে আনব্লক করুন",
   "They can no longer message you, and you will not see their posts or comments. You can unblock them in Settings.": "তারা আর আপনাকে বার্তা পাঠাতে পারবে না, এবং আপনি তাদের পোস্ট বা কমেন্ট দেখবেন না। সেটিংস থেকে আনব্লক করা যাবে।", "Tap the picture to show the buttons": "বোতাম দেখাতে ছবিতে ট্যাপ করুন",
   "Log in": "লগ ইন", "Log in with Telegram": "টেলিগ্রাম দিয়ে লগ ইন", "ID": "আইডি", "Password": "পাসওয়ার্ড", "or": "অথবা", "Enter your ID and password": "আপনার আইডি ও পাসওয়ার্ড লিখুন",
