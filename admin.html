@@ -45,11 +45,8 @@
   aside nav { display: grid; gap: 2px; }
   .tab { display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 12px; color: var(--mute); font-weight: 600; text-align: left; width: 100%; }
   .tab:hover { color: var(--text); }
-  .dmrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 10px 4px; border-bottom: 1px solid var(--line); text-align: left; color: var(--text); }
-  .dmrow small { display: block; color: var(--mute); font-size: 12px; margin-top: 2px; }
-  .dmv { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; max-height: 60vh; overflow: auto; }
-  .dmm { max-width: 78%; padding: 8px 12px; border-radius: 14px; background: var(--card2); border: 1px solid var(--line); white-space: pre-wrap; word-break: break-word; }
-  .dmm small { display: block; color: var(--mute); font-size: 10.5px; margin-bottom: 2px; } .dmm.r { align-self: flex-end; border-color: var(--gold); }
+  .cmrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--text); }
+  .cmrow small { display: block; color: var(--mute); font-size: 12px; margin-top: 2px; }
   .jump { position: relative; margin: 2px 0 10px; } .jump input { width: 100%; padding: 10px 12px; border-radius: 12px; }
   .jr { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30; background: var(--card); border: 1px solid var(--line2); border-radius: 12px; padding: 4px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
   .jr button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: 9px; text-align: left; color: var(--text); font-size: 13.5px; } .jr button.on, .jr button:hover { background: var(--card2); } .jr button .i { width: 16px; height: 16px; color: var(--gold); } .jr .none { padding: 10px; color: var(--mute); font-size: 13px; }
@@ -499,7 +496,7 @@
     <!-- DASHBOARD -->
     <section id="t-dash"><div class="hero"><h2>Dashboard</h2><span class="orn"></span></div>
       <div class="card attn" id="dAttn" hidden></div>
-      <div class="card"><h3 style="margin:0">Quick actions</h3><div class="qa"><button class="btn xs" data-go="upload">Upload files</button><button class="btn gh xs" data-go="structure">New folder</button><button class="btn gh xs" data-go="media">Edit files and covers</button><button class="btn gh xs" data-go="uploads">Review member posts</button><button class="btn gh xs" data-go="users">Find a member</button><button class="btn gh xs" data-go="premium">Make codes</button><button class="btn gh xs" data-go="notify">Announce</button><button class="btn gh xs" data-go="chat">Chat numbers</button></div></div>
+      <div class="card"><h3 style="margin:0">Quick actions</h3><div class="qa"><button class="btn xs" data-go="upload">Upload files</button><button class="btn gh xs" data-go="structure">New folder</button><button class="btn gh xs" data-go="media">Edit files and covers</button><button class="btn gh xs" data-go="uploads">Review member posts</button><button class="btn gh xs" data-go="users">Find a member</button><button class="btn gh xs" data-go="premium">Make codes</button><button class="btn gh xs" data-go="notify">Announce</button><button class="btn gh xs" data-go="chat">Chat numbers and photos</button></div></div>
       <div class="kts" id="dStats"></div>
       <div class="card"><h3>Most viewed</h3><div class="mvg" id="dTop"></div></div>
       <div class="two"><div class="card"><h3>Top inviters</h3><p class="sm mute" style="margin-bottom:8px">Even one invite counts.</p><div id="dRef"></div></div>
@@ -652,8 +649,18 @@
         <!-- SETTINGS -->
     <section id="t-chat" hidden><div class="hero"><h2>Community chat</h2><span class="orn"></span></div>
       <div class="card"><div class="row between"><h3 style="margin:0">Chat numbers</h3><button class="btn gh xs" id="chStRef">Refresh</button></div><div class="kts" id="chStats" style="margin-top:12px"></div></div>
-      <div class="card"><div class="row between"><h3 style="margin:0">Private chats</h3><span class="sm mute" id="dmCount"></span></div><p class="sm mute" style="margin:6px 0 10px">Read-only history of the private messages between members, newest first. Members are told in the app that the team can look at chats.</p><div id="dmList" class="sm mute">Loading…</div><div class="row" style="margin-top:10px"><button class="btn gh xs" id="dmMore" hidden>Older chats</button></div></div>
-      <div class="card" id="dmView" hidden><div class="row between"><h3 style="margin:0" id="dmVT"></h3><button class="btn gh xs" id="dmVX">Close</button></div><div id="dmMsgs" class="dmv"></div></div>
+      <div class="card"><div class="row between"><h3 style="margin:0">Chat photos: space used and limits</h3><button class="btn gh xs" id="cmRef">Refresh</button></div>
+        <p class="sm mute" style="margin:6px 0 12px">Only photos can be sent in the chat (never videos) and private messages are text only. Here you see how much space chat photos use and you set the limits. Messages themselves are not shown anywhere in this panel.</p>
+        <div class="kts" id="cmStats"></div>
+        <div class="cols" style="margin-top:14px">
+          <label class="f"><span>Biggest photo (MB, 1 to 10)</span><input id="cmMb" type="number" min="1" max="10"></label>
+          <label class="f"><span>Photos per member per day (0 = no limit)</span><input id="cmDay" type="number" min="0" max="500"></label>
+          <label class="f"><span>MB per member per day (0 = no limit)</span><input id="cmDayMb" type="number" min="0" max="5000"></label>
+          <label class="f"><span>Space for all chat photos together, MB (0 = no limit)</span><input id="cmQuota" type="number" min="0"></label>
+          <label class="f"><span>Delete chat photos after (days)</span><input id="cmKeep" type="number" min="1" max="365"></label>
+        </div>
+        <div class="row" style="margin-top:6px"><button class="btn xs" id="cmSave">Save limits</button><button class="btn dg xs" id="cmPurge">Delete photos older than that, now</button><span class="sm mute" id="cmMsg"></span></div>
+        <h4 style="margin:18px 0 6px">Members using the most space</h4><div id="cmTop" class="sm mute"></div></div>
       <div class="card"><h3>Chat settings</h3>
         <label class="ck"><input type="checkbox" id="chOnS"> Chat is on</label>
         <label class="ck" style="margin-top:8px"><input type="checkbox" id="chPhotosS"> Members can send photos (up to 10 MB, never video)</label>
@@ -785,7 +792,7 @@ const JUMPS = [
   ["Data: files and folders", "edit file cover premium public access move delete", "media"], ["Extra public cover for a folder", "cover public premium folder picture", "media"], ["Make a file open to everyone", "free public inside premium folder", "media"],
   ["Full screen look of a photo", "fit fill fullscreen photo crop", "media"], ["Categories", "category chips", "cats"], ["Schedule a post", "publish later time", "schedule"], ["Recycle bin", "trash deleted restore", "trash"],
   ["Member posts to review", "pending approve community upload", "uploads"], ["Reports", "report abuse decide", "reports"], ["Support chats", "ticket help reply", "tickets"],
-  ["Community chat settings", "slow mode mute links photos", "chat"], ["Chat numbers", "how many people chatted statistics", "chat"], ["Private chat history", "dm messages between members read", "chat"],
+  ["Community chat settings", "slow mode mute links photos", "chat"], ["Chat numbers", "how many people chatted statistics", "chat"], ["Chat photos: space and limits", "storage photo limit size quota delete stop member", "chat"],
   ["Users: find, ban, premium", "member search ban unban give premium", "users"], ["Live screen", "online now who is here", "live"], ["Plans and codes", "premium plan price code make", "premium"],
   ["Announce to members", "notify broadcast send message", "notify"], ["Preview flow", "folder cards speed", "flow"], ["Settings", "app options maintenance daily reward auto views", "settings"],
 ];
@@ -820,36 +827,56 @@ $("tabs").onclick = e => {
   const g = e.target.closest(".grp"); if (g) { const w = g.parentElement, name = g.dataset.g, shut = GV.get("shut", []); w.classList.toggle("closed"); GV.set("shut", w.classList.contains("closed") ? [...new Set([...shut, name])] : shut.filter(x => x !== name)); return; }
   const b = e.target.closest(".tab"); if (b) show(b.dataset.t);
 };
-/* ---------- V30: chat numbers and private chat history ---------- */
-let dmOff = 0;
+/* ---------- V30/V31: chat numbers, and chat photo storage with limits (the admin never sees message text) ---------- */
+const mbText = b => b >= 1073741824 ? (b / 1073741824).toFixed(2) + " GB" : (b / 1048576).toFixed(b >= 104857600 ? 0 : 1) + " MB";
 async function loadChatNumbers() {
   const { data: st, error } = await sb.rpc("admin_chat_stats");
-  if (error || !st || !st.community) { $("chStats").innerHTML = '<div class="sm mute">Run supabase_v30.sql first.</div>'; $("dmList").textContent = "Run supabase_v30.sql first."; return; }
-  const c = st.community, d = st.private;
-  $("chStats").innerHTML = [
-    kt("rose", "People who chatted (community)", c.chatters, [["last 24 hours", c.chatters_24h], ["last 7 days", c.chatters_7d]], "chat"),
-    kt("", "Community messages", c.messages, [["last 24 hours", c.messages_24h]], "chat"),
-    kt("rose", "People who sent a private message", d.senders, [["last 24 hours", d.senders_24h], ["last 7 days", d.senders_7d]], "users"),
-    kt("", "Private chats", d.conversations, [["people in them", d.people], ["messages", d.messages], ["messages, 24 h", d.messages_24h]], "chat"),
+  if (error || !st || !st.community) { $("chStats").innerHTML = '<div class="sm mute">Run supabase_v30.sql first.</div>'; }
+  else {
+    const c = st.community, d = st.private;
+    $("chStats").innerHTML = [
+      kt("rose", "People who chatted (community)", c.chatters, [["last 24 hours", c.chatters_24h], ["last 7 days", c.chatters_7d]], "chat"),
+      kt("", "Community messages", c.messages, [["last 24 hours", c.messages_24h]], "chat"),
+      kt("rose", "People who sent a private message", d.senders, [["last 24 hours", d.senders_24h], ["last 7 days", d.senders_7d]], "users"),
+      kt("", "Private chats", d.conversations, [["people in them", d.people], ["messages", d.messages], ["messages, 24 h", d.messages_24h]], "chat"),
+    ].join("");
+  }
+  loadChatMedia();
+}
+async function loadChatMedia() {
+  const s = await getSettings(["chat_photo_mb", "chat_photo_day", "chat_photo_day_mb", "chat_photo_quota_mb", "chat_photo_keep_days"]);
+  $("cmMb").value = s.chat_photo_mb || 10; $("cmDay").value = s.chat_photo_day ?? 10; $("cmDayMb").value = s.chat_photo_day_mb ?? 30; $("cmQuota").value = s.chat_photo_quota_mb ?? 0; $("cmKeep").value = s.chat_photo_keep_days || 29;
+  const { data, error } = await sb.rpc("admin_chat_media");
+  if (error || !data || data.total_bytes == null) { $("cmStats").innerHTML = '<div class="sm mute">Run supabase_v31.sql first.</div>'; $("cmTop").textContent = ""; return; }
+  const quota = (+s.chat_photo_quota_mb || 0) * 1048576;
+  $("cmStats").innerHTML = [
+    kt("rose", "Chat photos in storage", mbText(data.total_bytes), [["photos", data.total_count], ["older, size unknown", data.unknown_count]], "img"),
+    kt("", "Last 24 hours", mbText(data.day_bytes), [["photos", data.day_count]], "up"),
+    kt(quota && data.total_bytes > quota * 0.9 ? "rose" : "", "Of the total limit", quota ? Math.min(100, Math.round(data.total_bytes / quota * 100)) + "%" : "no limit", quota ? [["limit", mbText(quota)]] : [["set one below", ""]], "folder"),
   ].join("");
-  dmOff = 0; $("dmList").innerHTML = ""; $("dmCount").textContent = d.conversations + " chats · " + d.messages + " messages"; await loadDmThreads();
+  $("cmTop").innerHTML = (data.top || []).length ? data.top.map(t => `<div class="cmrow"><span><b>${esc(t.name)}</b><small>${t.photos} photos · ${mbText(t.bytes)}${t.blocked ? " · photos stopped" : ""}</small></span><span class="row"><button class="btn gh xs" data-cmblock="${t.tg_id}" data-on="${t.blocked ? 0 : 1}">${t.blocked ? "Allow photos" : "Stop photos"}</button><button class="btn dg xs" data-cmdel="${t.tg_id}">Delete their photos</button></span></div>`).join("") : "No chat photos yet.";
 }
-async function loadDmThreads() {
-  const { data, error } = await sb.rpc("admin_dm_threads", { p_limit: 30, p_offset: dmOff }); if (error) return toast(error.message);
-  const rows = data || [];
-  if (!dmOff && !rows.length) $("dmList").innerHTML = '<div class="sm mute">No private messages yet.</div>';
-  $("dmList").insertAdjacentHTML("beforeend", rows.map(r => `<button class="dmrow" data-a="${r.a}" data-b="${r.b}" data-an="${esc(r.a_name)}" data-bn="${esc(r.b_name)}"><span><b>${esc(r.a_name)}</b> ↔ <b>${esc(r.b_name)}</b><small>${esc(String(r.last_body || "").slice(0, 80))}</small></span><span class="mute sm">${r.messages} · ${ago(r.last_at)}</span></button>`).join(""));
-  dmOff += rows.length; $("dmMore").hidden = rows.length < 30;
-}
-$("dmMore").onclick = loadDmThreads; $("chStRef").onclick = loadChatNumbers;
-$("dmList").onclick = async e => {
-  const b = e.target.closest(".dmrow"); if (!b) return;
-  const { data, error } = await sb.rpc("admin_dm_messages", { p_a: +b.dataset.a, p_b: +b.dataset.b }); if (error) return toast(error.message);
-  $("dmVT").textContent = b.dataset.an + " ↔ " + b.dataset.bn;
-  $("dmMsgs").innerHTML = (data || []).map(m => `<div class="dmm ${String(m.sender) === b.dataset.a ? "l" : "r"}"><small>${esc(String(m.sender) === b.dataset.a ? b.dataset.an : b.dataset.bn)} · ${new Date(m.created_at).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}${m.read_at ? " · seen" : ""}</small>${esc(m.body)}</div>`).join("") || '<div class="sm mute">Empty.</div>';
-  $("dmView").hidden = false; $("dmView").scrollIntoView({ behavior: "smooth", block: "start" });
+$("cmRef").onclick = loadChatNumbers; $("chStRef").onclick = loadChatNumbers;
+$("cmSave").onclick = async () => {
+  const v = (id, lo, hi) => String(Math.max(lo, Math.min(hi, Math.round(+$(id).value || 0))));
+  const rows = [["chat_photo_mb", v("cmMb", 1, 10)], ["chat_photo_day", v("cmDay", 0, 500)], ["chat_photo_day_mb", v("cmDayMb", 0, 5000)], ["chat_photo_quota_mb", v("cmQuota", 0, 1000000)], ["chat_photo_keep_days", v("cmKeep", 1, 365)]];
+  let bad = false; for (const [k, val] of rows) { const r = await setSetting(k, val); if (r.error) bad = true; }
+  $("cmMsg").textContent = bad ? "Could not save" : "Saved"; setTimeout(() => { $("cmMsg").textContent = ""; }, 1800); if (!bad) loadChatMedia();
 };
-$("dmVX").onclick = () => { $("dmView").hidden = true; };
+async function deleteChatPhotos(filter, label) { // removes the picture files and clears the picture from the message (the text of the message stays)
+  const { data, error } = await filter(sb.from("chat_messages").select("id,image_path").not("image_path", "is", null)).limit(500); if (error) return toast(error.message);
+  if (!data.length) return toast("Nothing to delete");
+  if (!confirm(`Delete ${data.length} chat photo(s) of ${label}? The pictures are removed for good. The text of the messages stays.`)) return;
+  await rmFiles(data.map(r => r.image_path));
+  const r = await sb.from("chat_messages").update({ image_path: null }).in("id", data.map(x => x.id)); r.error ? toast(r.error.message) : toast(`${data.length} photo(s) deleted${data.length >= 500 ? ". Click again for more" : ""}`);
+  loadChatMedia();
+}
+$("cmPurge").onclick = () => { const days = Math.max(1, Math.round(+$("cmKeep").value || 29)); deleteChatPhotos(q => q.lt("created_at", new Date(Date.now() - days * 86400000).toISOString()), `all members older than ${days} days`); };
+$("cmTop").onclick = async e => {
+  const bl = e.target.closest("[data-cmblock]"), dl = e.target.closest("[data-cmdel]");
+  if (bl) { const { error } = await sb.rpc("admin_chat_photo_block", { p_tg: +bl.dataset.cmblock, p_block: bl.dataset.on === "1" }); error ? toast(error.message) : (toast(bl.dataset.on === "1" ? "Photos stopped for this member" : "Photos allowed again"), loadChatMedia()); }
+  if (dl) deleteChatPhotos(q => q.eq("tg_id", +dl.dataset.cmdel), "this member");
+};
 
 async function badges() {
   const [t, u] = await Promise.all([sb.from("tickets").select("id", { count: "exact", head: true }).eq("status", "open"), sb.from("user_posts").select("id", { count: "exact", head: true }).eq("status", "pending")]);

@@ -687,6 +687,41 @@ body { display: none !important; }
   .dmbar textarea { flex: 1; margin: 0 !important; min-height: 44px; max-height: 110px; resize: none; padding: 11px 16px; border-radius: 22px; background: var(--card); border: 1px solid var(--line2); color: var(--text); font: inherit; font-size: 15px; line-height: 1.35; outline: none; }
   .dmbar textarea:focus { border-color: var(--gold); }
   .dmbar .btn { height: 44px; width: 48px; padding: 0; border-radius: 22px; display: grid; place-items: center; }
+  .pf { position: relative; text-align: center; padding: 8px 0 4px; }
+  .pf .pfi { position: absolute; top: 6px; width: 42px; height: 42px; z-index: 5; } .pf .pfi.l { left: 0; right: auto; } .pf .pfi.r { right: 0; left: auto; } .pf .pfi svg { width: 20px; height: 20px; }
+  .pfav { position: relative; width: 116px; height: 116px; margin: 14px auto 14px; border-radius: 50%; }
+  .pfph { position: relative; z-index: 2; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; display: grid; place-items: center; border: 4px solid var(--card); background: var(--mid); color: var(--onmetal); font: 700 44px var(--serif); box-shadow: 0 10px 28px -14px rgba(0,0,0,.6); }
+  .pfph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pfed { position: absolute; z-index: 4; right: -2px; bottom: 4px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--metal); color: #1a1405; border: 3px solid var(--bg); } .pfed svg { width: 16px; height: 16px; }
+  .pfn { margin: 0; font-family: var(--serif); font-size: 27px; font-weight: 700; line-height: 1.2; }
+  .pfav.prem::before { content: ""; position: absolute; z-index: 1; inset: -7px; border-radius: 50%; background: conic-gradient(from 0deg, #f7e08a, #c9a24e, #8a6a1f, #f7e08a, #fff3b8, #c9a24e, #f7e08a); animation: pfspin 5s linear infinite; }
+  .pfav.prem::after { content: ""; position: absolute; z-index: 0; inset: -16px; border-radius: 50%; background: radial-gradient(circle, rgba(247,224,138,.5), transparent 66%); filter: blur(7px); animation: pfglow 2.6s ease-in-out infinite; }
+  .pfav.prem .pfph { border-color: var(--bg); }
+  @keyframes pfspin { to { transform: rotate(360deg); } }
+  @keyframes pfglow { 0%, 100% { opacity: .5; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.07); } }
+  .dsh { padding: 12px; border-radius: 24px; margin-bottom: 4px; background: linear-gradient(165deg, var(--card2), var(--card)); border: 1px solid var(--line2); }
+  .dsh .dst.big { margin-bottom: 12px; } .dsh .dst.big b { color: var(--gold); } .dsh .uphero { margin-bottom: 0; }
+  .svs { margin: 18px 0 14px; border-radius: 22px; background: linear-gradient(165deg, var(--card2), var(--card)); border: 1px solid var(--line); overflow: hidden; }
+  .svh2 { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 4px; }
+  .svt { display: flex; align-items: center; gap: 10px; flex: 1; padding: 10px 12px; text-align: left; color: var(--text); } .svt b { font-family: var(--serif); font-weight: 500; font-size: 20px; } .svt em { font-style: normal; font-size: 12.5px; color: var(--mute); }
+  .svt .chev { margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--mute); border-bottom: 2px solid var(--mute); transform: rotate(45deg); transition: transform .2s; margin-right: 8px; } .svs.open .chev { transform: rotate(-135deg); }
+  .svall { padding: 8px 16px; border-radius: 16px; font-size: 13px; font-weight: 700; color: var(--gold); border: 1px solid var(--line2); background: var(--card); }
+  .svb { display: none; padding: 0 0 14px; } .svs.open .svb { display: block; }
+  .svrow { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 14px 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; } .svrow::-webkit-scrollbar { display: none; }
+  .svi { flex: 0 0 148px; scroll-snap-align: start; } .svi .tile { margin: 0; }
+  .svempty { padding: 14px 6px; color: var(--mute); font-size: 13.5px; }
+  .tkbar { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 12px; padding: 7px 12px 7px 8px; border-radius: 18px; background: linear-gradient(165deg, var(--card2), var(--card)); border: 1px solid var(--line2); color: var(--text); text-align: left; }
+  .tkbar .gi { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--metal); color: #1a1405; } .tkbar .gi svg { width: 15px; height: 15px; }
+  .tkbar > .i, .tkbar > svg:last-child { flex: none; width: 16px; height: 16px; }
+  .tkv { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+  .tkt { display: flex; width: max-content; animation: tkrun var(--d, 20s) linear infinite; will-change: transform; } .tkt span { padding-right: 56px; white-space: nowrap; font-size: 13px; font-weight: 600; }
+  @keyframes tkrun { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .tkt { animation: none; } .tkv { -webkit-mask-image: none; mask-image: none; } .tkt span + span { display: none; } .tkt span { overflow: hidden; text-overflow: ellipsis; } }
+  .taskpg { text-align: center; padding: 26px 20px 22px; border-radius: 26px; background: linear-gradient(165deg, var(--card2), var(--card)); border: 1px solid var(--line2); }
+  .taskpg .ti.big { width: 58px; height: 58px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: var(--metal); color: #1a1405; } .taskpg .ti.big svg { width: 28px; height: 28px; }
+  .taskpg small { display: block; letter-spacing: .18em; font-weight: 700; color: var(--gold); font-size: 11px; } .taskpg h2 { font-family: var(--serif); font-weight: 500; font-size: 25px; margin: 6px 0 8px; } .taskpg p { color: var(--mute); font-size: 14.5px; line-height: 1.55; margin: 0 0 16px; }
+  .taskpg .tbar { margin: 0 0 8px; } .taskpg .tp { font-size: 12.5px; color: var(--mute); margin-bottom: 18px; } .taskpg .how { margin-top: 14px; font-size: 12.5px; color: var(--mute); line-height: 1.5; }
+  .nst { padding: 2px 0 10px; font-size: 12px; color: var(--mute); }
   #upd { position: fixed; inset: 0; z-index: 260; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; padding: 22px; }
   #upd.open { display: flex; }
   #upd .ub { width: min(420px, 100%); background: var(--card); border: 1px solid var(--line2); border-radius: 22px; padding: 22px 20px 18px; }
@@ -1154,7 +1189,7 @@ body { display: none !important; }
 
 <header id="top" hidden>
   <div id="hl" class="brand"></div>
-  <button class="hbtn" id="themeBtn" aria-label="Dark or light"></button>
+  
   <button class="hbtn" id="bellBtn" aria-label="Notifications"></button>
 </header>
 
@@ -1241,21 +1276,17 @@ function cdParts(until) {
 const activeUntil = k => { const u = me?.[k + "_until"]; return u && new Date(u).getTime() > nowMs() ? u : null; };
 
 /* ---------- theme / prefs (Auto, Ivory, Dark) ---------- */
-const prefs = { mode: LS.get("gv_mode", "dark"), theme: LS.get("gv_theme", "ivory"), orig: LS.get("gv_orig", "0"), size: LS.get("gv_size", "m") }; // new members: Ivory theme in Dark mode
-if (!["auto", "light", "dark"].includes(prefs.mode)) prefs.mode = "auto";
-const savePrefs = () => { LS.set("gv_mode", prefs.mode); LS.set("gv_theme", prefs.theme); LS.set("gv_orig", prefs.orig); LS.set("gv_size", prefs.size); };
+const prefs = { mode: "auto", theme: "ivory", orig: "1", size: "s" }; // fixed in the code (V38): Ivory theme, Auto mode (follows the phone), Compact interface, files at their original size
 function resolvedMode() {
-  if (prefs.mode !== "auto") return prefs.mode;
   if (tg?.colorScheme) return tg.colorScheme === "light" ? "light" : "dark";
   return matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 function applyTheme() {
   document.documentElement.dataset.mode = resolvedMode(); document.documentElement.dataset.theme = prefs.theme || "ivory"; document.documentElement.dataset.size = prefs.size || "m"; document.body.classList.toggle("orig", prefs.orig === "1");
   try { const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(); tg?.setHeaderColor?.(bg); tg?.setBackgroundColor?.(bg); tg?.setBottomBarColor?.(bg); } catch {}
-  if ($("themeBtn")) $("themeBtn").innerHTML = ic(resolvedMode() === "dark" ? "sun" : "moon");
 }
 
-matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", () => prefs.mode === "auto" && applyTheme());
+matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", () => applyTheme());
 applyTheme();
 $("sn").innerHTML = brandHTML(); document.title = C.APP_TITLE;
 
@@ -1272,7 +1303,7 @@ const goodNet = () => {
   return NET.ms !== null && NET.ms < 800; // no Network API (iPhone): judge by how fast the app's own requests were
 };
 const INVAL = new Set(["redeem", "profile_update", "pm_set", "pm_clear", "my_post_create", "my_post_edit", "my_post_delete", "daily_claim", "ticket_create", "fav_clear"]);
-const APP_VER = "v36";
+const APP_VER = "v38";
 const ERRQ = { n: 0, t: 0 };
 function logErr(e, ctx) { // a short report of a real bug to the admin (max 5 per hour per phone); network problems are not bugs
   try {
@@ -1438,7 +1469,6 @@ function chrome(r, p) { // header, bell, bottom bar of a page (also used when a 
   $("hl").innerHTML = sub
     ? `<button class="back" data-act="back">${ic("back")}<span>Back</span></button><span id="pgtitle">${esc(p.title || TITLES[r] || "")}</span>`
     : `<svg><use href="#logo"/></svg><b class="brand2">${brandHTML()}</b>`;
-  $("themeBtn").innerHTML = ic(resolvedMode() === "dark" ? "sun" : "moon");
   drawBell();
   const navTab = TABS.includes(r) ? r : (stack.find(s => TABS.includes(s.r))?.r || "profile");
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.r === navTab));
@@ -1456,7 +1486,7 @@ function render() {
   Promise.resolve(fn ? fn(p) : PAGES.home()).catch(e => { logErr(e, "page " + r); $("app").innerHTML = `<div class="msg"><b>Couldn't load</b>${esc(e.message)}<br><button class="btn" data-act="reload">Try again</button></div>`; });
   syncBack();
 }
-function drawBell() { $("bellBtn").innerHTML = ic("bell") + (unread > 0 ? `<span class="dot">${unread > 9 ? "9+" : unread}</span>` : ""); }
+function drawBell() { $("bellBtn").innerHTML = ic("bell") + (unread > 0 && me?.notify !== false ? `<span class="dot">${unread > 9 ? "9+" : unread}</span>` : ""); }
 function syncBack() {
   if (tg?.BackButton) tg.BackButton.show(); // always on: Back never drops you out of the bot by accident
 }
@@ -1590,7 +1620,6 @@ document.addEventListener("click", e => {
   const el = e.target.closest("[data-act]"); if (!el) return;
   ACT[el.dataset.act]?.(el.dataset, el, e);
 });
-$("themeBtn").onclick = () => { prefs.mode = resolvedMode() === "dark" ? "light" : "dark"; savePrefs(); applyTheme(); if (stack[stack.length - 1].r === "settings") PAGES.settings(); };
 $("bellBtn").onclick = () => nav("notifs");
 $("modal").onclick = e => { if (e.target.id === "modal") closeSheet(); };
 window.addEventListener("scroll", () => $("fab").classList.toggle("show", scrollY > 700), { passive: true });
@@ -1709,7 +1738,7 @@ function cmzSoon(box) { cmzQ.add(box); if (!cmzRaf) cmzRaf = requestAnimationFra
 function fitBox(el) {
   const box = el && el.closest && el.closest(".cmz"); if (box) return cmzSoon(box);
   if (document.body.classList.contains("orig") && el && el.closest) { // Settings > Original size: a folder / file card takes the shape of its picture
-    const th = document.body.dataset.page === "album" && el.closest(".tile .th"); if (!th) return; const w = el.naturalWidth || el.videoWidth, h = el.naturalHeight || el.videoHeight;
+    const th = ["album", "saved"].includes(document.body.dataset.page) && el.closest(".tile .th"); if (!th) return; const w = el.naturalWidth || el.videoWidth, h = el.naturalHeight || el.videoHeight;
     if (w > 8 && h > 8 && !th.dataset.fit) { th.dataset.fit = "1"; th.style.aspectRatio = String(Math.min(2.4, Math.max(.4, w / h))); }
   }
 }
@@ -1746,7 +1775,7 @@ function itemHTML(m, i, src) {
 
 /* ---------- infinite list ---------- */
 function mountList(el, o) {
-  const S = { page: 0, busy: false, done: false, t: 0, grid: null };
+  const S = { page: 0, busy: false, done: false, t: 0, grid: null }, PS = o.size || 24;
   el.innerHTML = `<div class="feedbox"></div><div class="msg" hidden></div><div class="more"></div>`;
   const [box, msg, more] = el.children; SRC[o.src] = [];
   const io = new IntersectionObserver(en => { if (en[0].isIntersecting) load(); }, { rootMargin: "700px" }); observers.push(io);
@@ -1763,21 +1792,23 @@ function mountList(el, o) {
     if (S.busy || S.done) return; S.busy = true; const t = S.t;
     if (!S.page) box.innerHTML = `<div class="grid ${o.grid || "g2"}">${Array.from({ length: 4 }, () => '<div class="skel"></div>').join("")}</div>`;
     try {
-      const r = await o.fetch(S.page + 1, 24); if (t !== S.t) return;
+      const r = await o.fetch(S.page + 1, PS); if (t !== S.t) return;
       const bad = !r || !Array.isArray(r.items); // an unexpected answer is shown as an empty list instead of crashing
       if (bad) { logErr(new Error("answer without items"), "list " + o.src); }
       const rr = bad ? { items: [], total: 0 } : r;
       if (!S.page) { box.innerHTML = ""; S.grid = null; }
       S.page++; o.onData?.(rr); add(rr.items);
       // the server hides empty or not-yet-published folders, so a page can come back empty while more pages still exist
-      const seen = S.page * 24 >= (rr.total || 0);
+      const seen = S.page * PS >= (rr.total || 0);
       S.done = bad || SRC[o.src].length >= rr.total || (!rr.items.length && seen);
+      if (o.manual) more.innerHTML = S.done ? "" : `<button class="btn gh sm" data-more="1" style="margin:14px auto 0;display:flex">Show more</button>`;
       if (!S.done && !rr.items.length) { S.busy = false; return load(); }
       if (!SRC[o.src].length) { msg.hidden = false; msg.innerHTML = o.empty || "<b>Nothing here yet</b>New posts will appear here."; }
     } catch (e) { if (t !== S.t) return; box.innerHTML = ""; msg.hidden = false; msg.innerHTML = `<b>Couldn't load</b>${esc(e.message)}<br><button class="btn sm lr" style="margin-top:12px">Try again</button>`; msg.querySelector(".lr").onclick = () => { msg.hidden = true; S.done = false; S.busy = false; S.page = 0; load(); }; logErr(e, "list " + o.src); }
     S.busy = false;
   }
-  io.observe(more); load();
+  if (o.manual) more.onclick = e => { if (e.target.closest("[data-more]")) load(); }; else io.observe(more);
+  load();
   return { reload() { S.t++; S.page = 0; S.done = false; S.busy = false; S.grid = null; SRC[o.src] = []; msg.hidden = true; box.innerHTML = ""; load(); } };
 }
 const gridHTML = (arr, src, grid) => `<div class="grid ${grid}">${arr.map((m, i) => itemHTML(m, i, src)).join("")}</div>`;
@@ -1885,7 +1916,7 @@ ACT.menu = d => {
   menuSheet(m.title || "Folder", opts);
 };
 async function toggleFav(id, kind) {
-  const was = favs.has(id); was ? favs.delete(id) : favs.add(id); syncHearts(id); 
+  const was = favs.has(id); was ? favs.delete(id) : (favs.add(id), SVO = null); syncHearts(id); 
   try {
     const r = await api("fav_toggle", { id, kind }); r.on ? favs.add(id) : favs.delete(id); toast(r.on ? "Saved" : "Removed from Saved");
     if (!r.on && stack[stack.length - 1].r === "saved") document.querySelectorAll(`[data-id="${id}"]`).forEach(el => el.closest(".it, .cc")?.remove());
@@ -1933,12 +1964,22 @@ function drawSpot(sp) {
   if (items.length) autoSlide($("strk"), P ? 1 : 2);
 }
 PAGES.home = async function () {
-  app.innerHTML = `<div class="pad"><div id="spot"></div>
+  app.innerHTML = `<div class="pad"><div id="spot"></div><div id="tkbar"></div>
     <button class="allbtn" data-act="go" data-r="allfolders"><span class="ai">${ic("folder")}</span><span class="at"><b>All Folders</b></span><span class="ag">${ic("next")}</span></button>
     <div class="sec">Latest</div><div id="hl2"></div></div>`;
   mountList($("hl2"), { src: "feed", grid: "g2", fetch: (p, s) => api("list", { sort: "new", deep: true, feed: "home", page: p, size: s }), empty: "<b>Nothing here yet</b>New folders will appear here." });
+  homeTaskBar();
   try { if (!HOME) HOME = await api("home"); if (stack[stack.length - 1].r === "home") drawSpot(HOME.spot); } catch { HOME = null; }
 };
+let TKB = { t: 0, v: null }; // the task answer is kept for a minute, so coming back Home does not ask again
+async function homeTaskBar() {
+  try {
+    if (Date.now() - TKB.t > 60e3) { TKB = { t: Date.now(), v: await api("task_info") }; }
+    const t = TKB.v, el = $("tkbar"); if (!el || !t || !t.on) return;
+    const txt = esc(`${t.title || "Free Rose Task"}  ·  ${t.text || ""}  ·  ${t.approved} of ${t.need} approved`), dur = Math.max(14, Math.round(txt.length * .24));
+    el.innerHTML = `<button class="tkbar" data-act="go" data-r="task" aria-label="Free Rose Task"><span class="gi">${ic("gift")}</span><div class="tkv"><div class="tkt" style="--d:${dur}s"><span>${txt}</span><span aria-hidden="true">${txt}</span></div></div>${ic("next", "mute")}</button>`;
+  } catch { /* no task: no bar */ }
+}
 
 /* ---------- all folders: every main folder; its sub folders are inside it, in the order they were made ---------- */
 PAGES.allfolders = async function () {
@@ -1948,11 +1989,11 @@ PAGES.allfolders = async function () {
 
 /* ---------- explore: search + category rail + community ---------- */
 function taskPremium(t) {
-  return `<button class="taskc tc3" data-act="go" data-r="space"><span class="ti">${ic("gift")}</span><div class="tb"><small>FREE ROSE TASK</small><b>${esc(t.text || t.title || "Free Rose task")}</b><span class="tp">${ic("check")}${t.approved} of ${t.need} approved${t.pending ? ` · ${t.pending} waiting` : ""}</span></div>${ic("next")}</button>`;
+  return `<button class="taskc tc3" data-act="go" data-r="task"><span class="ti">${ic("gift")}</span><div class="tb"><small>FREE ROSE TASK</small><b>${esc(t.text || t.title || "Free Rose task")}</b><span class="tp">${ic("check")}${t.approved} of ${t.need} approved${t.pending ? ` · ${t.pending} waiting` : ""}</span></div>${ic("next")}</button>`;
 }
 function taskFeed(t) { // Feed: no progress bar, the text in 2 lines
   const parts = String(t.text || t.title || "Free Rose task").split(/(?<=[.!?])\s+/), l1 = parts[0], l2 = parts.slice(1).join(" ");
-  return `<button class="taskc tc2" data-act="go" data-r="space"><span class="ti">${ic("gift")}</span><div class="tb"><b>${esc(l1)}</b>${l2 ? `<span class="tp">${esc(l2)}</span>` : ""}</div>${ic("next", "mute")}</button>`;
+  return `<button class="taskc tc2" data-act="go" data-r="task"><span class="ti">${ic("gift")}</span><div class="tb"><b>${esc(l1)}</b>${l2 ? `<span class="tp">${esc(l2)}</span>` : ""}</div>${ic("next", "mute")}</button>`;
 }
 PAGES.explore = async function () {
   const commOn = settings.community_on !== "0";
@@ -1978,7 +2019,7 @@ PAGES.uprof = async function (p) {
 const DM = { uid: null, peer: null, t: 0, n: 0 };
 const dmAv = u => `<span class="dav">${u.avatar_url ? `<img src="${esc(u.avatar_url)}" alt="" draggable="false">` : esc(initial(u.name))}</span>`;
 const dmTime = s => new Date(s).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-/* ---------- V30: Chats = a Messenger-style home: Community chat, Support and personal chats in one list ---------- */
+/* ---------- V30: My inbox: personal chats only (the Chat tab itself is the open Community chat) ---------- */
 let DMU = 0, DMU_T = 0;
 function dmBadge() {
   const b = document.querySelector('#nav button[data-r="chat"]'); if (!b) return;
@@ -1991,7 +2032,7 @@ function dmPoll(force) { // unread count, at most once in 45 seconds
 }
 const dmRow = (av, name, sub, attrs, right, un) => `<button class="thr${un ? " un" : ""}" ${attrs} data-n="${esc(String(name).toLowerCase())}">${av}<span class="tb"><b>${esc(name)}</b><small>${sub}</small></span>${right || ""}</button>`;
 PAGES.inbox = async function () {
-  app.innerHTML = `<div class="pad"><label class="chs">${ic("search")}<input id="chq" placeholder="Search chats" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="box" style="padding:2px 14px" id="thl"><div id="dmrows"><div class="skel" style="height:120px"></div></div></div><div id="chhint"></div></div>`;
+  app.innerHTML = `<div class="pad"><label class="chs">${ic("search")}<input id="chq" placeholder="Search chats" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="box" style="padding:2px 14px" id="thl"><div id="dmrows"><div class="skel" style="height:120px"></div></div></div><div id="chhint"></div><div class="box" style="padding:2px 18px;margin-top:14px"><button class="srow" data-act="go" data-r="blocked"><div>Blocked members<small>People you blocked</small></div>${ic("next", "mute")}</button></div></div>`;
   $("chq").addEventListener("input", e => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll("#thl .thr").forEach(x => { x.hidden = !!q && !(x.dataset.n || "").includes(q); }); });
   const r = await api("dm_threads"); if (!$("dmrows")) return;
   DMU = r.unread || 0; dmBadge();
@@ -2013,7 +2054,7 @@ function dmBubbles(items) {
 }
 function dmRedraw(scroll) {
   const l = $("dml"); if (!l) return;
-  l.innerHTML = DM.items.length ? dmBubbles(DM.items) : `<div class="msg"><b>Say hello</b>Your messages are only visible to you and the people you're chatting with.</div>`;
+  l.innerHTML = DM.items.length ? dmBubbles(DM.items) : `<div class="msg"><b>Say hello</b>Be kind and respectful.</div>`;
   DM.n = DM.items.length; if (scroll) scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
 }
 const dmSig = items => items.length + ":" + items.filter(m => m.mine && m.read).length;
@@ -2089,7 +2130,7 @@ function memberCard() { // V22: one membership card: tier, invited friends, how 
 /* V21: the task card (admin turns it on): post N community posts, get Rose when they are approved */
 function taskHTML(t) {
   const pct = Math.min(100, Math.round(t.approved / Math.max(1, t.need) * 100));
-  return `<button class="taskc" data-act="go" data-r="space"><span class="ti">${ic("gift")}</span><div class="tb"><small>${esc(t.title || "Task")}</small><b>${esc(t.text || "")}</b><div class="tbar"><i style="width:${pct}%"></i></div><span class="tp">${t.approved} of ${t.need} approved${t.pending ? ` · ${t.pending} waiting for review` : ""}</span></div>${ic("next", "mute")}</button>`;
+  return `<button class="taskc" data-act="go" data-r="task"><span class="ti">${ic("gift")}</span><div class="tb"><small>${esc(t.title || "Task")}</small><b>${esc(t.text || "")}</b><div class="tbar"><i style="width:${pct}%"></i></div><span class="tp">${t.approved} of ${t.need} approved${t.pending ? ` · ${t.pending} waiting for review` : ""}</span></div>${ic("next", "mute")}</button>`;
 }
 /* V21 daily reward: claim once a day; N days in a row = Rose (Admin > Settings turns it on) */
 function dailyHTML(d) {
@@ -2349,36 +2390,60 @@ async function uploadSigned(u, blob, type) {
 /* ---------- profile + edit + crop ---------- */
 const avatarHTML = () => { const av = me.avatar_url || me.photo_url, nm = nameOf(me); return av ? `<img src="${esc(av)}" alt="">` : esc(initial(nm)); };
 const crownBadge = () => me.tier === "none" ? "" : `<div class="cr ${me.tier === "lite" ? "rose" : ""}">${ic(me.tier === "expensive" ? "gem" : "crown")}</div>`;
-let profDraw = null; ACT.ptab = d => profDraw && profDraw(d.v);
+let SVO = null; // Saved section: null = automatic (open as soon as something is saved), true / false = the member's own choice
+const premActive = () => !!me && me.tier !== "none" && !!activeUntil(me.tier);
 PAGES.profile = async function () {
-  const tr = me.tier !== "none" ? TIER[me.tier].cls : "", until = me.tier !== "none" ? activeUntil(me.tier) : null;
-  app.innerHTML = `<div class="pad"><div class="xp"><div class="xcover" ${me.cover_url ? `style="background-image:url('${esc(me.cover_url)}')"` : ""}></div>
-    <div class="xrow"><div class="xav">${avatarHTML()}</div><div class="xact"><button class="btn gh sm" data-act="go" data-r="edit">Edit profile</button><button class="hbtn" data-act="go" data-r="settings" aria-label="Settings">${ic("sliders")}</button></div></div>
-    <div class="xname">${esc(nameOf(me))}${me.tier !== "none" ? `<span class="xbadge ${tr}">${ic(me.tier === "lite" ? "gem" : "crown")}</span>` : ""}</div>
-    <div class="xmeta">${me.username ? "@" + esc(me.username) + " · " : ""}${me.created_at ? ic("clock") + "Joined " + fmtDate(me.created_at) : ""}</div>
-    ${inTg ? "" : `<div class="xmeta"><span class="pill ok">${ic("check")}Telegram connected</span></div>`}
-    <div class="xplan">${me.tier !== "none" ? `<div class="mstrip ${tr}">${ic(me.tier === "lite" ? "gem" : "crown")}<span>${TIER[me.tier].full}</span>${until ? `<em>until ${new Date(until).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</em>` : ""}</div>` : `<button class="mstrip free" data-act="go" data-r="plans">${ic("crown")}<span>Free member</span><em>Get Premium</em></button>`}</div>
-    <div class="xstats"><button data-act="ptab" data-v="posts"><b id="ps1">-</b><span>Posts</span></button><div><b id="ps2">-</b><span>Views</span></div><div><b id="ps3">-</b><span>Likes</span></div><button data-act="go" data-r="referral"><b>${me.ref_count || 0}</b><span>Invited</span></button></div>
-    <div class="dnote">Views update every day at 12:00 AM</div></div>
-    <div class="xtabs"><button data-act="ptab" data-v="posts" class="on">Posts</button><button data-act="ptab" data-v="saved">Saved</button><button data-act="ptab" data-v="more">More</button></div><div id="ptab"></div></div>`;
-  const stats = r => { const t = r.totals; if (!t || !$("ps1")) return; $("ps1").textContent = t.posts; $("ps2").textContent = short(t.views); $("ps3").textContent = short(t.likes); };
-  const draw = tab => {
-    document.querySelectorAll(".xtabs button").forEach(b => b.classList.toggle("on", b.dataset.v === tab));
-    const box = $("ptab"); if (!box) return;
-    if (tab === "posts") return mountList(box, { src: "mine", grid: "list", fetch: async (pg, sz) => { const r = await api("my_list", { page: pg, size: sz }); stats(r); return r; }, empty: `<b>No posts yet</b>Share your first photo or video from the Dashboard.<br><button class="btn sm" style="margin-top:12px" data-act="go" data-r="space">Share a post</button>` });
-    if (tab === "saved") {
-      box.innerHTML = `<button class="savedbox" data-act="go" data-r="saved" style="margin:0"><div class="sh"><b>Saved</b><em id="svc">${favs.size ? plural(favs.size, "item") : ""}</em></div><div class="pv4" id="pv4">${'<div class="s empty">' + ic("heart") + "</div>".repeat(1)}${'<div class="s empty">' + ic("heart") + "</div>".repeat(1)}${'<div class="s empty">' + ic("heart") + "</div>".repeat(1)}${'<div class="s empty">' + ic("heart") + "</div>".repeat(1)}</div></button>`;
-      return api("fav_preview").then(r => { if (!$("pv4")) return; const c = r.counts || {}, tot = (c.free || 0) + (c.premium || 0); $("svc").textContent = tot ? plural(tot, "item") : ""; const sv = (r.items || []).slice(0, 4), cells = [];
-        for (let i = 0; i < 4; i++) { const t = sv[i]; cells.push(t ? `<div class="s ${t.locked ? "locked" : ""}">${slidesHTML(t.thumbs && t.thumbs.length ? (FLOW_ON ? flowItems(t.thumbs) : picsOnly(t.thumbs).slice(0, 1)) : [t], t.locked)}</div>` : `<div class="s empty">${ic("heart")}</div>`); }
-        $("pv4").innerHTML = cells.join(""); }).catch(() => {});
-    }
-    box.innerHTML = `<div class="xmore"><div class="sec">Rewards</div><div id="dyp"></div><div id="ptk"></div><div class="sec">Your space</div>
-      <button class="dashc" data-act="go" data-r="space"><div class="dh"><span class="dti">${ic("grid")}</span><div class="tb"><small>Dashboard</small><b>Your posts and uploads</b></div>${ic("next", "mute")}</div></button>
-      <div class="sec">Invite</div><button class="invcard" data-act="go" data-r="referral"><small>INVITE &amp; EARN</small><h3>Invite friends,<br>unlock Premium</h3><p>Reach 5, 10, 20 and 50 friends to earn Rose and Royal access.</p><span class="big">${me.ref_count || 0}</span><span class="go">${ic("next")}</span></button>
-      <div class="sec">Account</div><div class="menu">${mi("chat", "My inbox", "", "inbox")}${mi("ticket", "Support", "chat with us", "tickets")}${mi("sliders", "Settings", "", "settings")}</div></div>`;
-    taskInto("ptk"); dailyInto("dyp");
-  };
-  profDraw = draw; draw("posts");
+  const open = SVO === null ? favs.size > 0 : SVO, prem = premActive();
+  app.innerHTML = `<div class="pad">
+    <div class="pf"><button class="hbtn pfi l" data-act="go" data-r="referral" aria-label="Invite friends">${ic("gift")}</button><button class="hbtn pfi r" data-act="go" data-r="settings" aria-label="Settings">${ic("sliders")}</button>
+      <div class="pfav ${prem ? "prem" : ""}"><div class="pfph">${avatarHTML()}</div><button class="pfed" data-act="go" data-r="edit" aria-label="Edit profile">${ic("edit")}</button></div>
+      <h1 class="pfn">${esc(nameOf(me))}</h1></div>
+    <div class="sec nl">Dashboard</div>
+    ${noticeBar()}
+    <div class="dsh"><div class="dst big" id="dst"><div><b>-</b><span>Posts</span></div><div><b>-</b><span>Views</span></div><div><b>-</b><span>Likes</span></div><div><b>-</b><span>Pending</span></div></div>
+      <div id="dyp"></div><div id="uph"><div class="skel" style="aspect-ratio:2/1"></div></div></div>
+    <div class="sec nl" style="margin-top:10px">All posts</div><div id="upl"></div>
+    <section class="svs ${open ? "open" : ""}" id="svs"><div class="svh2"><button class="svt" data-act="svtoggle" aria-expanded="${open}"><b>Saved</b><em id="svc">${favs.size ? plural(favs.size, "item") : ""}</em><i class="chev"></i></button><button class="svall" data-act="go" data-r="saved">All</button></div>
+      <div class="svb"><div class="svrow" id="svrow"></div></div></section>
+    <div class="menu" style="margin-top:6px">${mi("ticket", "Support", "chat with us", "tickets")}</div></div>`;
+  dailyInto("dyp"); if (open) fillSaved();
+  try { UL = await api("my_limits"); } catch { UL = { enabled: false }; }
+  const can = UL.enabled && UL.allowed;
+  if ($("uph")) $("uph").innerHTML = `<div class="uphero"><div class="ui">${ic("cloud")}</div><h3>Share your moments</h3>
+    <p>${UL.enabled ? (UL.allowed ? `Photos and videos up to ${UL.file_mb} MB each. A folder can hold up to ${UL.folder_mb} MB in total. Every post is reviewed before it appears in Community.` : esc(UL.reason || "Uploads need Premium.")) : "Uploads are paused right now."}</p>
+    ${can ? `<button class="btn block" data-act="upload">${ic("plus")}Upload photos or videos</button>` : UL.enabled && UL.premium_only !== "none" ? `<button class="btn block" data-act="go" data-r="plans">${ic("crown")}Unlock Premium</button>` : ""}</div>`;
+  if ($("upl")) SPL = mountList($("upl"), { src: "mine", grid: "list", manual: true, size: 6, fetch: async (pg, sz) => { const r = await api("my_list", { page: pg, size: sz }); const t = r.totals, d = $("dst"); if (t && d) d.innerHTML = [[t.posts, "Posts"], [short(t.views), "Views"], [short(t.likes), "Likes"], [t.pending, "Pending"]].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join(""); return r; }, empty: "<b>No posts yet</b>Your posts and their status will show up here." });
+};
+PAGES.space = PAGES.profile; // the old Dashboard page: the Dashboard now lives at the top of the Profile
+/* Saved: closed until something is saved, then it opens by itself; a horizontal strip you slide sideways; "All" opens the whole Saved page */
+async function fillSaved() {
+  const row = $("svrow"); if (!row) return;
+  try {
+    const r = await api("fav_preview"); if (!$("svrow")) return;
+    const c = r.counts || {}, tot = (c.free || 0) + (c.premium || 0); if ($("svc")) $("svc").textContent = tot ? plural(tot, "item") : "";
+    const items = (r.items || []).slice(0, 10); SRC.svp = items;
+    row.innerHTML = items.length ? items.map((m, i) => `<div class="svi">${itemHTML(m, i, "svp")}</div>`).join("") : `<div class="svempty">Nothing saved yet. Tap the dots on a folder or a file to save it.</div>`;
+    watchViews();
+  } catch { if ($("svrow")) $("svrow").innerHTML = `<div class="svempty">Couldn't load your saved items.</div>`; }
+}
+ACT.svtoggle = () => {
+  const el = $("svs"); if (!el) return; const o = !el.classList.contains("open"); SVO = o;
+  el.classList.toggle("open", o); el.querySelector(".svt").setAttribute("aria-expanded", String(o)); if (o) fillSaved();
+};
+/* ---------- Free Rose Task page (the Homepage bar and the task cards lead here) ---------- */
+TITLES.task = "Free Rose Task";
+PAGES.task = async function () {
+  app.innerHTML = `<div class="pad"><div class="skel" style="aspect-ratio:2/1"></div></div>`;
+  let t; try { t = await api("task_info"); } catch (e) { app.innerHTML = `<div class="pad"><div class="msg"><b>Couldn't load</b>${esc(e.message)}</div></div>`; return; }
+  if (!t || !t.on) { app.innerHTML = `<div class="pad"><div class="msg"><b>No task right now</b>The Free Rose Task is not running at the moment.</div></div>`; return; }
+  try { UL = await api("my_limits"); } catch { UL = { enabled: false }; }
+  const pct = Math.min(100, Math.round(t.approved / Math.max(1, t.need) * 100)), can = UL.enabled && UL.allowed;
+  app.innerHTML = `<div class="pad"><div class="taskpg"><span class="ti big">${ic("gift")}</span><small>FREE ROSE TASK</small><h2>${esc(t.title || "Free Rose Task")}</h2><p>${esc(t.text || "")}</p>
+    <div class="tbar"><i style="width:${pct}%"></i></div><div class="tp">${t.approved} of ${t.need} approved${t.pending ? ` · ${t.pending} waiting for review` : ""}</div>
+    ${can ? `<button class="btn block" data-act="upload">${ic("plus")}Upload photos or videos</button>` : UL.enabled && UL.premium_only !== "none" ? `<button class="btn block" data-act="go" data-r="plans">${ic("crown")}Unlock Premium</button>` : `<p class="mute">${esc(UL.reason || "Uploads are paused right now.")}</p>`}
+    <div class="how">Get Rose${t.hours ? ` for ${t.hours} hours` : ""} when ${t.need} of your posts are approved. Every post is reviewed before it appears in Community.</div></div>
+    ${(t.pending_posts || []).length ? `<div class="sec nl" style="margin-top:14px">Waiting for review</div><div class="box" style="padding:4px 18px">${t.pending_posts.map(x => `<div class="srow"><span>${esc(x.title || "Post")}</span></div>`).join("")}</div>` : ""}
+    <button class="btn gh block" style="margin-top:14px" data-act="go" data-r="profile">Open my Dashboard</button></div>`;
 };
 PAGES.edit = async function () {
   app.innerHTML = `<div class="pad"><div class="pcv ${me.cover_url ? "" : "empty"}" ${me.cover_url ? `style="background-image:url('${esc(me.cover_url)}')"` : ""}><button class="cam" data-act="pickimg" data-k="cover" aria-label="Change cover">${ic("cam")}</button></div>
@@ -2762,34 +2827,48 @@ ACT.chdel = async d => {
 
 /* ---------- settings ---------- */
 PAGES.settings = async function () {
-  const seg = (a, items, cur) => `<div class="seg">${items.map(([v, l]) => `<button class="${cur === v ? "on" : ""}" data-act="${a}" data-v="${v}">${l}</button>`).join("")}</div>`;
-  const TH = [["ivory", "Ivory", "Classic gold", ["#F7F2E6", "#9C7A2E", "#0B0B0D"]], ["white", "Light White", "Clean azure", ["#FFFFFF", "#2F6BDB", "#0C0F16"]], ["ash", "Ash", "Cool grey, teal", ["#EDEEF0", "#3F7F86", "#101113"]], ["offwhite", "Off White", "Warm paper, clay", ["#F3EFE8", "#B4543A", "#131110"]]];
+  const canBrowser = typeof Notification !== "undefined" && !inTg;
+  const browser = !canBrowser ? "not available here" : Notification.permission === "granted" ? "on" : Notification.permission === "denied" ? "blocked in the browser settings" : "asks when you turn it on";
+  const on = me.notify !== false;
   app.innerHTML = `<div class="pad"><div class="box" style="padding:6px 20px 14px">
-    <div class="srow" style="border:0;padding-bottom:0"><div>Theme<small>Pick a look, then Dark or Light</small></div></div>
-    <div class="thg">${TH.map(([v, n, d, c]) => `<button class="tht ${prefs.theme === v ? "on" : ""}" data-act="settheme" data-v="${v}"><div class="thsw">${c.map(x => `<i style="background:${x}"></i>`).join("")}</div><b>${n}</b><small>${d}</small></button>`).join("")}</div>
-    <div class="srow"><div>Mode<small>Auto follows your phone</small></div>${seg("setmode", [["dark", "Dark"], ["light", "Light"], ["auto", "Auto"]], prefs.mode)}</div>
-    <div class="srow"><div>Language<small>English / বাংলা</small></div>${seg("setlang", [["en", "English"], ["bn", "বাংলা"]], LANG)}</div>
-    <div class="srow"><div>Interface size<small>Smaller text and icons everywhere</small></div>${seg("setsize", [["s", "Compact"], ["m", "Normal"], ["l", "Large"]], prefs.size)}</div>
-    <div class="srow"><div>Original size inside folders<small>Files keep their own shape (no crop) when you open a folder. Home, All Folders and categories stay as they are.</small></div><button class="switch ${prefs.orig === "1" ? "on" : ""}" data-act="setorig" aria-label="Original size cards"></button></div>
-    <button class="srow" data-act="go" data-r="blocked"><div>Blocked members<small>People you blocked</small></div>${ic("next", "mute")}</button>
-    <div class="srow"><div>Notifications<small>New posts and rewards</small></div><button class="switch ${me.notify ? "on" : ""}" data-act="notify" aria-label="Notifications"></button></div></div>
+    <div class="srow"><div>Mode<small>Auto follows your phone's light or dark setting</small></div><div class="seg"><button class="on" tabindex="-1" aria-pressed="true">Auto</button></div></div>
+    <div class="srow"><div>Notifications<small>New posts, rewards and messages: in the app, from the Telegram bot${canBrowser ? " and in your browser" : ""}</small></div><button class="switch ${on ? "on" : ""}" data-act="notify" aria-label="Notifications" aria-pressed="${on}"></button></div>
+    <div class="nst">${on ? `In the app: on · Bot: on · Browser: ${browser}` : "Everything is off: no bot messages, no alert in the app, no browser alert"}</div></div>
     ${inTg ? "" : `<div class="box" style="padding:6px 20px"><button class="srow" data-act="logout"><span>Log out</span>${ic("out")}</button></div>`}
     ${NATIVE ? `<div class="box" style="padding:6px 20px"><div class="srow"><div>App version<small id="appv">…</small></div><button class="btn gh sm" data-act="updcheck">Check for updates</button></div></div>` : ""}
     <p class="mute" style="text-align:center;font-size:12.5px;margin-top:18px">${esc(C.APP_TITLE)}</p></div>`;
   if (NATIVE) appBuild().then(i => { const e = $("appv"); if (e) e.textContent = i.version ? `${i.version} (${i.build})` : "-"; });
 };
-ACT.setmode = d => { prefs.mode = d.v; savePrefs(); applyTheme(); PAGES.settings(); };
-ACT.setsize = d => { prefs.size = d.v; savePrefs(); applyTheme(); PAGES.settings(); };
-ACT.settheme = d => { prefs.theme = d.v; savePrefs(); applyTheme(); PAGES.settings(); };
-ACT.setorig = () => { prefs.orig = prefs.orig === "1" ? "0" : "1"; savePrefs(); applyTheme(); PAGES.settings(); toast(prefs.orig === "1" ? "Original size on" : "Original size off"); };
 ACT.logout = async () => { try { if (sess) await api("app_logout", {}, { timeout: 5000 }); } catch {} LS.del("gv_web"); LS.del("gv_sess"); LS.del("gv_boot"); location.reload(); };
 ACT.notify = async () => {
-  const want = !me.notify;
+  const want = me.notify === false; // the switch was off: turn on
   try {
-    if (want && tg?.requestWriteAccess) await new Promise(res => { try { tg.requestWriteAccess(() => res()); } catch { res(); } });
-    const r = await api("profile_update", { notify: want }); me = r.me; toast(want ? "Notifications on" : "Notifications off"); PAGES.settings();
+    if (want && tg?.requestWriteAccess) await new Promise(res => { try { tg.requestWriteAccess(() => res()); } catch { res(); } }); // the bot may write to the member
+    if (want && typeof Notification !== "undefined" && !inTg && Notification.permission === "default") { try { await Notification.requestPermission(); } catch { /* the browser decides */ } }
+    const r = await api("profile_update", { notify: want }); me = r.me; // saved on the account: the Telegram app, the web and the Android app all read the same switch
+    if (!want) { unread = 0; } else { notifPoll(true); }
+    drawBell(); toast(want ? "Notifications on" : "Notifications off"); if (stack[stack.length - 1].r === "settings") PAGES.settings();
   } catch (e) { toast(e.message); }
 };
+/* V38: alerts that really follow the switch. The server sends 0 and no pop-up while it is off; while it is on the app asks for new alerts every 90 seconds and shows a browser notification when the page is in the background. */
+let NP_T = 0;
+function notifPoll(now) {
+  if (!authed() || me?.notify === false) return;
+  const run = async () => {
+    if (me?.notify === false) return;
+    try {
+      const r = await api("notif_unread"); if (me?.notify === false) return;
+      if (r.unread > unread) {
+        const fresh = unread; unread = r.unread; drawBell();
+        if (fresh >= 0 && r.latest && document.hidden && typeof Notification !== "undefined" && !inTg && Notification.permission === "granted") {
+          try { const n = new Notification(r.latest.title || C.APP_TITLE, { body: String(r.latest.body || "").slice(0, 140), icon: "app-icon.png", tag: "gv-alert" }); n.onclick = () => { try { window.focus(); n.close(); } catch {} }; } catch { /* some browsers only allow it from a service worker */ }
+        }
+      } else if (r.unread < unread) { unread = r.unread; drawBell(); }
+    } catch { /* offline: try again later */ }
+  };
+  if (now) return run();
+  if (!NP_T) NP_T = setInterval(run, 90e3);
+}
 
 /* ---------- notifications ---------- */
 const KIND = { post: ["image", "New post"], premium: ["crown", "Premium"], notice: ["notice", "Notice"], ticket: ["ticket", "Support"], custom: ["bell", "Update"] };
@@ -3058,76 +3137,7 @@ function ageCheck() {
   });
 }
 
-/* =================== V32: Bangla (বাংলা). Exact English texts are swapped for Bangla; user text never matches, so it is never touched =================== */
-const BN = {
-  "Home": "হোম", "Feed": "ফিড", "Chat": "চ্যাট", "Premium": "প্রিমিয়াম", "Profile": "প্রোফাইল", "ALL": "সব", "All Folders": "সব ফোল্ডার", "All categories": "সব ক্যাটাগরি", "Latest": "সর্বশেষ", "Popular": "জনপ্রিয়",
-  "Back": "পেছনে", "Cancel": "বাতিল", "Close": "বন্ধ", "Save": "সেভ", "Saved": "সেভ করা", "Delete": "মুছুন", "Remove": "সরান", "Reply": "উত্তর", "Report": "রিপোর্ট", "Block": "ব্লক", "Unblock": "আনব্লক", "Blocked": "ব্লক করা",
-  "Share": "শেয়ার", "Copy": "কপি", "Copied": "কপি হয়েছে", "Copy failed": "কপি হয়নি", "Send": "পাঠান", "Settings": "সেটিংস", "Theme": "থিম", "Mode": "মোড", "Language": "ভাষা", "Dark": "ডার্ক", "Light": "লাইট", "Auto": "অটো", "Compact": "ছোট", "Normal": "সাধারণ", "Large": "বড়",
-  "Pick a look, then Dark or Light": "একটি লুক বেছে নিন, তারপর ডার্ক বা লাইট", "Auto follows your phone": "অটো আপনার ফোনের সাথে মিলবে", "Interface size": "ইন্টারফেসের আকার", "Smaller text and icons everywhere": "সব জায়গায় ছোট লেখা ও আইকন",
-  "Original size inside folders": "ফোল্ডারের ভিতরে আসল সাইজ", "Files keep their own shape (no crop) when you open a folder. Home, All Folders and categories stay as they are.": "ফোল্ডার খুললে ফাইল নিজের আসল আকারে (ক্রপ ছাড়া) দেখাবে। হোম, সব ফোল্ডার ও ক্যাটাগরি আগের মতোই থাকবে।",
-  "Classic gold": "ক্লাসিক গোল্ড", "Clean azure": "পরিষ্কার নীল", "Cool grey, teal": "ঠান্ডা ধূসর, টিল", "Warm paper, clay": "উষ্ণ কাগজ, মাটি",
-  "Notifications": "নোটিফিকেশন", "New posts and rewards": "নতুন পোস্ট ও রিওয়ার্ড", "Blocked members": "ব্লক করা সদস্য", "People you blocked": "যাদের আপনি ব্লক করেছেন", "No blocked members": "কেউ ব্লক করা নেই", "Members you block will appear here.": "আপনি যাদের ব্লক করবেন তারা এখানে দেখা যাবে।",
-  "Log out": "লগ আউট", "Edit profile": "প্রোফাইল এডিট", "Display name": "প্রদর্শনের নাম", "Change photo": "ছবি বদলান", "Add photo": "ছবি যোগ করুন", "Use Telegram photo": "টেলিগ্রামের ছবি ব্যবহার করুন", "Change cover": "কভার বদলান", "Remove cover": "কভার সরান",
-  "Posts": "পোস্ট", "Views": "ভিউ", "Likes": "লাইক", "Invited": "আমন্ত্রিত", "More": "আরও", "Dashboard": "ড্যাশবোর্ড", "Your posts": "আপনার পোস্ট", "Your posts and uploads": "আপনার পোস্ট ও আপলোড", "No posts yet": "এখনও কোনো পোস্ট নেই", "No posts": "কোনো পোস্ট নেই",
-  "Share a post": "পোস্ট শেয়ার করুন", "Share your moments": "আপনার মুহূর্ত শেয়ার করুন", "Upload photos or videos": "ছবি বা ভিডিও আপলোড করুন", "Share your first photo or video from the Dashboard.": "ড্যাশবোর্ড থেকে আপনার প্রথম ছবি বা ভিডিও শেয়ার করুন।", "Submit for review": "রিভিউয়ের জন্য পাঠান", "New upload": "নতুন আপলোড",
-  "Views update every day at 12:00 AM": "ভিউ প্রতিদিন রাত ১২:০০ টায় আপডেট হয়", "Free member": "ফ্রি সদস্য", "Get Premium": "প্রিমিয়াম নিন", "Membership": "সদস্যপদ", "Premium plans": "প্রিমিয়াম প্ল্যান", "Premium folders": "প্রিমিয়াম ফোল্ডার", "Premium unlocked": "প্রিমিয়াম আনলক হয়েছে",
-  "Invite & Earn": "আমন্ত্রণ ও আয়", "Invite Friends, get Premium": "বন্ধুদের আমন্ত্রণ জানান, প্রিমিয়াম পান", "Premium Plans": "প্রিমিয়াম প্ল্যান", "View plans": "প্ল্যান দেখুন", "more benefits": "আরও সুবিধা", "Rose": "রোজ", "Royal": "রয়্যাল", "Rose & Royal": "রোজ ও রয়্যাল", "unlock more": "আরও আনলক করুন",
-  "Invite and earn": "আমন্ত্রণ ও আয়", "Friends joined": "যোগ দিয়েছেন", "Friends invited": "আমন্ত্রিত বন্ধু", "You invited": "আপনি যাদের আমন্ত্রণ করেছেন", "Rewards": "রিওয়ার্ড", "next reward": "পরের রিওয়ার্ড", "To next reward": "পরের রিওয়ার্ড পর্যন্ত", "Telegram link": "টেলিগ্রাম লিংক", "Browser link": "ব্রাউজার লিংক",
-  "Share both links in one message": "দুটি লিংক এক মেসেজে শেয়ার করুন", "Every reward unlocked. Thank you!": "সব রিওয়ার্ড আনলক হয়েছে। ধন্যবাদ!", "Preparing your code…": "আপনার কোড তৈরি হচ্ছে…", "Unlock history": "আনলকের ইতিহাস", "No codes used yet.": "এখনও কোনো কোড ব্যবহার হয়নি।",
-  "Premium unlock code": "প্রিমিয়াম আনলক কোড", "Enter your code": "আপনার কোড লিখুন", "Unlock": "আনলক", "Use": "ব্যবহার করুন", "I have a code": "আমার কোড আছে", "Valid until": "মেয়াদ", "Starts": "শুরু", "Time added": "যোগ হওয়া সময়", "Plan": "প্ল্যান", "Active": "সক্রিয়", "Pending": "অপেক্ষমাণ", "Used · expired": "ব্যবহৃত · মেয়াদ শেষ",
-  "No active Premium. Pick a plan or redeem a code to unlock locked folders.": "কোনো সক্রিয় প্রিমিয়াম নেই। প্ল্যান বেছে নিন বা কোড ব্যবহার করে লক করা ফোল্ডার আনলক করুন।",
-  "FREE ROSE TASK": "ফ্রি রোজ টাস্ক", "Daily reward": "দৈনিক রিওয়ার্ড", "Claim": "নিন", "days": "দিন", "hrs": "ঘণ্টা", "min": "মিনিট", "sec": "সেকেন্ড",
-  "Comments": "মন্তব্য", "Write a comment": "মন্তব্য লিখুন", "No comments yet. Be the first.": "এখনও কোনো মন্তব্য নেই। প্রথম মন্তব্য আপনিই করুন।", "Replying to": "উত্তর দিচ্ছেন", "Tap again to delete": "মুছতে আবার ট্যাপ করুন",
-  "Report this post": "এই পোস্ট রিপোর্ট করুন", "Report this comment": "এই মন্তব্য রিপোর্ট করুন", "Report post": "পোস্ট রিপোর্ট", "Send report": "রিপোর্ট পাঠান", "Add a note (optional)": "নোট যোগ করুন (ঐচ্ছিক)", "Underage or illegal": "অপ্রাপ্তবয়স্ক বা অবৈধ", "Harassment or hate": "হয়রানি বা ঘৃণা", "Spam or scam": "স্প্যাম বা প্রতারণা", "Other": "অন্যান্য",
-  "Thanks. We will review it.": "ধন্যবাদ। আমরা এটি দেখব।", "Reported and blocked": "রিপোর্ট ও ব্লক করা হয়েছে", "Blocked": "ব্লক করা হয়েছে", "You will not see their posts or comments any more. You can unblock them in Settings.": "আপনি আর তাদের পোস্ট বা মন্তব্য দেখবেন না। সেটিংসে গিয়ে আনব্লক করতে পারবেন।",
-  "Feed is off": "ফিড বন্ধ আছে", "Community posts are switched off right now.": "কমিউনিটি পোস্ট এখন বন্ধ আছে।", "Nothing shared yet": "এখনও কিছু শেয়ার হয়নি", "Nothing here yet": "এখানে এখনও কিছু নেই", "Nothing here yet.": "এখানে এখনও কিছু নেই।", "No folders yet": "এখনও কোনো ফোল্ডার নেই", "Empty folder": "খালি ফোল্ডার", "Folder": "ফোল্ডার", "Folders": "ফোল্ডার", "Photo": "ছবি", "Pinned": "পিন করা", "Top picks": "সেরা বাছাই", "Spotlight": "স্পটলাইট", "FEATURED": "বিশেষ", "NEW": "নতুন",
-  "Saved list cleared": "সেভ করা তালিকা মুছে গেছে", "Nothing saved yet": "এখনও কিছু সেভ করা হয়নি", "No premium saves": "কোনো প্রিমিয়াম সেভ নেই", "Clear all": "সব মুছুন", "Nothing to clear": "মুছার মতো কিছু নেই",
-  "Couldn't load": "লোড করা যায়নি", "Try again": "আবার চেষ্টা করুন", "Loading…": "লোড হচ্ছে…", "No connection": "ইন্টারনেট নেই", "No connection. Check your internet and try again.": "ইন্টারনেট নেই। সংযোগ দেখে আবার চেষ্টা করুন।", "The connection is slow. Please try again.": "সংযোগ ধীর। আবার চেষ্টা করুন।", "Press back again to exit": "বের হতে আবার ব্যাক চাপুন",
-  "Adults only": "শুধু প্রাপ্তবয়স্কদের জন্য", "I am 18 or older": "আমার বয়স ১৮ বা তার বেশি", "Leave": "বের হন", "This app contains adult content. You must be at least 18 years old to continue.": "এই অ্যাপে প্রাপ্তবয়স্ক কনটেন্ট আছে। চালিয়ে যেতে আপনার বয়স কমপক্ষে ১৮ হতে হবে।",
-  "Support": "সহায়তা", "Support chat": "সহায়তা চ্যাট", "What do you need help with?": "আপনার কী সাহায্য লাগবে?", "Subject": "বিষয়", "Your message": "আপনার মেসেজ", "Community chat": "কমিউনিটি চ্যাট", "Write a message...": "মেসেজ লিখুন...", "No messages yet": "এখনও কোনো মেসেজ নেই", "Say hello to everyone.": "সবাইকে হ্যালো বলুন।", "New messages": "নতুন মেসেজ", "Earlier messages": "আগের মেসেজ", "Chat is paused": "চ্যাট বন্ধ আছে",
-  "Details": "বিস্তারিত", "Info": "তথ্য", "Top": "সবার উপরে", "Next": "পরের", "Previous": "আগের", "Zoom in": "জুম ইন", "Zoom out": "জুম আউট", "Rotate": "ঘোরান", "Reset": "রিসেট", "Photos only": "শুধু ছবি",
-  "Log in with Telegram to view the collection.": "সংগ্রহ দেখতে টেলিগ্রামে লগইন করুন।", "We only read your Telegram name and photo. No password needed.": "আমরা শুধু আপনার টেলিগ্রামের নাম ও ছবি পড়ি। কোনো পাসওয়ার্ড লাগে না।",
-  "Reach 5, 10, 20 and 50 friends to earn Rose and Royal access.": "৫, ১০, ২০ ও ৫০ জন বন্ধু আনলে রোজ ও রয়্যাল অ্যাক্সেস পাবেন।", "Invite friends,": "বন্ধুদের আমন্ত্রণ জানান,", "unlock Premium": "প্রিমিয়াম আনলক করুন",
-  "Chats": "চ্যাট", "Posts": "পোস্ট", "No messages yet": "এখনো কোনো বার্তা নেই", "Tap a member's picture in the Community chat or the Feed, then tap Message.": "কমিউনিটি চ্যাট বা ফিডে কোনো সদস্যের ছবিতে ট্যাপ করুন, তারপর Message চাপুন।", "Your messages are only visible to you and the people you're chatting with.": "Your messages are only visible to you and the people you're chatting with.", "Search chats": "চ্যাট খুঁজুন", "Community chat": "কমিউনিটি চ্যাট", "Everyone · live chat": "সবাই · লাইভ চ্যাট", "Talk to the team": "টিমের সাথে কথা বলুন", "Private chat": "ব্যক্তিগত চ্যাট",
-  "No personal chats yet": "এখনো কোনো ব্যক্তিগত চ্যাট নেই", "Tap the pencil to message someone from the feed.": "ফিড থেকে কাউকে বার্তা পাঠাতে পেন্সিল চাপুন।", "Message a member": "সদস্যকে বার্তা পাঠান", "People from the feed": "ফিডের মানুষ",
-  "No one to suggest yet": "এখনো কাউকে দেখানোর নেই", "Open a member's profile and tap Message.": "কোনো সদস্যের প্রোফাইল খুলে Message চাপুন।", "Seen": "দেখা হয়েছে", "Today": "আজ", "Yesterday": "গতকাল",
-  "What's on your mind?": "আপনি কী ভাবছেন?", "Rewards": "পুরস্কার", "Your space": "আপনার জায়গা", "Invite": "আমন্ত্রণ", "Account": "অ্যাকাউন্ট",
-  "My inbox": "আমার ইনবক্স", "Message": "বার্তা", "No messages yet": "এখনো কোনো বার্তা নেই", "Open a member's profile from Community and tap Message.": "কমিউনিটি থেকে কোনো সদস্যের প্রোফাইল খুলে Message চাপুন।", "Say hello": "হ্যালো বলুন",
-  "Delete for everyone": "সবার জন্য মুছুন", "Delete for me": "আমার জন্য মুছুন", "Clear this chat for me": "আমার জন্য চ্যাট মুছুন", "Chat cleared": "চ্যাট মোছা হয়েছে", "Unblock to send messages": "বার্তা পাঠাতে আনব্লক করুন",
-  "They can no longer message you, and you will not see their posts or comments. You can unblock them in Settings.": "তারা আর আপনাকে বার্তা পাঠাতে পারবে না, এবং আপনি তাদের পোস্ট বা কমেন্ট দেখবেন না। সেটিংস থেকে আনব্লক করা যাবে।", "Tap the picture to show the buttons": "বোতাম দেখাতে ছবিতে ট্যাপ করুন",
-  "Log in": "লগ ইন", "Log in with Telegram": "টেলিগ্রাম দিয়ে লগ ইন", "ID": "আইডি", "Password": "পাসওয়ার্ড", "or": "অথবা", "Enter your ID and password": "আপনার আইডি ও পাসওয়ার্ড লিখুন",
-  "Your ID and password are given by the team. We only read your Telegram name and photo.": "আপনার আইডি ও পাসওয়ার্ড টিম থেকে দেওয়া হয়। আমরা শুধু আপনার টেলিগ্রামের নাম ও ছবি পড়ি।",
-  "Waiting for Telegram…": "টেলিগ্রামের জন্য অপেক্ষা করছি…", "Open Telegram, tap Start, then tap Yes to confirm.": "টেলিগ্রাম খুলুন, Start চাপুন, তারপর নিশ্চিত করতে Yes চাপুন।", "Open Telegram": "টেলিগ্রাম খুলুন",
-  "Login cancelled": "লগইন বাতিল হয়েছে", "This login expired. Please try again.": "এই লগইনের সময় শেষ। আবার চেষ্টা করুন।", "Telegram connected": "টেলিগ্রাম সংযুক্ত",
-  "Update available": "আপডেট এসেছে", "Update now": "এখনই আপডেট", "Later": "পরে", "Downloading…": "ডাউনলোড হচ্ছে…", "Install": "ইনস্টল", "App version": "অ্যাপ ভার্সন", "Check for updates": "আপডেট দেখুন", "Checking…": "দেখা হচ্ছে…",
-  "You have the latest version": "আপনার কাছে সর্বশেষ ভার্সন আছে", "Could not check for updates": "আপডেট দেখা যায়নি", "A new version of the app is ready.": "অ্যাপের নতুন ভার্সন প্রস্তুত।",
-  "Download failed. Check your internet and try again.": "ডাউনলোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।", "Allow installs from this app, then come back and tap Install.": "এই অ্যাপ থেকে ইনস্টল করার অনুমতি দিন, তারপর ফিরে এসে Install চাপুন।",
-};
-const BN_RX = [
-  [/^(\d+) joined$/, (m, a) => `${a} জন যোগ দিয়েছেন`], [/^(\d+) of (\d+) approved( · (\d+) waiting( for review)?)?$/, (m, a, b, c, d) => `${a}/${b} অনুমোদিত${d ? ` · ${d} অপেক্ষায়` : ""}`],
-  [/^(\d+) days?$/, (m, a) => `${a} দিন`], [/^(\d+) files?$/, (m, a) => `${a} টি ফাইল`], [/^(\d+) folders?$/, (m, a) => `${a} টি ফোল্ডার`], [/^(\d+) items?$/, (m, a) => `${a} টি আইটেম`], [/^(\d+) photos?$/, (m, a) => `${a} টি ছবি`], [/^(\d+) videos?$/, (m, a) => `${a} টি ভিডিও`],
-  [/^(\d+) views?$/, (m, a) => `${a} ভিউ`], [/^(\d+) friends?$/, (m, a) => `${a} জন বন্ধু`], [/^Block (.+)\?$/, (m, a) => `${a} কে ব্লক করবেন?`], [/^Block (.+)$/, (m, a) => `${a} কে ব্লক করুন`], [/^Also block (.+)$/, (m, a) => `${a} কেও ব্লক করুন`],
-  [/^Share (\d+) posts in Community\.$/, (m, a) => `কমিউনিটিতে ${a} টি পোস্ট শেয়ার করুন।`], [/^When (\d+) are approved you get Rose for (\d+) hours\.$/, (m, a, b) => `${a} টি অনুমোদন হলে ${b} ঘণ্টার জন্য রোজ পাবেন।`],
-  [/^(\d+) friends · (Rose|Royal)$/, (m, a, b) => `${a} জন বন্ধু · ${b === "Rose" ? "রোজ" : "রয়্যাল"}`], [/^(\d+) more to earn (.+)$/, (m, a, b) => `আর ${a} জন হলে পাবেন ${b}`], [/^(\d+) to go$/, (m, a) => `আর ${a} জন বাকি`],
-  [/^Joined (.+)$/, (m, a) => `যোগ দিয়েছেন ${a}`], [/^until (.+)$/, (m, a) => `${a} পর্যন্ত`], [/^Ends (.+)$/, (m, a) => `শেষ ${a}`],
-];
-let LANG = LS.get("gv_lang", "") || (((tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || "") === "bn" ? "bn" : "en");
-document.documentElement.lang = LANG;
-function trStr(t) { const k = t.replace(/\s+/g, " ").trim(); if (!k) return null; const v = BN[k]; if (v) return v; for (const [rx, f] of BN_RX) { const m = rx.exec(k); if (m) return f(...m); } return null; }
-function trNode(root) {
-  if (LANG !== "bn" || !root) return;
-  if (root.nodeType === 3) { const v = trStr(root.nodeValue); if (v && root.parentElement && !root.parentElement.closest("script,style,textarea,[data-notr]")) root.nodeValue = root.nodeValue.replace(root.nodeValue.trim(), v); return; }
-  if (root.nodeType !== 1) return;
-  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && !n.parentElement.closest("script,style,textarea,[data-notr]") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
-  const list = []; while (w.nextNode()) list.push(w.currentNode);
-  list.forEach(n => { const v = trStr(n.nodeValue); if (v) n.nodeValue = n.nodeValue.replace(n.nodeValue.trim(), v); });
-  (root.matches && root.matches("[placeholder],[aria-label],[title]") ? [root] : []).concat([...root.querySelectorAll("[placeholder],[aria-label],[title]")]).forEach(el => ["placeholder", "aria-label", "title"].forEach(a => { const x = el.getAttribute(a); if (x) { const v = trStr(x); if (v) el.setAttribute(a, v); } }));
-}
-if (LANG === "bn") {
-  new MutationObserver(ms => ms.forEach(m => { if (m.type === "characterData") trNode(m.target); else m.addedNodes.forEach(trNode); })).observe(document.body, { childList: true, subtree: true, characterData: true });
-  trNode(document.body);
-}
-ACT.setlang = d => { LS.set("gv_lang", d.v); location.reload(); };
+document.documentElement.lang = "en";
 
 /* V29: start-up cache. The last "init" answer (the member, folders, plans, settings, saved list) is kept in the phone, at most 30 KB, for 15 minutes:
    the app opens at once from it, then the fresh answer replaces it. It belongs to one member only and is removed at log out. */
@@ -3160,7 +3170,7 @@ function bootLoad() { const o = LS.get("gv_boot", null); return o && o.k === boo
     const st = Date.parse(r.server_time); if (!isNaN(st)) clockSkew = st - Date.now();
     if (changed) render(); openDeepLink();
     if (r.popup) setTimeout(() => showPopup(r.popup), 1500);
-    startUpdates();
+    startUpdates(); notifPoll();
   } catch (e) {
     if (!authed()) landing();
     else { $("top").hidden = true; $("nav").hidden = true; app.innerHTML = `<div class="land"><svg><use href="#logo"/></svg><h1>${/maintenance|back/i.test(e.message) ? "Be right back" : "Couldn't load"}</h1><p>${esc(e.message)}</p><button class="btn" onclick="location.reload()">Try again</button></div>`; }
