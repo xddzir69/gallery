@@ -725,7 +725,7 @@
         <label class="ck" style="margin-bottom:12px"><input type="checkbox" id="avOn"> Auto views and likes are ON</label>
         <div class="cols"><label class="f"><span>Views: at least (per post, per day)</span><input type="number" id="avMin" min="0" max="1000"></label><label class="f"><span>Views: at most</span><input type="number" id="avMax" min="0" max="1000"></label><label class="f"><span>Likes: at least</span><input type="number" id="alMin" min="0" max="1000"></label><label class="f"><span>Likes: at most</span><input type="number" id="alMax" min="0" max="1000"></label></div>
         <button class="btn" id="avSave">Save</button> <span class="sm mute">Needs supabase_v27.sql</span></div>
-      <div class="card"><div class="row between"><h3 style="margin:0">App errors</h3><span><button class="btn gh xs" id="erRef">Refresh</button> <button class="btn dg xs" id="erClr">Clear</button></span></div><p class="sm mute" style="margin:8px 0">Short reports of real bugs sent by members' phones (latest 40). Shows the phone, page and message.</p><div id="erList"></div></div>
+      <div class="card"><div class="row between"><h3 style="margin:0">App errors</h3><span><button class="btn gh xs" id="erRef">Refresh</button> <button class="btn gh xs" id="erCopy">Copy for Claude</button> <button class="btn dg xs" id="erClr">Clear</button></span></div><p class="sm mute" style="margin:8px 0">Short reports of real bugs sent by members' phones (latest 40). Shows the phone, page and message.</p><div id="erList"></div></div>
       <div class="card"><h3>File storage (Cloudflare R2)</h3><p class="sm mute" id="stInfo" style="margin-bottom:12px"></p>
         <div id="stUse" style="margin-bottom:14px"></div>
         <div class="row"><button class="btn gh" id="stTest">Test storage</button><button class="btn gh" id="stUseBtn">Refresh usage</button><button class="btn" id="stMove">Move old files to R2</button><button class="btn gh" id="stStop" hidden>Stop</button></div>
@@ -760,7 +760,7 @@ $("bt").textContent = (C.APP_TITLE || "Gallery") + " admin";
 async function refreshUI() {
   const { data: { session } } = await sb.auth.getSession();
   $("loginBox").hidden = !!session; $("panel").hidden = !session;
-  if (session) { buildTabs(); await Promise.all([loadPlansCache(), loadAlbumsCache(), detectR2()]); await loadCats(); show("dash"); badges(); }
+  if (session) { buildTabs(); await Promise.all([loadPlansCache(), loadAlbumsCache(), detectR2()]); await loadCats(); keepPlace(); badges(); }
 }
 $("loginBtn").onclick = async () => {
   $("loginErr").textContent = "";
@@ -813,13 +813,21 @@ const closeMenu = () => $("panel").classList.remove("menu-open");
 $("menuBtn").onclick = () => $("panel").classList.toggle("menu-open");
 $("mback").onclick = closeMenu;
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+// after a refresh: same tab, same scroll place
+addEventListener("pagehide", () => { try { sessionStorage.setItem("gva_y", String(scrollY)); } catch {} });
+function keepPlace() {
+  let t = "dash", y = 0; try { t = sessionStorage.getItem("gva_tab") || "dash"; y = Number(sessionStorage.getItem("gva_y")) || 0; } catch {}
+  show(TABS.some(x => x[0] === t) ? t : "dash");
+  let n = 0; if (y) { const go = () => { scrollTo(0, y); if (Math.abs(scrollY - y) > 4 && n++ < 20) setTimeout(go, 200); }; setTimeout(go, 300); }
+}
 function show(t) {
+  try { sessionStorage.setItem("gva_tab", t); } catch {}
   closeMenu(); { const tb = TABS.find(x => x[0] === t); if (tb) $("mbTitle").textContent = tb[2]; }
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.t === t));
   document.querySelector(`.tab[data-t="${t}"]`)?.closest(".gw")?.classList.remove("closed"); noteRecent(t); drawShortcuts();
   document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== "t-" + t);
   clearInterval(tkTimer);
-  ({ dash: loadDash, reports: loadReports, media: () => loadMedia(true), cats: loadCats, structure: loadStructure, trash: loadTrash, schedule: loadSchedule, live: () => { loadLive(); tkTimer = setInterval(loadLive, 5000); }, users: loadUsers, premium: loadPremium, notify: loadNotify, tickets: () => { emptyThread(); loadTickets(); tkTimer = setInterval(() => { loadTickets(); if (tkOpen && !($("tkR") && $("tkR").value)) openTicket(tkOpen, true); }, 8000); }, uploads: () => loadUU(true), flow: loadFlow, chat: () => { loadChatAdmin(); loadChatNumbers(); tkTimer = setInterval(drawChatAdmin, 6000); }, settings: loadSettings }[t] || (() => {}))();
+  ({ dash: loadDash, reports: loadReports, media: () => loadMedia(true), cats: loadCats, structure: loadStructure, trash: loadTrash, schedule: loadSchedule, live: () => { loadLive(); tkTimer = setInterval(loadLive, 2500); }, users: loadUsers, premium: loadPremium, notify: loadNotify, tickets: () => { emptyThread(); loadTickets(); tkTimer = setInterval(() => { loadTickets(); if (tkOpen && !($("tkR") && $("tkR").value)) openTicket(tkOpen, true); }, 8000); }, uploads: () => loadUU(true), flow: loadFlow, chat: () => { loadChatAdmin(); loadChatNumbers(); tkTimer = setInterval(drawChatAdmin, 6000); }, settings: loadSettings }[t] || (() => {}))();
   scrollTo(0, 0);
 }
 $("tabs").onclick = e => {
@@ -1418,7 +1426,7 @@ function folderCard(f, pv) {
 function fileCard(m, url) {
   const media = m.type === "video" ? (m.preview ? `<img src="${esc(m.preview)}" alt="">` : url ? `<video muted preload="metadata" src="${esc(url)}#t=0.5"></video>` : "") : (url ? `<img loading="lazy" src="${esc(url)}" alt="">` : m.preview ? `<img src="${esc(m.preview)}" alt="">` : "");
   return `<div class="fc ${accCls(m.access)}" data-mid2="${m.id}"><div class="pvx" data-view="${esc(url || "")}">${media}<div class="tl">${nChip(m)}${accPill(m.access)}</div><div class="tr">${m.pinned ? '<span class="pill g">★</span>' : ""}</div></div>
-    <div class="bd"><b title="${esc(m.title || "")}">${esc(m.label || m.title || "(unnamed)")}</b><div class="mute sm">${m.views} views · ${fdate(m.created_at)}</div><div class="row" style="margin-top:8px"><label class="ck"><input type="checkbox" class="sk" ${sel.has(m.id) ? "checked" : ""}></label><button class="btn gh xs" data-medit="${m.id}">Edit</button><button class="btn gh xs" data-mpin="${m.id}">${m.pinned ? "★ Unpin" : "☆ Pin"}</button></div></div></div>`;
+    <div class="bd"><b title="${esc(m.title || "")}">${esc(m.label || m.title || "(unnamed)")}</b><div class="mute sm">${m.views} views · ${fdate(m.created_at)}</div><div class="row" style="margin-top:8px"><label class="ck"><input type="checkbox" class="sk" ${sel.has(m.id) ? "checked" : ""}></label><button class="btn gh xs" data-medit="${m.id}">Edit</button><button class="btn gh xs" data-mlk="${m.id}">Cover / Crop</button><button class="btn gh xs" data-mpin="${m.id}">${m.pinned ? "★ Unpin" : "☆ Pin"}</button></div></div></div>`;
 }
 const mCache = new Map();
 async function loadMedia(reset = true) {
@@ -1431,7 +1439,7 @@ async function loadMedia(reset = true) {
     $("mFolders").innerHTML = fs.map(f => folderCard(f, pv.get(f.id))).join("") || (s || dCur ? "" : '<p class="mute">No folders yet. Create one from Upload.</p>');
   }
   if (!s && !dCur) { $("mFH").hidden = true; $("mMore").hidden = true; return; }
-  let q = sb.from("media").select("*", { count: "exact" }).order("serial_no", { ascending: false }).order("created_at", { ascending: false }).range(mPage * MP, mPage * MP + MP - 1);
+  let q = sb.from("media").select("*", { count: "exact" }).order("updated_at", { ascending: false, nullsFirst: false }).order("created_at", { ascending: false }).range(mPage * MP, mPage * MP + MP - 1);
   if (s) { const m = /^([pv])(\d+)$/i.exec(s); if (m) q = q.eq("type", m[1].toLowerCase() === "v" ? "video" : "image").eq("kind_no", +m[2]); else if (/^f\d+$/i.test(s)) q = q.eq("id", "00000000-0000-0000-0000-000000000000"); else { const t = s.replace(/[%\\,()]/g, ""); q = q.or(`title.ilike.%${t}%,label.ilike.%${t}%`); } } else q = q.eq("album_id", dCur);
   const { data, count, error } = await q; if (error) return toast(error.message);
   const urls = await sign((data || []).filter(m => m.type === "image" || !m.preview).map(m => m.path), 1800);
@@ -1519,6 +1527,13 @@ function filePanel(id) {
   q(".lk").onclick = async () => { if (await lookEditor({ kind: "file", id, path: m.path, type: m.type, focus: m.focus_y, cover: null })) loadMedia(true); };
   q(".dl").onclick = async () => { if (!confirm("Move this file to the recycle bin?")) return; if (await trashMedia([id])) await refreshContent(); };
 }
+// V39: cover and crop straight from a file card (videos: pick a frame or upload a picture)
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-mlk]"); if (!b) return;
+  const { data: m, error } = await sb.from("media").select("id,path,type,focus_y").eq("id", b.dataset.mlk).maybeSingle();
+  if (error || !m) return toast(error ? error.message : "File not found");
+  if (await lookEditor({ kind: "file", id: m.id, path: m.path, type: m.type, focus: m.focus_y, cover: null })) loadMedia(true);
+});
 /* crop position of a folder's card picture = the "card look" of its cover file (or its first file) */
 async function cardCrop(fid) {
   const f = byId(fid); if (!f) return; let m = null;
@@ -2440,6 +2455,13 @@ async function loadErrors() {
   const { data, error } = await sb.from("client_errors").select("*").order("created_at", { ascending: false }).limit(40);
   $("erList").innerHTML = error ? `<p class="mute sm">${esc(error.message)} (run supabase_v27.sql)</p>` : (data || []).map(e => `<div class="line" style="padding:8px 0"><div class="sm"><b>${esc(e.v || "")}</b> · ${esc(e.page || "")} · ${esc(e.ctx || "")} · ${ago(e.created_at)} ago</div><div style="word-break:break-word">${esc(e.msg || "")}</div><div class="mute sm" style="word-break:break-word">${esc((e.ua || "").replace(/^Mozilla\/5\.0 /, ""))}</div></div>`).join("") || '<p class="mute sm">No errors reported. 🎉</p>';
 }
+$("erCopy").onclick = async () => {
+  const { data, error } = await sb.from("client_errors").select("*").order("created_at", { ascending: false }).limit(200);
+  if (error) return toast(error.message);
+  const text = (data || []).map(e => [e.created_at, e.v, e.page, e.ctx, e.msg, e.stack, e.ua].filter(Boolean).join(" | ")).join("\n");
+  if (!text) return toast("No errors to copy");
+  try { await navigator.clipboard.writeText(text); toast("Copied. Paste it to Claude."); } catch { toast("Could not copy"); }
+};
 $("erRef").onclick = loadErrors; $("erClr").onclick = async () => { if (!confirm("Delete all error reports?")) return; await sb.from("client_errors").delete().gt("id", 0); loadErrors(); };
 $("avSave").onclick = async () => {
   const rng = (a, b, d1, d2) => { const lo = Math.max(0, Math.min(1000, Math.round(num($(a).value)) || d1)), hi = Math.max(lo, Math.min(1000, Math.round(num($(b).value)) || d2)); $(a).value = lo; $(b).value = hi; return [lo, hi]; };

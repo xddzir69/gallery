@@ -17,7 +17,7 @@
 <style>
   /* =================== Noir & Gold: tokens =================== */
   :root {
-    --serif: "Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --serif: var(--body);
     --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
     --hi: #F0DDA6; --mid: #D4AF5F; --lo: #9C7A33; --onmetal: #1A1405;
     --metal: linear-gradient(135deg, var(--hi), var(--mid) 52%, var(--lo));
@@ -461,6 +461,9 @@ body { display: none !important; }
   .chhd span { font-size: 12px; color: var(--mute); display: flex; align-items: center; gap: 6px; }
   .chhd i { width: 7px; height: 7px; border-radius: 50%; background: #3DBE7A; box-shadow: 0 0 8px #3DBE7A; }
   .chat.cm { gap: 3px; padding-bottom: 190px; }
+  .chat.cm img.cmi { width: 100%; height: auto; max-height: none; aspect-ratio: auto; object-fit: contain; }
+  .wfab { position: fixed; right: 18px; bottom: calc(110px + env(safe-area-inset-bottom, 0px)); z-index: 30; width: 68px; height: 68px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--pink); color: #fff; }
+  .wfab svg { width: 32px; height: 32px; }
   /* V21: the title row (Community chat / N online / M members) stays fixed under the app header while the messages scroll */
   .chhd { position: sticky; top: var(--hh, 56px); z-index: 39; margin: 0 -18px 10px; padding: 10px 18px 9px; background: var(--glass); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); border-bottom: 1px solid var(--line); }
   .cmd.unr { background: var(--metal); color: var(--onmetal); border: 0; font-weight: 700; }
@@ -700,6 +703,17 @@ body { display: none !important; }
   @keyframes pfspin { to { transform: rotate(360deg); } }
   @keyframes pfglow { 0%, 100% { opacity: .5; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.07); } }
   .dsh { padding: 12px; border-radius: 24px; margin-bottom: 4px; background: linear-gradient(165deg, var(--card2), var(--card)); border: 1px solid var(--line2); }
+  .pf.cvr { min-height: 210px; border-radius: 26px; overflow: hidden; display: flex; align-items: flex-end; gap: 14px; padding: 16px; margin-bottom: 14px; text-align: left; border: 1px solid var(--line2); }
+  .pf.cvr .pfbg { position: absolute; inset: 0; background: #222; }
+  .pf.cvr .pfbg img { width: 100%; height: 100%; object-fit: cover; }
+  .pf.cvr .pfbg.auto img { filter: blur(5px); transform: scale(1.05); }
+  .pf.cvr .pfbg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(0,0,0,.7)); }
+  .pf.cvr .pfav { position: relative; margin: 0; flex: none; }
+  .pf.cvr .pfw { position: relative; min-width: 0; color: #fff; }
+  .pf.cvr .pfw .pfn { margin: 0; color: #fff; text-align: left; } .pf.cvr .pfw small { color: #ffe9b0; font-weight: 600; }
+  .pf.cvr .pfi { top: 12px; width: 50px; height: 50px; background: rgba(0,0,0,.55); color: #ffd978; box-shadow: 0 0 14px rgba(255,205,90,.75); }
+  .pf.cvr .pfi.l { left: 12px; } .pf.cvr .pfi.r { right: 12px; } .pf.cvr .pfi svg { width: 26px; height: 26px; } .pf.cvr .emo { font-size: 26px; }
+  .dsh .sec { margin-top: 0; }
   .dsh .dst.big { margin-bottom: 12px; } .dsh .dst.big b { color: var(--gold); } .dsh .uphero { margin-bottom: 0; }
   .svs { margin: 18px 0 14px; border-radius: 22px; background: linear-gradient(165deg, var(--card2), var(--card)); border: 1px solid var(--line); overflow: hidden; }
   .svh2 { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 4px; }
@@ -977,7 +991,8 @@ body { display: none !important; }
   :root { --pink: #FF4FA3; --pinkg: rgba(255,79,163,.42); --fbg: var(--card); --fglow: 0 0 0 0 transparent; }
   :root[data-mode="light"] { --pink: #D81B7A; --pinkg: rgba(216,27,122,.28); }
   :root:not([data-theme="ivory"]) { --fglow: 0 14px 34px -20px var(--glowc); }
-  .brand2 { display: inline-flex; align-items: baseline; gap: 6px; line-height: 1; }
+  .brand2 { display: inline-flex; align-items: baseline; gap: 6px; line-height: 1.6; overflow: visible; }
+  .brand .brand2 .b2 { display: inline-block; line-height: 1.6; padding: 2px 6px 0 2px; }
   .brand2 .b1 { font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--text); }
   .brand2 .b2, #splash .b2 { font-family: "Great Vibes", "Snell Roundhand", cursive; font-style: normal; font-weight: 400; font-size: 27px; letter-spacing: .01em; color: var(--pink); text-shadow: 0 0 14px var(--pinkg); text-transform: none; }
   #splash #sn .b1 { font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--text); }
@@ -1000,7 +1015,7 @@ body { display: none !important; }
   .taskc.tc3 .tp { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--mute); }
   .taskc.tc3 .tp .i { width: 16px; height: 16px; color: var(--pink); }
   /* Premium page: three framed boxes in one row */
-  .pq3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .pq3 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
   .pq { border: 1px solid var(--line2) !important; border-radius: 18px; background: var(--card); padding: 10px 8px 8px; text-align: left; display: flex; flex-direction: column; gap: 8px; --fbg: var(--card); min-width: 0; }
   .pq .pqh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; min-width: 0; }
   .pq .pqh > .i { width: 14px; height: 14px; color: var(--gold); flex: none; }
@@ -1108,6 +1123,24 @@ body { display: none !important; }
   .cmrep { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--mute); padding: 6px 4px; }
   .cmrep button { color: var(--gold); font-weight: 700; }
   .allbtn { background: var(--card) !important; box-shadow: none !important; border: 1px solid var(--line2) !important; color: var(--text) !important; }
+  .varr { position: absolute; top: 50%; margin-top: -20px; z-index: 6; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0,0,0,.45); color: #fff; font-size: 26px; line-height: 1; }
+  .varr.l { left: 8px; } .varr.r { right: 8px; }
+  #viewer.bare .varr { animation: varr 2s forwards; }
+  @keyframes varr { 0%, 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  /* V39: Invite + Plans pages */
+  body[data-page="referral"] .pad > *, body[data-page="plans"] .pad > * { margin-bottom: 16px; }
+  body[data-page="referral"] .rv, body[data-page="plans"] .pc2 { background: #141418; color: #F5EFDF; border: 1px solid #C9A24E; border-radius: 26px; padding: 22px 18px; box-shadow: inset 0 0 0 4px #141418, inset 0 0 0 5px rgba(201,162,78,.45); }
+  body[data-page="referral"] .rv :is(b, h2, h3, .big), body[data-page="plans"] .pc2 :is(b, h2, h3, .t) { color: #F1D58A; }
+  body[data-page="referral"] .rv :is(small, p, span), body[data-page="plans"] .pc2 :is(small, p, .sub, .s) { color: #D8D0BC; }
+  body[data-page="referral"] .sec, body[data-page="plans"] .sec { font-family: var(--body); font-weight: 700; font-size: 18px; text-transform: none; letter-spacing: 0; display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+  body[data-page="referral"] .sec::after, body[data-page="plans"] .sec::after { content: ""; flex: 1; height: 1px; background: var(--line2); }
+  /* V39: one text style everywhere: bold titles, lighter small text */
+  h1, h2, h3, .sec, #pgtitle, .svh2 b { font-family: var(--body); font-weight: 700; letter-spacing: 0; }
+  small, .mute { font-weight: 400; }
+  .fci { background: var(--card); border: 1px solid var(--line2); border-radius: 16px; padding: 10px 14px; margin-bottom: 8px; word-break: break-word; }
+  .fci b { display: block; color: var(--gold); } .fcf { display: flex; gap: 8px; } .fcf input { flex: 1; min-width: 0; }
+  .fcref { display: block; border: 0; background: none; padding: 0 0 4px; color: var(--gold); font-weight: 700; }
+  .tvw { margin-left: auto; margin-right: 8px; font-style: normal; font-weight: 700; color: var(--gold); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -1288,7 +1321,9 @@ const activeUntil = k => { const u = me?.[k + "_until"]; return u && new Date(u)
 
 /* ---------- theme / prefs (Auto, Ivory, Dark) ---------- */
 const prefs = { mode: "auto", theme: "ivory", orig: "1", size: "s" }; // fixed in the code (V38): Ivory theme, Auto mode (follows the phone), Compact interface, files at their original size
+try { const v = localStorage.getItem("gv_mode"); if (v === "light" || v === "dark") prefs.mode = v; } catch {}
 function resolvedMode() {
+  if (prefs.mode !== "auto") return prefs.mode;
   if (tg?.colorScheme) return tg.colorScheme === "light" ? "light" : "dark";
   return matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
@@ -1353,7 +1388,7 @@ async function api(action, data = {}, opts = {}) {
     if (read && attempt < 1 && r.status >= 502 && r.status <= 504) { await sleep(700); continue; }
     { const dt = performance.now() - t0; NET.ms = NET.ms === null ? dt : NET.ms * .7 + dt * .3; }
     if (r.status === 401 && !inTg) { LS.del("gv_web"); webAuth = null; LS.del("gv_sess"); sess = null; LS.del("gv_boot"); }
-    if (!r.ok) throw new Error(j.error || ("Error " + r.status));
+    if (!r.ok) { if (r.status !== 401 && action !== "client_error") logErr(new Error(j.error || ("Error " + r.status)), "api " + action + " " + r.status); throw new Error(j.error || ("Error " + r.status)); }
     if (INVAL.has(action)) dropTabCache();
     return j;
   }
@@ -1449,7 +1484,8 @@ function nav(r, p = {}, noHist) {
     else if (top && CACHED_TABS.includes(curTab)) { keepPage(top); tabStacks[curTab] = stack.slice(); }
     else stack.forEach(dropKept);
     if (!noHist && tabHist[tabHist.length - 1] !== r) { tabHist.push(r); if (tabHist.length > 30) tabHist.shift(); }
-    const saved = r !== curTab && CACHED_TABS.includes(r) ? tabStacks[r] : null;
+    const saved = r !== curTab && CACHED_TABS.includes(r) && tabStacks[r] ? tabStacks[r].splice(0, 1) : null;
+    if (saved) { tabStacks[r].forEach(dropKept); if (saved[0]?.keep) saved[0].keep.y = 0; }
     stack.length = 0;
     if (saved && saved.length && saved[saved.length - 1].keep && Date.now() - (tabAt[r] || 0) < TAB_TTL) { delete tabStacks[r]; stack.push(...saved); restorePage(stack[stack.length - 1]); return; }
     if (tabStacks[r]) { tabStacks[r].forEach(dropKept); delete tabStacks[r]; }
@@ -1462,15 +1498,15 @@ function restorePage(e) {
   timers.forEach(t => { clearInterval(t); clearTimeout(t); }); observers.forEach(o => o.disconnect());
   const k = e.keep; e.keep = null; kept.delete(e); chrome(e.r, e.p);
   app.replaceChildren(...k.nodes); observers = k.observers; timers = k.timers; viewIO = k.viewIO; window.scrollTo(0, k.y);
+  if (e.r === "profile") fillSaved();
   try { pingScreen(true); } catch {} syncBack();
 }
 /* Back: closes an open sheet / viewer first, then goes to the previous page, then the previous tab, down to Home.
    On Home the first Back says "Press back again to exit"; a second Back within 2 s closes the app. */
 function back() {
-  if (stack.length > 1) { stack.pop(); const e = stack[stack.length - 1]; if (e.keep) restorePage(e); else render(); return; }
-  if (tabHist.length > 1) { tabHist.pop(); nav(tabHist[tabHist.length - 1], {}, true); return; }
-  if (Date.now() - lastBackAt < 2000) { try { hitFlush(true); } catch {} if (NATIVE) nativeExit(); else if (tg?.close) tg.close(); return; }
-  lastBackAt = Date.now(); toast("Press back again to exit");
+  if (stack.length > 1) { stack.splice(1).forEach(dropKept); const e = stack[0]; if (e.keep) { e.keep.y = 0; restorePage(e); } else render(); return; }
+  if (stack[0].r !== "home") return nav("home", {}, true);
+  window.scrollTo({ top: 0, behavior: "smooth" }); // Home: Back never closes the app
 }
 function brandHTML() { const w = String(C.APP_TITLE || "Gallery").split(" "), last = w.pop(); return (w.length ? `<span class="b1">${esc(w.join(" "))}</span> ` : "") + `<em class="b2">${esc(last)}</em>`; }
 function chrome(r, p) { // header, bell, bottom bar of a page (also used when a kept page comes back)
@@ -1927,12 +1963,13 @@ ACT.menu = d => {
   menuSheet(m.title || "Folder", opts);
 };
 async function toggleFav(id, kind) {
-  const was = favs.has(id); was ? favs.delete(id) : (favs.add(id), SVO = null); syncHearts(id); 
+  const was = favs.has(id); was ? favs.delete(id) : (favs.add(id)); syncHearts(id); if (was) document.querySelectorAll(`#svrow [data-id="${id}"]`).forEach(el => el.closest(".svi")?.remove());
+
   try {
     const r = await api("fav_toggle", { id, kind }); r.on ? favs.add(id) : favs.delete(id); toast(r.on ? "Saved" : "Removed from Saved");
     if (!r.on && stack[stack.length - 1].r === "saved") document.querySelectorAll(`[data-id="${id}"]`).forEach(el => el.closest(".it, .cc")?.remove());
   } catch (e) { was ? favs.add(id) : favs.delete(id); toast(e.message); if (/premium/i.test(e.message)) nav("plans"); }
-  syncHearts(id);
+  syncHearts(id); fillSaved();
 }
 function syncHearts(id) {
   const on = favs.has(id);
@@ -1976,7 +2013,7 @@ function drawSpot(sp) {
 }
 PAGES.home = async function () {
   app.innerHTML = `<div class="pad"><div id="spot"></div><div id="tkbar"></div>
-    <button class="allbtn" data-act="go" data-r="allfolders"><span class="ai">${ic("folder")}</span><span class="at"><b>All Folders</b></span><span class="ag">${ic("next")}</span></button>
+    <button class="allbtn" data-act="go" data-r="allfolders"><span class="ai">${ic("folder")}</span><span class="at"><b>All Folders</b></span>${settings.total_views ? `<em class="tvw">${short(Number(settings.total_views))} views</em>` : ""}<span class="ag">${ic("next")}</span></button>
     <div class="sec">Latest</div><div id="hl2"></div></div>`;
   mountList($("hl2"), { src: "feed", grid: "g2", fetch: (p, s) => api("list", { sort: "new", deep: true, feed: "home", page: p, size: s }), empty: "<b>Nothing here yet</b>New folders will appear here." });
   homeTaskBar();
@@ -2008,7 +2045,7 @@ function taskFeed(t) { // Feed: no progress bar, the text in 2 lines
 }
 PAGES.explore = async function () {
   const commOn = settings.community_on !== "0";
-  const composer = commOn ? `<button class="fbc" data-act="go" data-r="space"><span class="dav">${me.avatar_url ? `<img src="${esc(me.avatar_url)}" alt="" draggable="false">` : esc(initial(nameOf(me)))}</span><span class="fbt">What's on your mind?</span>${ic("image")}</button>` : "";
+  const composer = commOn ? `<button class="wfab" data-act="go" data-r="space" aria-label="Create a post">${ic("edit")}</button>` : "";
   app.innerHTML = `<div class="pad">${composer}${cats.length ? `<div class="cwrap"><button class="calls" data-act="catmenu" aria-label="All categories">${ic("dots")}<span>ALL</span></button><div class="crow">${cats.map(c => `<button class="cchip" data-act="topic" data-id="${c.id}" data-name="${esc(c.name)}">${ic("folder")}<span>${esc(c.name)}</span></button>`).join("")}</div></div>` : ""}
     ${commOn ? `<div class="xtask" id="xtask"></div><div class="xcomm"><div id="cm"></div></div>` : '<div class="msg"><b>Feed is off</b>Community posts are switched off right now.</div>'}</div>`;
   if (!commOn) return;
@@ -2169,7 +2206,7 @@ async function taskInto(id) { try { const t = await api("task_info"), el = $(id)
 PAGES.premium = async function () {
   const ads = settings.premium_ads_on !== "0", tn = activeUntil("expensive") ? "expensive" : activeUntil("lite") ? "lite" : "none";
   const box = (r, ico, t, b, fi, ft) => `<button class="pq" data-act="go" data-r="${r}"><div class="pqh"><span class="pqi">${ic(ico)}</span><div class="pqt"><small>${t}</small><b>${b}</b></div>${ic("next")}</div><div class="pqf">${ic(fi)}<span>${ft}</span></div></button>`;
-  app.innerHTML = `<div class="pad">${ads ? `<div class="pq3">${box("referral", "gift", "Invite &amp; Earn", "Invite Friends, get Premium", "users", `${me.ref_count || 0} joined`)}${box("plans", "gem", "Premium Plans", tn === "none" ? "View plans" : TIER[tn].full, "crown", "more benefits")}${box("plans", "crown", "Rose", "Rose &amp; Royal", "gem", "unlock more")}</div>` : `<div class="minibtns"><button class="btn sm" data-act="go" data-r="plans">${ic("crown")}View plans</button></div>`}
+  app.innerHTML = `<div class="pad">${ads ? `<div class="pq3">${box("referral", "gift", "Invite &amp; Earn", "Invite Friends, get Premium", "users", `${me.ref_count || 0} joined`)}${box("plans", "gem", "Premium Plans", tn === "none" ? "View plans" : TIER[tn].full, "crown", "more benefits")}</div>` : `<div class="minibtns"><button class="btn sm" data-act="go" data-r="plans">${ic("crown")}View plans</button></div>`}
     <div id="tkc"></div><div id="dyc"></div>
     <div class="sec">Premium folders</div><div id="pl"></div></div>`;
   api("task_info").then(t => { const el = $("tkc"); if (el && t && t.on) el.innerHTML = taskPremium(t); }).catch(() => {}); dailyInto("dyc");
@@ -2206,6 +2243,7 @@ PAGES.album = async function (p) {
     ${SRC.alf.length ? `<div class="sec" style="margin-top:${SRC.alm.length ? 22 : 0}px">Folders</div>${gridHTML(SRC.alf, "alf", "g2")}` : ""}
     ${!SRC.alf.length && !SRC.alm.length ? `<div class="msg"><b>Empty folder</b>Nothing here yet.</div>` : ""}</div>`;
   watchViews();
+  if (crumbs.length) folderComments(p.id);
 };
 ACT.sharealb = d => shareFolder(d.id, d.t);
 
@@ -2404,26 +2442,25 @@ const crownBadge = () => me.tier === "none" ? "" : `<div class="cr ${me.tier ===
 let SVO = null; // Saved section: null = automatic (open as soon as something is saved), true / false = the member's own choice
 const premActive = () => !!me && me.tier !== "none" && !!activeUntil(me.tier);
 PAGES.profile = async function () {
-  const open = SVO === null ? favs.size > 0 : SVO, prem = premActive();
+  const open = true, prem = premActive();
   app.innerHTML = `<div class="pad">
-    <div class="pf"><button class="hbtn pfi l" data-act="go" data-r="referral" aria-label="Invite friends">${ic("gift")}</button><button class="hbtn pfi r" data-act="go" data-r="settings" aria-label="Settings">${ic("sliders")}</button>
+    <div class="pf cvr"><div class="pfbg ${me.cover_url ? "" : "auto"}">${me.cover_url || me.avatar_url || me.photo_url ? `<img src="${esc(me.cover_url || me.avatar_url || me.photo_url)}" alt="" draggable="false">` : ""}</div><button class="hbtn pfi l" data-act="go" data-r="referral" aria-label="Invite friends">${ic("users")}</button><button class="hbtn pfi r" data-act="go" data-r="settings" aria-label="Settings"><span class="emo">⚙️</span></button>
       <div class="pfav ${prem ? "prem" : ""}"><div class="pfph">${avatarHTML()}</div><button class="pfed" data-act="go" data-r="edit" aria-label="Edit profile">${ic("edit")}</button></div>
-      <h1 class="pfn">${esc(nameOf(me))}</h1></div>
-    <div class="sec nl">Dashboard</div>
-    ${noticeBar()}
-    <div class="dsh"><div class="dst big" id="dst"><div><b>-</b><span>Posts</span></div><div><b>-</b><span>Views</span></div><div><b>-</b><span>Likes</span></div><div><b>-</b><span>Pending</span></div></div>
-      <div id="dyp"></div><div id="uph"><div class="skel" style="aspect-ratio:2/1"></div></div></div>
-    <div class="sec nl" style="margin-top:10px">All posts</div><div id="upl"></div>
-    <section class="svs ${open ? "open" : ""}" id="svs"><div class="svh2"><button class="svt" data-act="svtoggle" aria-expanded="${open}"><b>Saved</b><em id="svc">${favs.size ? plural(favs.size, "item") : ""}</em><i class="chev"></i></button><button class="svall" data-act="go" data-r="saved">All</button></div>
+      <div class="pfw"><h1 class="pfn">${esc(nameOf(me))}</h1>${me.tg_id || me.id ? `<small>ID: ${esc(String(me.tg_id || me.id))}</small>` : ""}</div></div>
+    <div class="dsh"><div class="sec nl">Dashboard</div><div class="dst big" id="dst"><div><b>-</b><span>Posts</span></div><div><b>-</b><span>Views</span></div><div><b>-</b><span>Likes</span></div><div><b>-</b><span>Pending</span></div></div>
+      <div id="dyp"></div><div id="uph"><div class="skel" style="aspect-ratio:2/1"></div></div>
+    <div class="sec nl" style="margin-top:10px">All posts</div><div id="upl"></div></div>
+    <section class="svs ${open ? "open" : ""}" id="svs"><div class="svh2"><div class="svt"><b>Saved</b><em id="svc">${favs.size ? plural(favs.size, "item") : ""}</em></div><button class="svall" data-act="go" data-r="saved">All</button></div>
       <div class="svb"><div class="svrow" id="svrow"></div></div></section>
     <div class="menu" style="margin-top:6px">${mi("ticket", "Support", "chat with us", "tickets")}</div></div>`;
   dailyInto("dyp"); if (open) fillSaved();
+  const upl = $("upl"), uph = $("uph"), dst = $("dst");
+  SPL = mountList(upl, { src: "mine", grid: "list", size: 12, fetch: async (pg, sz) => { const r = await api("my_list", { page: pg, size: sz }); const t = r.totals, d = dst; if (t && d) d.innerHTML = [[t.posts, "Posts"], [short(t.views), "Views"], [short(t.likes), "Likes"], [t.pending, "Pending"]].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join(""); return r; }, empty: "<b>No posts yet</b>Your posts and their status will show up here." });
   try { UL = await api("my_limits"); } catch { UL = { enabled: false }; }
   const can = UL.enabled && UL.allowed;
-  if ($("uph")) $("uph").innerHTML = `<div class="uphero"><div class="ui">${ic("cloud")}</div><h3>Share your moments</h3>
+  uph.innerHTML = `<div class="uphero"><div class="ui">${ic("cloud")}</div><h3>Share your moments</h3>
     <p>${UL.enabled ? (UL.allowed ? `Photos and videos up to ${UL.file_mb} MB each. A folder can hold up to ${UL.folder_mb} MB in total. Every post is reviewed before it appears in Community.` : esc(UL.reason || "Uploads need Premium.")) : "Uploads are paused right now."}</p>
     ${can ? `<button class="btn block" data-act="upload">${ic("plus")}Upload photos or videos</button>` : UL.enabled && UL.premium_only !== "none" ? `<button class="btn block" data-act="go" data-r="plans">${ic("crown")}Unlock Premium</button>` : ""}</div>`;
-  if ($("upl")) SPL = mountList($("upl"), { src: "mine", grid: "list", manual: true, size: 6, fetch: async (pg, sz) => { const r = await api("my_list", { page: pg, size: sz }); const t = r.totals, d = $("dst"); if (t && d) d.innerHTML = [[t.posts, "Posts"], [short(t.views), "Views"], [short(t.likes), "Likes"], [t.pending, "Pending"]].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join(""); return r; }, empty: "<b>No posts yet</b>Your posts and their status will show up here." });
 };
 PAGES.space = PAGES.profile; // the old Dashboard page: the Dashboard now lives at the top of the Profile
 /* Saved: closed until something is saved, then it opens by itself; a horizontal strip you slide sideways; "All" opens the whole Saved page */
@@ -2572,6 +2609,23 @@ const CH = { tick: 0, inbox: null, photo: null, photoUrl: "", stick: true, msgs:
 const chHue = u => { let h = 7; for (const c of String(u)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 const chTime = s => new Date(s).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 const chDay = s => { const d = new Date(s), t = new Date(), y = new Date(Date.now() - 864e5); return d.toDateString() === t.toDateString() ? "Today" : d.toDateString() === y.toDateString() ? "Yesterday" : d.toLocaleDateString([], { day: "numeric", month: "short", year: d.getFullYear() === t.getFullYear() ? undefined : "numeric" }); };
+// V39: comments under a sub folder; they are chat messages tagged with the folder
+async function folderComments(id) {
+  if (settings.chat_on === "0") return;
+  const box = document.createElement("div"); box.className = "pad fcm";
+  box.innerHTML = `<div class="sec">Comments</div><div class="fcl"></div><div class="fcf"><input maxlength="500" placeholder="Write a comment"><button class="btn sm">Send</button></div>`;
+  app.appendChild(box);
+  const list = box.querySelector(".fcl"), inp = box.querySelector("input");
+  const load = async () => {
+    const r = await api("chat_list", { album_id: id }); CH.msgs = (r.messages || []).slice().sort((x, y) => x.id - y.id);
+    list.innerHTML = CH.msgs.map(m => `<div class="fci"><b data-act="chprof" data-id="${m.id}">${esc(m.name)}</b><span>${esc(m.text || "Photo")}</span></div>`).join("") || `<div class="mute">No comments yet</div>`;
+  };
+  box.querySelector("button").onclick = async () => {
+    const t = inp.value.trim(); if (!t) return;
+    try { await api("chat_send", { text: t, album_id: id }); inp.value = ""; await load(); } catch (e) { toast(e.message); }
+  };
+  load().catch(() => {});
+}
 function chRow(m, prev) {
   const sameDay = prev && new Date(prev.at).toDateString() === new Date(m.at).toDateString();
   const gap = !prev || !sameDay || (new Date(m.at) - new Date(prev.at) >= 600000); // new day, or 10+ minutes of silence: show the time above
@@ -2579,7 +2633,7 @@ function chRow(m, prev) {
   const sep = gap ? `<div class="cmd">${chStamp(m.at)}</div>` : "";
   const isLast = !!CH.lastOf && CH.lastOf.get(m.u) === m.id; // V21: the react button sits on the newest message of every member
   const av = m.mine ? "" : cont ? '<span class="sp"></span>' : `<span class="av" data-act="chprof" data-id="${m.id}" style="${m.avatar ? `background-image:url('${esc(m.avatar)}')` : `background:hsl(${chHue(m.u)} 45% 42%)`}">${m.avatar ? "" : esc(initial(m.name))}</span>`;
-  return `${sep}<div class="cmw ${m.mine ? "me" : ""} ${cont ? "" : "first"} ${Object.keys(m.rx || {}).length ? "hasrx" : ""} ${isLast ? "last" : ""}" data-id="${m.id}">${av}<div class="cmb ${m.image ? "hasimg" : ""}" data-act="chmenu" data-id="${m.id}">${!m.mine && !cont ? `<span class="nm" data-act="chprof" data-id="${m.id}" style="color:hsl(${chHue(m.u)} 55% 42%)">${esc(m.name)}</span>` : ""}${m.reply ? `<div class="rq" data-act="chquote" data-id="${m.reply.id}"><b>${esc(m.reply.name)}</b>${esc(m.reply.text)}</div>` : ""}${m.image ? `<img class="cmi sk" draggable="false" src="${esc(m.thumb || m.image)}" alt="Photo" loading="lazy" decoding="async" data-act="chimg" data-src="${esc(m.image)}" data-th="${esc(m.thumb || "")}" ${m.thumb ? `data-full="${esc(m.image)}" onerror="thumbFail(this)"` : ""} onload="chImgLoad()">` : ""}${m.text ? (m.image ? `<span class="tx">${esc(m.text)}</span>` : esc(m.text)) : ""}<small>${chTime(m.at)}</small>${(Object.keys(m.rx || {}).length || isLast) ? `<div class="rxbar">${rxHTML(m)}${isLast ? `<span class="rxadd" data-act="chreact" data-id="${m.id}" aria-label="React">${RXADD}</span>` : ""}</div>` : ""}</div></div>`;
+  return `${sep}<div class="cmw ${m.mine ? "me" : ""} ${cont ? "" : "first"} ${Object.keys(m.rx || {}).length ? "hasrx" : ""} ${isLast ? "last" : ""}" data-id="${m.id}">${av}<div class="cmb ${m.image ? "hasimg" : ""}" data-act="chmenu" data-id="${m.id}">${m.album ? `<button class="fcref" data-act="crumb" data-id="${m.album.id}">↪ ${esc(m.album.title)}</button>` : ""}${!m.mine && !cont ? `<span class="nm" data-act="chprof" data-id="${m.id}" style="color:hsl(${chHue(m.u)} 55% 42%)">${esc(m.name)}</span>` : ""}${m.reply ? `<div class="rq" data-act="chquote" data-id="${m.reply.id}"><b>${esc(m.reply.name)}</b>${esc(m.reply.text)}</div>` : ""}${m.image ? `<img class="cmi sk" draggable="false" src="${esc(m.thumb || m.image)}" alt="Photo" loading="lazy" decoding="async" data-act="chimg" data-src="${esc(m.image)}" data-th="${esc(m.thumb || "")}" ${m.thumb ? `data-full="${esc(m.image)}" onerror="thumbFail(this)"` : ""} onload="chImgLoad()">` : ""}${m.text ? (m.image ? `<span class="tx">${esc(m.text)}</span>` : esc(m.text)) : ""}<small>${chTime(m.at)}</small>${(Object.keys(m.rx || {}).length || isLast) ? `<div class="rxbar">${rxHTML(m)}${isLast ? `<span class="rxadd" data-act="chreact" data-id="${m.id}" aria-label="React">${RXADD}</span>` : ""}</div>` : ""}</div></div>`;
 }
 function chDraw(scroll) {
   const box = $("chat"); if (!box) return;
@@ -2693,6 +2747,8 @@ ACT.chnophoto = () => { if (CH.photoUrl) URL.revokeObjectURL(CH.photoUrl); CH.ph
 ACT.chimg = d => { const o = document.createElement("div"); o.className = "chlb"; o.innerHTML = `<img src="${esc(d.th || d.src)}" alt="">`; if (d.th) { const f = new Image(); f.onload = () => { const im = o.querySelector("img"); if (im) { im.src = d.src; im.classList.add("ld"); } }; f.src = d.src; } o.onclick = () => o.remove(); document.body.appendChild(o); };
 ACT.chdown = () => { window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); };
 ACT.chunreply = () => { CH.reply = null; chBar(); };
+// V39: scrolling up to the top of the chat loads older messages by itself
+addEventListener("scroll", () => { if (scrollY < 80 && document.body.dataset.page === "chat" && CH.more && !CH.loading) { CH.loading = true; ACT.chmore().finally(() => { CH.loading = false; }); } }, { passive: true });
 ACT.chmore = async () => {
   const first = CH.msgs[0]; if (!first) return; const h0 = document.body.scrollHeight;
   try { const r = await api("chat_list", { before: first.id }); CH.more = !!r.more; chMerge(r.messages || []); chDraw(false); window.scrollTo(0, scrollY + document.body.scrollHeight - h0); } catch (e) { toast(e.message); }
@@ -2837,12 +2893,13 @@ ACT.chdel = async d => {
 };
 
 /* ---------- settings ---------- */
+ACT.setmode = d => { prefs.mode = d.v; try { localStorage.setItem("gv_mode", d.v); } catch {} applyTheme(); PAGES.settings(); };
 PAGES.settings = async function () {
   const canBrowser = typeof Notification !== "undefined" && !inTg;
   const browser = !canBrowser ? "not available here" : Notification.permission === "granted" ? "on" : Notification.permission === "denied" ? "blocked in the browser settings" : "asks when you turn it on";
   const on = me.notify !== false;
   app.innerHTML = `<div class="pad"><div class="box" style="padding:6px 20px 14px">
-    <div class="srow"><div>Mode<small>Auto follows your phone's light or dark setting</small></div><div class="seg"><button class="on" tabindex="-1" aria-pressed="true">Auto</button></div></div>
+    <div class="srow"><div>Mode<small>Auto follows your phone's light or dark setting</small></div><div class="seg">${["auto", "light", "dark"].map(v => `<button class="${prefs.mode === v ? "on" : ""}" data-act="setmode" data-v="${v}">${v[0].toUpperCase() + v.slice(1)}</button>`).join("")}</div></div>
     <div class="srow"><div>Notifications<small>New posts, rewards and messages: in the app, from the Telegram bot${canBrowser ? " and in your browser" : ""}</small></div><button class="switch ${on ? "on" : ""}" data-act="notify" aria-label="Notifications" aria-pressed="${on}"></button></div>
     <div class="nst">${on ? `In the app: on · Bot: on · Browser: ${browser}` : "Everything is off: no bot messages, no alert in the app, no browser alert"}</div></div>
     ${inTg ? "" : `<div class="box" style="padding:6px 20px"><button class="srow" data-act="logout"><span>Log out</span>${ic("out")}</button></div>`}
@@ -2937,7 +2994,7 @@ function clampPan() {
 }
 const vName = m => m.kind === "comm" || m.kind === "mine" ? [m.label, m.title].filter(Boolean).join(" · ") : (m.label || "");
 function drawViewer() {
-  const m = V.list[V.i]; if (!m) return; V.z = 1; V.x = V.y = 0; vpt.clear();
+  const m = V.list[V.i]; if (!m) return; drawArrows(); V.z = 1; V.x = V.y = 0; vpt.clear();
   const vid = m.type === "video";
   if (vid) $("viewer").classList.remove("bare"); // a video always shows its buttons
   $("viewer").classList.toggle("vid", vid); $("viewer").classList.toggle("mine", m.kind === "mine" || m.kind === "comm");
@@ -2964,6 +3021,14 @@ function drawInfo() {
   const m = V.list[V.i]; if (!m) return;
   const row = (a, b) => `<div class="ir"><span>${a}</span><span>${b}</span></div>`;
   $("vsheet").innerHTML = `${vName(m) ? `<h3>${esc(vName(m))}</h3>` : `<h3>Details</h3>`}${row("Type", m.type === "video" ? "Video" : "Photo")}${m.created_at ? row("Added", fmtDate(m.created_at)) : ""}${m.kind === "media" ? row("Views", short(m.views)) : ""}`;
+}
+function drawArrows() {
+  $("viewer").querySelectorAll(".varr").forEach(b => b.remove());
+  [[-1, "‹", "Previous"], [1, "›", "Next"]].forEach(([d, t, l]) => {
+    if (!V.list[V.i + d]) return;
+    const b = document.createElement("button"); b.className = "varr " + (d < 0 ? "l" : "r"); b.textContent = t; b.setAttribute("aria-label", l);
+    b.onclick = e => { e.stopPropagation(); step(d); }; $("viewer").appendChild(b);
+  });
 }
 function step(d) { const n = V.i + d; if (n < 0 || n >= V.list.length) return; V.i = n; drawViewer(); pingScreen(false); }
 function closeViewer() {
@@ -3159,9 +3224,10 @@ document.documentElement.lang = "en";
 
 /* V29: start-up cache. The last "init" answer (the member, folders, plans, settings, saved list) is kept in the phone, at most 30 KB, for 15 minutes:
    the app opens at once from it, then the fresh answer replaces it. It belongs to one member only and is removed at log out. */
-const BOOT_MAX = 30000, BOOT_TTL = 15 * 60e3;
+const BOOT_MAX = 30000, BOOT_TTL = 24 * 36e5;
 const bootKey = () => { const t = inTg ? String(tgUserId || "") : String(sess || (webAuth && webAuth.id) || ""); let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return String(h); };
 const stripUrls = o => JSON.stringify(o, (k, v) => (/_url$/.test(k) ? undefined : v));
+try { const l = document.createElement("link"); l.rel = "preconnect"; l.href = C.SUPABASE_URL; l.crossOrigin = ""; document.head.appendChild(l); } catch {}
 function bootSave(r) {
   try {
     const o = { k: bootKey(), t: Date.now(), me: r.me, categories: r.categories, plans: r.plans, settings: r.settings, unread: r.unread, favs: r.favs, server_time: r.server_time };
