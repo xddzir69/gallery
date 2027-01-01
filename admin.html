@@ -637,6 +637,9 @@
     </section>
 
     <!-- USER UPLOADS -->
+    <section id="t-errors" hidden><div class="hero"><h2>Errors</h2><span class="orn"></span></div>
+      <div class="card"><div class="row between"><h3 style="margin:0">App errors</h3><span><button class="btn gh xs" id="erRef">Refresh</button> <button class="btn gh xs" id="erCopy">Copy for Claude</button> <button class="btn dg xs" id="erClr">Clear</button></span></div><p class="sm mute" style="margin:8px 0">Short reports of real bugs sent by members' phones (latest 40). Shows the phone, page and message.</p><div id="erList"></div></div>
+    </section>
     <section id="t-reports" hidden><div class="hero"><h2>Reports</h2><span class="orn"></span></div>
       <div class="card"><div class="row between"><div class="chips" id="rpF"><button data-v="open" class="on">Open</button><button data-v="done">Handled</button><button data-v="all">All</button></div><span class="sm mute" id="rpC"></span></div><div id="rpList" style="margin-top:12px"></div></div>
     </section>
@@ -725,7 +728,6 @@
         <label class="ck" style="margin-bottom:12px"><input type="checkbox" id="avOn"> Auto views and likes are ON</label>
         <div class="cols"><label class="f"><span>Views: at least (per post, per day)</span><input type="number" id="avMin" min="0" max="1000"></label><label class="f"><span>Views: at most</span><input type="number" id="avMax" min="0" max="1000"></label><label class="f"><span>Likes: at least</span><input type="number" id="alMin" min="0" max="1000"></label><label class="f"><span>Likes: at most</span><input type="number" id="alMax" min="0" max="1000"></label></div>
         <button class="btn" id="avSave">Save</button> <span class="sm mute">Needs supabase_v27.sql</span></div>
-      <div class="card"><div class="row between"><h3 style="margin:0">App errors</h3><span><button class="btn gh xs" id="erRef">Refresh</button> <button class="btn gh xs" id="erCopy">Copy for Claude</button> <button class="btn dg xs" id="erClr">Clear</button></span></div><p class="sm mute" style="margin:8px 0">Short reports of real bugs sent by members' phones (latest 40). Shows the phone, page and message.</p><div id="erList"></div></div>
       <div class="card"><h3>File storage (Cloudflare R2)</h3><p class="sm mute" id="stInfo" style="margin-bottom:12px"></p>
         <div id="stUse" style="margin-bottom:14px"></div>
         <div class="row"><button class="btn gh" id="stTest">Test storage</button><button class="btn gh" id="stUseBtn">Refresh usage</button><button class="btn" id="stMove">Move old files to R2</button><button class="btn gh" id="stStop" hidden>Stop</button></div>
@@ -771,10 +773,10 @@ $("pass").addEventListener("keydown", e => { if (e.key === "Enter") $("loginBtn"
 $("logoutBtn").onclick = async () => { await sb.auth.signOut(); refreshUI(); };
 
 /* tabs */
-const TABS = [["dash", "chart", "Dashboard"], ["upload", "up", "Upload"], ["structure", "tree", "Structure"], ["media", "img", "Data"], ["cats", "grid", "Category"], ["trash", "trash", "Recycle bin"], ["reports", "flag", "Reports"], ["schedule", "cal", "Schedule"], ["live", "live", "Live screen"], ["users", "user", "Users"], ["tickets", "ticket", "Support chats"], ["uploads", "folder", "Member posts"], ["premium", "crown", "Plans and codes"], ["notify", "bell", "Announce"], ["flow", "sliders", "Preview flow"], ["chat", "chat", "Community chat"], ["settings", "sliders", "Settings"]];
+const TABS = [["dash", "chart", "Dashboard"], ["upload", "up", "Upload"], ["structure", "tree", "Structure"], ["media", "img", "Data"], ["cats", "grid", "Category"], ["trash", "trash", "Recycle bin"], ["reports", "flag", "Reports"], ["errors", "flag", "Errors"], ["schedule", "cal", "Schedule"], ["live", "live", "Live screen"], ["users", "user", "Users"], ["tickets", "ticket", "Support chats"], ["uploads", "folder", "Member posts"], ["premium", "crown", "Plans and codes"], ["notify", "bell", "Announce"], ["flow", "sliders", "Preview flow"], ["chat", "chat", "Community chat"], ["settings", "sliders", "Settings"]];
 const GV = { get(k, d) { try { return JSON.parse(localStorage.getItem("gva_" + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem("gva_" + k, JSON.stringify(v)); } catch { /* private mode */ } } };
 function buildTabs() {
-  const GROUPS = [["Overview", ["dash"]], ["Content", ["upload", "schedule", "structure", "media", "cats", "flow", "trash"]], ["People", ["live", "users", "chat", "tickets", "uploads", "reports"]], ["Premium", ["premium"]], ["System", ["notify", "settings"]]];
+  const GROUPS = [["Overview", ["dash"]], ["Content", ["upload", "schedule", "structure", "media", "cats", "flow", "trash"]], ["People", ["live", "users", "chat", "tickets", "uploads", "reports", "errors"]], ["Premium", ["premium"]], ["System", ["notify", "settings"]]];
   const cur = document.querySelector(".tab.on")?.dataset.t, pins = GV.get("pins", []), shut = GV.get("shut", []);
   $("tabs").innerHTML = GROUPS.map(([g, ks]) => `<div class="gw ${shut.includes(g) && !ks.includes(cur) ? "closed" : ""}"><button class="grp" data-g="${g}">${g}<i></i></button><div class="gb">` + ks.map(k => { const [, i, l] = TABS.find(t => t[0] === k); return `<button class="tab ${k === cur ? "on" : ""}" data-t="${k}">${ic(i)}<span class="lb">${l}</span>${k === "tickets" ? '<span class="bd" id="tkBd" hidden></span>' : ""}${k === "uploads" ? '<span class="bd" id="uuBd" hidden></span>' : ""}${k === "settings" ? '<span class="bd" id="stBd" hidden></span>' : ""}<span class="pst ${pins.includes(k) ? "on" : ""}" data-pin="${k}" title="Pin to shortcuts">★</span></button>`; }).join("") + "</div></div>").join("");
   drawShortcuts();
@@ -827,7 +829,7 @@ function show(t) {
   document.querySelector(`.tab[data-t="${t}"]`)?.closest(".gw")?.classList.remove("closed"); noteRecent(t); drawShortcuts();
   document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== "t-" + t);
   clearInterval(tkTimer);
-  ({ dash: loadDash, reports: loadReports, media: () => loadMedia(true), cats: loadCats, structure: loadStructure, trash: loadTrash, schedule: loadSchedule, live: () => { loadLive(); tkTimer = setInterval(loadLive, 2500); }, users: loadUsers, premium: loadPremium, notify: loadNotify, tickets: () => { emptyThread(); loadTickets(); tkTimer = setInterval(() => { loadTickets(); if (tkOpen && !($("tkR") && $("tkR").value)) openTicket(tkOpen, true); }, 8000); }, uploads: () => loadUU(true), flow: loadFlow, chat: () => { loadChatAdmin(); loadChatNumbers(); tkTimer = setInterval(drawChatAdmin, 6000); }, settings: loadSettings }[t] || (() => {}))();
+  ({ dash: loadDash, errors: loadErrors, reports: loadReports, media: () => loadMedia(true), cats: loadCats, structure: loadStructure, trash: loadTrash, schedule: loadSchedule, live: () => { loadLive(); tkTimer = setInterval(loadLive, 2500); }, users: loadUsers, premium: loadPremium, notify: loadNotify, tickets: () => { emptyThread(); loadTickets(); tkTimer = setInterval(() => { loadTickets(); if (tkOpen && !($("tkR") && $("tkR").value)) openTicket(tkOpen, true); }, 8000); }, uploads: () => loadUU(true), flow: loadFlow, chat: () => { loadChatAdmin(); loadChatNumbers(); tkTimer = setInterval(drawChatAdmin, 6000); }, settings: loadSettings }[t] || (() => {}))();
   scrollTo(0, 0);
 }
 $("tabs").onclick = e => {
@@ -2453,6 +2455,9 @@ $("msSave").onclick = async () => {
 $("setUpSave").onclick = async () => { const r = await Promise.all([setSetting("user_upload_on", $("setUp").checked ? "1" : "0"), setSetting("community_on", $("setComm").checked ? "1" : "0"), setSetting("community_auto", $("setCommAuto").checked ? "1" : "0"), setSetting("user_upload_premium_only", $("setUpPrem").value), setSetting("user_file_max_mb", Math.min(100, Math.max(1, num($("setFileMb").value) || 20))), setSetting("user_folder_max_mb", Math.min(500, Math.max(1, num($("setFolderMb").value) || 50))), setSetting("popup_seconds", Math.min(10, Math.max(2, num($("setPop").value) || 5)))]); toast(r.some(x => x.error) ? "Error saving" : "Saved"); };
 async function loadErrors() {
   const { data, error } = await sb.from("client_errors").select("*").order("created_at", { ascending: false }).limit(40);
+  const ids = [...new Set((data || []).map(e => e.tg_id).filter(Boolean))], who = {};
+  if (ids.length) (await sb.from("profiles").select("tg_id,first_name,username").in("tg_id", ids)).data?.forEach(p => who[p.tg_id] = (p.first_name || "Member") + (p.username ? " @" + p.username : ""));
+  (data || []).forEach(e => e.msg = (e.tg_id ? (who[e.tg_id] || "Member") + " (" + e.tg_id + "): " : "") + (e.msg || ""));
   $("erList").innerHTML = error ? `<p class="mute sm">${esc(error.message)} (run supabase_v27.sql)</p>` : (data || []).map(e => `<div class="line" style="padding:8px 0"><div class="sm"><b>${esc(e.v || "")}</b> · ${esc(e.page || "")} · ${esc(e.ctx || "")} · ${ago(e.created_at)} ago</div><div style="word-break:break-word">${esc(e.msg || "")}</div><div class="mute sm" style="word-break:break-word">${esc((e.ua || "").replace(/^Mozilla\/5\.0 /, ""))}</div></div>`).join("") || '<p class="mute sm">No errors reported. 🎉</p>';
 }
 $("erCopy").onclick = async () => {

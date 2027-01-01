@@ -1123,24 +1123,19 @@ body { display: none !important; }
   .cmrep { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--mute); padding: 6px 4px; }
   .cmrep button { color: var(--gold); font-weight: 700; }
   .allbtn { background: var(--card) !important; box-shadow: none !important; border: 1px solid var(--line2) !important; color: var(--text) !important; }
-  .varr { position: absolute; top: 50%; margin-top: -20px; z-index: 6; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0,0,0,.45); color: #fff; font-size: 26px; line-height: 1; }
-  .varr.l { left: 8px; } .varr.r { right: 8px; }
-  #viewer.bare .varr { animation: varr 2s forwards; }
-  @keyframes varr { 0%, 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
-  /* V39: Invite + Plans pages */
-  body[data-page="referral"] .pad > *, body[data-page="plans"] .pad > * { margin-bottom: 16px; }
-  body[data-page="referral"] .rv, body[data-page="plans"] .pc2 { background: #141418; color: #F5EFDF; border: 1px solid #C9A24E; border-radius: 26px; padding: 22px 18px; box-shadow: inset 0 0 0 4px #141418, inset 0 0 0 5px rgba(201,162,78,.45); }
-  body[data-page="referral"] .rv :is(b, h2, h3, .big), body[data-page="plans"] .pc2 :is(b, h2, h3, .t) { color: #F1D58A; }
-  body[data-page="referral"] .rv :is(small, p, span), body[data-page="plans"] .pc2 :is(small, p, .sub, .s) { color: #D8D0BC; }
-  body[data-page="referral"] .sec, body[data-page="plans"] .sec { font-family: var(--body); font-weight: 700; font-size: 18px; text-transform: none; letter-spacing: 0; display: flex; align-items: center; gap: 12px; margin-top: 8px; }
-  body[data-page="referral"] .sec::after, body[data-page="plans"] .sec::after { content: ""; flex: 1; height: 1px; background: var(--line2); }
-  /* V39: one text style everywhere: bold titles, lighter small text */
-  h1, h2, h3, .sec, #pgtitle, .svh2 b { font-family: var(--body); font-weight: 700; letter-spacing: 0; }
-  small, .mute { font-weight: 400; }
-  .fci { background: var(--card); border: 1px solid var(--line2); border-radius: 16px; padding: 10px 14px; margin-bottom: 8px; word-break: break-word; }
-  .fci b { display: block; color: var(--gold); } .fcf { display: flex; gap: 8px; } .fcf input { flex: 1; min-width: 0; }
-  .fcref { display: block; border: 0; background: none; padding: 0 0 4px; color: var(--gold); font-weight: 700; }
-  .tvw { margin-left: auto; margin-right: 8px; font-style: normal; font-weight: 700; color: var(--gold); white-space: nowrap; }
+  /* V40 */
+  #viewer .vcap, #viewer #vinfo, #viewer #vcnt, #viewer #vsheet { display: none; }
+  #viewer.bare .vtop, #viewer.bare .vnav { opacity: 1; pointer-events: auto; }
+  #viewer .vnav { background: rgba(0,0,0,.45); color: #fff; }
+  .wfab { bottom: calc(190px + env(safe-area-inset-bottom, 0px)); }
+  .fcm .chat.cm { padding: 0; min-height: 0; }
+  .fcm .fcf { padding-right: 70px; } .fcm .fcf input { background: var(--card); color: inherit; border: 1px solid var(--line2); border-radius: 999px; padding: 12px 18px; }
+  .fcre { padding: 6px 14px; margin-bottom: 6px; border-left: 3px solid var(--gold); }
+  .fcref { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; color: inherit; background: rgba(127,127,127,.18); border-left: 3px solid currentColor; border-radius: 10px; padding: 6px 10px; margin-bottom: 6px; }
+  .fcref img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; } .fcref small { display: block; opacity: .75; }
+  :has(> .by) > .by b { font-size: 16px; color: var(--gold); text-shadow: 0 0 10px rgba(255,205,90,.6); }
+  :has(> .by) { background-image: linear-gradient(90deg, rgba(201,162,78,.22), transparent 70%); }
+  :has(> .by) > button:first-child { border-radius: 50%; box-shadow: 0 0 0 2px var(--gold), 0 0 14px rgba(255,205,90,.8); }
 </style>
 </head>
 <body>
@@ -1367,7 +1362,20 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 function setOffline(off) { const el = document.getElementById("offline"); if (el) el.hidden = !off; }
 addEventListener("offline", () => setOffline(true)); addEventListener("online", () => setOffline(false));
 /* every call has a timeout (reads 15 s, writes 25 s); a read that fails on the network is tried once more; errors say what really happened */
+// V41: pages already opened come from memory for 5 minutes; any change made by the member empties it
+const MEM = new Map(), MEM_TTL = 5 * 60e3;
+const MEM_READ = /^(home|list|album_get|comm_list|comm_get|fav_list|my_list|my_limits|referrals|daily_info|task_info)$/;
+const MEM_WRITE = /^(fav_toggle|fav_clear|my_post_(create|edit|delete)|comm_(react|comment_add|comment_delete|comment_react)|redeem|daily_claim|profile_update|block_user|unblock_user|app_logout|report_create)$/;
 async function api(action, data = {}, opts = {}) {
+  if (MEM_WRITE.test(action)) { MEM.clear(); try { return await apiNet(action, data, opts); } finally { MEM.clear(); } }
+  if (!MEM_READ.test(action)) return apiNet(action, data, opts);
+  const key = action + JSON.stringify(data), hit = MEM.get(key);
+  if (hit && Date.now() - hit.at < MEM_TTL) return structuredClone(hit.v);
+  const v = await apiNet(action, data, opts);
+  MEM.set(key, { at: Date.now(), v: structuredClone(v) }); if (MEM.size > 60) MEM.delete(MEM.keys().next().value);
+  return v;
+}
+async function apiNet(action, data = {}, opts = {}) {
   const t0 = performance.now(), read = READS.has(action);
   for (let attempt = 0; ; attempt++) {
     const ctl = typeof AbortController !== "undefined" && !opts.keepalive ? new AbortController() : null, to = ctl ? setTimeout(() => ctl.abort(), opts.timeout || (read ? 15000 : 25000)) : 0;
@@ -1409,6 +1417,15 @@ const nameOf = p => p.display_name || [p.first_name, p.last_name].filter(Boolean
 const initial = s => (String(s || "U").trim()[0] || "U").toUpperCase();
 
 /* ---------- live screen (lets the admin see which page a member is on) ---------- */
+// counts up on the Home page as the total grows
+function showViews(v) {
+  if (!v) return;
+  const el = document.querySelector("#app .tvw"), from = Number(settings.total_views) || Number(v), to = Number(v); settings.total_views = v;
+  if (!el) return;
+  const t0 = performance.now(), tick = t => { const k = Math.min(1, (t - t0) / 1200); el.textContent = "Total views " + Math.round(from + (to - from) * k).toLocaleString("en-US"); if (k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+setInterval(() => { if (document.visibilityState === "visible" && document.querySelector("#app .tvw")) api("ping", { screen: "Home" }).then(r => showViews(r.total_views)).catch(() => {}); }, 20000);
 const SCREEN_NAME = { home: "Home", explore: "Explore", chat: "Community chat", premium: "Premium", profile: "Profile", edit: "Edit profile", saved: "Saved", plans: "Premium plans", referral: "Invite and earn", tickets: "Support", ticket: "Support chat", ticketnew: "New support message", settings: "Settings", notifs: "Notifications", space: "Dashboard", topic: "Topic" };
 /* ---------- live mirror: a small snapshot of what this member is looking at, for the admin's Live screen ---------- */
 function liveState() {
@@ -1421,7 +1438,7 @@ function liveState() {
 function pingScreen(ev) {
   if (!me) return; const t = stack[stack.length - 1]; if (!t) return;
   const inFolder = t.r === "album"; // inside a folder: still online (the "Opened folder" line is written by the server when it opens)
-  api("ping", { screen: inFolder ? "Folder" : (SCREEN_NAME[t.r] || t.r), detail: inFolder ? String(t.p?.title || "") : "", state: liveState(), ev: ev && !inFolder ? 1 : 0 }).then(r => setWatch(!!r?.watch)).catch(() => {});
+  api("ping", { screen: inFolder ? "Folder" : (SCREEN_NAME[t.r] || t.r), detail: inFolder ? String(t.p?.title || "") : "", state: liveState(), ev: ev && !inFolder ? 1 : 0 }).then(r => (showViews(r.total_views), r)).then(r => setWatch(!!r?.watch)).catch(() => {});
 }
 /* V15 live screen view: only while an admin is watching this member, send a copy of this app's own page every 2s.
    Typed text, support chats, payments and profile edit are never sent. */
@@ -1474,13 +1491,13 @@ function dropKept(e) { kept.delete(e); if (e.keep) { e.keep.observers.forEach(o 
 /* Pages stay alive: when you leave a page (sub page or tab) its list, scroll place and loaded pages are kept and come back untouched,
    so changing page never reloads. A tab is rebuilt only after 10 minutes, after the app was away for 5 minutes, after something important
    changed (code redeemed, profile edited, post created ...) or when you tap the tab you are already on. */
-const tabStacks = {}, tabAt = {}, CACHED_TABS = ["home", "explore", "premium", "profile"], TAB_TTL = 10 * 60 * 1000;
+const tabStacks = {}, tabAt = {}, CACHED_TABS = ["home", "explore", "premium", "profile"], TAB_TTL = 30 * 60 * 1000;
 function keepPage(e) { if (e && !e.keep && app.childNodes.length) { e.keep = { nodes: [...app.childNodes], observers, timers, viewIO, y: window.scrollY }; observers = []; timers = []; viewIO = null; app.replaceChildren(); kept.add(e); while (kept.size > 6) dropKept(kept.values().next().value); } }
 function dropTabCache() { Object.keys(tabStacks).forEach(k => { tabStacks[k].forEach(dropKept); delete tabStacks[k]; }); }
 function nav(r, p = {}, noHist) {
   if (TABS.includes(r)) {
     const top = stack[stack.length - 1], curTab = stack[0] && stack[0].r;
-    if (r === curTab) stack.forEach(dropKept);
+    if (r === curTab) { MEM.clear(); stack.forEach(dropKept); } // tapping the open tab again = fresh
     else if (top && CACHED_TABS.includes(curTab)) { keepPage(top); tabStacks[curTab] = stack.slice(); }
     else stack.forEach(dropKept);
     if (!noHist && tabHist[tabHist.length - 1] !== r) { tabHist.push(r); if (tabHist.length > 30) tabHist.shift(); }
@@ -2013,7 +2030,7 @@ function drawSpot(sp) {
 }
 PAGES.home = async function () {
   app.innerHTML = `<div class="pad"><div id="spot"></div><div id="tkbar"></div>
-    <button class="allbtn" data-act="go" data-r="allfolders"><span class="ai">${ic("folder")}</span><span class="at"><b>All Folders</b></span>${settings.total_views ? `<em class="tvw">${short(Number(settings.total_views))} views</em>` : ""}<span class="ag">${ic("next")}</span></button>
+    <button class="allbtn" data-act="go" data-r="allfolders"><span class="ai">${ic("folder")}</span><span class="at"><b>All Folders</b></span>${settings.total_views ? `<em class="tvw">Total views ${Number(settings.total_views).toLocaleString("en-US")}</em>` : ""}<span class="ag">${ic("next")}</span></button>
     <div class="sec">Latest</div><div id="hl2"></div></div>`;
   mountList($("hl2"), { src: "feed", grid: "g2", fetch: (p, s) => api("list", { sort: "new", deep: true, feed: "home", page: p, size: s }), empty: "<b>Nothing here yet</b>New folders will appear here." });
   homeTaskBar();
@@ -2613,16 +2630,22 @@ const chDay = s => { const d = new Date(s), t = new Date(), y = new Date(Date.no
 async function folderComments(id) {
   if (settings.chat_on === "0") return;
   const box = document.createElement("div"); box.className = "pad fcm";
-  box.innerHTML = `<div class="sec">Comments</div><div class="fcl"></div><div class="fcf"><input maxlength="500" placeholder="Write a comment"><button class="btn sm">Send</button></div>`;
+  box.innerHTML = `<div class="sec">Comments</div><div class="chat cm fcl"></div><div class="fcre" hidden></div><div class="fcf"><input maxlength="500" placeholder="Write a comment"><button class="btn sm">Send</button></div>`;
   app.appendChild(box);
-  const list = box.querySelector(".fcl"), inp = box.querySelector("input");
+  const list = box.querySelector(".fcl"), inp = box.querySelector("input"), re = box.querySelector(".fcre");
+  CH.msgs = []; CH.reply = null;
+  box.draw = () => {
+    CH.lastOf = new Map(CH.msgs.map(m => [m.u, m.id]));
+    list.innerHTML = CH.msgs.map((m, i) => chRow({ ...m, album: null }, CH.msgs[i - 1])).join("") || `<div class="mute">No comments yet</div>`;
+  };
+  box.reply = () => { re.hidden = !CH.reply; re.textContent = CH.reply ? `↪ ${CH.reply.name}: ${CH.reply.text}  ✕` : ""; if (CH.reply) inp.focus(); };
+  re.onclick = () => { CH.reply = null; box.reply(); };
   const load = async () => {
-    const r = await api("chat_list", { album_id: id }); CH.msgs = (r.messages || []).slice().sort((x, y) => x.id - y.id);
-    list.innerHTML = CH.msgs.map(m => `<div class="fci"><b data-act="chprof" data-id="${m.id}">${esc(m.name)}</b><span>${esc(m.text || "Photo")}</span></div>`).join("") || `<div class="mute">No comments yet</div>`;
+    const r = await api("chat_list", { album_id: id }); CH.msgs = (r.messages || []).slice().sort((x, y) => x.id - y.id); box.draw();
   };
   box.querySelector("button").onclick = async () => {
     const t = inp.value.trim(); if (!t) return;
-    try { await api("chat_send", { text: t, album_id: id }); inp.value = ""; await load(); } catch (e) { toast(e.message); }
+    try { await api("chat_send", { text: t, album_id: id, reply_to: CH.reply?.id || null }); inp.value = ""; CH.reply = null; box.reply(); await load(); } catch (e) { toast(e.message); }
   };
   load().catch(() => {});
 }
@@ -2633,9 +2656,10 @@ function chRow(m, prev) {
   const sep = gap ? `<div class="cmd">${chStamp(m.at)}</div>` : "";
   const isLast = !!CH.lastOf && CH.lastOf.get(m.u) === m.id; // V21: the react button sits on the newest message of every member
   const av = m.mine ? "" : cont ? '<span class="sp"></span>' : `<span class="av" data-act="chprof" data-id="${m.id}" style="${m.avatar ? `background-image:url('${esc(m.avatar)}')` : `background:hsl(${chHue(m.u)} 45% 42%)`}">${m.avatar ? "" : esc(initial(m.name))}</span>`;
-  return `${sep}<div class="cmw ${m.mine ? "me" : ""} ${cont ? "" : "first"} ${Object.keys(m.rx || {}).length ? "hasrx" : ""} ${isLast ? "last" : ""}" data-id="${m.id}">${av}<div class="cmb ${m.image ? "hasimg" : ""}" data-act="chmenu" data-id="${m.id}">${m.album ? `<button class="fcref" data-act="crumb" data-id="${m.album.id}">↪ ${esc(m.album.title)}</button>` : ""}${!m.mine && !cont ? `<span class="nm" data-act="chprof" data-id="${m.id}" style="color:hsl(${chHue(m.u)} 55% 42%)">${esc(m.name)}</span>` : ""}${m.reply ? `<div class="rq" data-act="chquote" data-id="${m.reply.id}"><b>${esc(m.reply.name)}</b>${esc(m.reply.text)}</div>` : ""}${m.image ? `<img class="cmi sk" draggable="false" src="${esc(m.thumb || m.image)}" alt="Photo" loading="lazy" decoding="async" data-act="chimg" data-src="${esc(m.image)}" data-th="${esc(m.thumb || "")}" ${m.thumb ? `data-full="${esc(m.image)}" onerror="thumbFail(this)"` : ""} onload="chImgLoad()">` : ""}${m.text ? (m.image ? `<span class="tx">${esc(m.text)}</span>` : esc(m.text)) : ""}<small>${chTime(m.at)}</small>${(Object.keys(m.rx || {}).length || isLast) ? `<div class="rxbar">${rxHTML(m)}${isLast ? `<span class="rxadd" data-act="chreact" data-id="${m.id}" aria-label="React">${RXADD}</span>` : ""}</div>` : ""}</div></div>`;
+  return `${sep}<div class="cmw ${m.mine ? "me" : ""} ${cont ? "" : "first"} ${Object.keys(m.rx || {}).length ? "hasrx" : ""} ${isLast ? "last" : ""}" data-id="${m.id}">${av}<div class="cmb ${m.image ? "hasimg" : ""}" data-act="chmenu" data-id="${m.id}">${m.album ? `<button class="fcref" data-act="crumb" data-id="${m.album.id}">${m.album.thumb ? `<img src="${esc(m.album.thumb)}" alt="">` : ""}<span><b>${esc(m.album.title)}</b><small>Folder</small></span></button>` : ""}${!m.mine && !cont ? `<span class="nm" data-act="chprof" data-id="${m.id}" style="color:hsl(${chHue(m.u)} 55% 42%)">${esc(m.name)}</span>` : ""}${m.reply ? `<div class="rq" data-act="chquote" data-id="${m.reply.id}"><b>${esc(m.reply.name)}</b>${esc(m.reply.text)}</div>` : ""}${m.image ? `<img class="cmi sk" draggable="false" src="${esc(m.thumb || m.image)}" alt="Photo" loading="lazy" decoding="async" data-act="chimg" data-src="${esc(m.image)}" data-th="${esc(m.thumb || "")}" ${m.thumb ? `data-full="${esc(m.image)}" onerror="thumbFail(this)"` : ""} onload="chImgLoad()">` : ""}${m.text ? (m.image ? `<span class="tx">${esc(m.text)}</span>` : esc(m.text)) : ""}<small>${chTime(m.at)}</small>${(Object.keys(m.rx || {}).length || isLast) ? `<div class="rxbar">${rxHTML(m)}${isLast ? `<span class="rxadd" data-act="chreact" data-id="${m.id}" aria-label="React">${RXADD}</span>` : ""}</div>` : ""}</div></div>`;
 }
 function chDraw(scroll) {
+  const fc = document.querySelector("#app .fcm"); if (fc) return fc.draw();
   const box = $("chat"); if (!box) return;
   const atEnd = innerHeight + scrollY >= document.body.scrollHeight - 160;
   CH.lastOf = new Map(); CH.msgs.forEach(m => CH.lastOf.set(m.u, m.id));
@@ -2770,7 +2794,7 @@ ACT.chmenu = d => {
     ${m.text ? `<button class="srow" data-act="chcopy" data-id="${m.id}"><span>Copy text</span>${ic("copy")}</button>` : ""}
     ${m.mine ? `<button class="srow" data-act="chdel" data-id="${m.id}"><span style="color:var(--bad,#E5484D)">Delete message</span>${ic("trash")}</button>` : ""}`);
 };
-function chStartReply(m) { CH.reply = { id: m.id, name: m.name, text: m.text.slice(0, 90) || "Photo", img: m.image ? (m.thumb || m.image) : "" }; chBar(); $("chT")?.focus(); }
+function chStartReply(m) { CH.reply = { id: m.id, name: m.name, text: m.text.slice(0, 90) || "Photo", img: m.image ? (m.thumb || m.image) : "" }; document.querySelector("#app .fcm")?.reply(); chBar(); $("chT")?.focus(); }
 /* Messenger style: drag a message to the right, let go, and it becomes the reply. Works with a finger or a mouse. */
 (function () {
   let g = null; const MAX = 90, TRIG = 56;
@@ -2994,7 +3018,7 @@ function clampPan() {
 }
 const vName = m => m.kind === "comm" || m.kind === "mine" ? [m.label, m.title].filter(Boolean).join(" · ") : (m.label || "");
 function drawViewer() {
-  const m = V.list[V.i]; if (!m) return; drawArrows(); V.z = 1; V.x = V.y = 0; vpt.clear();
+  const m = V.list[V.i]; if (!m) return; V.z = 1; V.x = V.y = 0; vpt.clear();
   const vid = m.type === "video";
   if (vid) $("viewer").classList.remove("bare"); // a video always shows its buttons
   $("viewer").classList.toggle("vid", vid); $("viewer").classList.toggle("mine", m.kind === "mine" || m.kind === "comm");
@@ -3021,14 +3045,6 @@ function drawInfo() {
   const m = V.list[V.i]; if (!m) return;
   const row = (a, b) => `<div class="ir"><span>${a}</span><span>${b}</span></div>`;
   $("vsheet").innerHTML = `${vName(m) ? `<h3>${esc(vName(m))}</h3>` : `<h3>Details</h3>`}${row("Type", m.type === "video" ? "Video" : "Photo")}${m.created_at ? row("Added", fmtDate(m.created_at)) : ""}${m.kind === "media" ? row("Views", short(m.views)) : ""}`;
-}
-function drawArrows() {
-  $("viewer").querySelectorAll(".varr").forEach(b => b.remove());
-  [[-1, "‹", "Previous"], [1, "›", "Next"]].forEach(([d, t, l]) => {
-    if (!V.list[V.i + d]) return;
-    const b = document.createElement("button"); b.className = "varr " + (d < 0 ? "l" : "r"); b.textContent = t; b.setAttribute("aria-label", l);
-    b.onclick = e => { e.stopPropagation(); step(d); }; $("viewer").appendChild(b);
-  });
 }
 function step(d) { const n = V.i + d; if (n < 0 || n >= V.list.length) return; V.i = n; drawViewer(); pingScreen(false); }
 function closeViewer() {
@@ -3065,7 +3081,7 @@ $("vinfo").onclick = () => { const s = $("vsheet"); if (!s.classList.contains("o
       if (tap) {
         const now = Date.now();
         if (now - lastTap < 300) { clearTimeout(tapT); lastTap = 0; V.z = 2.6; V.x = -(e.clientX - innerWidth / 2) * 1.6; V.y = -(e.clientY - innerHeight / 2) * 1.6; clampPan(); setT(true); }
-        else { lastTap = now; tapT = setTimeout(() => $("viewer").classList.toggle("bare"), 290); }
+        else lastTap = now;
       }
     }
     vg = null;
