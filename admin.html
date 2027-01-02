@@ -435,6 +435,7 @@
   .pkvx { margin-top: 4px; font-size: 11px; color: var(--mute); text-decoration: underline; }
   .thc .thbar { height: 8px; border-radius: 5px; background: var(--line); overflow: hidden; margin: 10px 0 4px; } .thc .thbar i { display: block; height: 100%; background: var(--metal); border-radius: 5px; transition: width .3s; }
   .thc .thn { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 12px 0; } .thc .thn > div { padding: 10px 12px; border-radius: 12px; background: var(--card2); border: 1px solid var(--line); } .thc .thn b { display: block; font-size: 22px; font-family: "Cormorant Garamond", Georgia, serif; } .thc .thn span { font-size: 11.5px; color: var(--mute); } .thc .thn .warn { border-color: color-mix(in srgb, var(--gold) 60%, transparent); }
+  #uuBulk, .usk { display: none !important; } /* approve straight from each post */
 </style>
 </head>
 <body>
@@ -516,7 +517,7 @@
         <div class="dz" id="dz">Drop files here or click to choose<input type="file" id="files" accept="image/*,video/*" multiple hidden></div>
         <div class="tg" id="upPrev"></div></div>
       <div class="card"><div class="step"><h3>Access and notification</h3></div>
-        <div class="cols"><label class="f"><span>Access for these files</span><select id="upAccess"><option value="public">Public</option><option value="lite">Rose (Lite)</option><option value="expensive">Royal (Expensive)</option></select></label></div>
+        <div class="cols"><label class="f"><span>Access for these files</span><select id="upAccess"><option value="public">Public</option><option value="lite">Rose (Lite)</option></select></label></div>
         <div class="row" style="margin:6px 0 16px"><label class="ck"><input type="checkbox" id="upNotif" checked> Send an in-app notification</label><label class="ck"><input type="checkbox" id="upPush"> Also push to Telegram</label></div>
         <div class="row" style="margin:-6px 0 16px;gap:10px"><label class="btn gh xs" style="cursor:pointer">Choose my own HD picture for Telegram<input type="file" accept="image/*" id="upHd" hidden></label><img id="upHdPrev" alt="" hidden style="height:54px;border-radius:8px"><button class="btn gh xs" id="upHdClr" hidden>Remove</button><span class="sm mute" id="upHdInfo">Optional. Without it the folder's small thumbnail is sent (blurred for Rose/Royal). A picture you choose here is sent as you made it, not blurred.</span></div>
         <button class="btn bigap" id="upBtn">Upload</button>
@@ -535,7 +536,7 @@
       <div class="card" id="dPins" hidden></div>
       <div class="card"><div class="row"><input type="search" id="mQ" placeholder="Search a name or number (F3, P12, V7)" style="flex:1;min-width:200px"><button class="btn" id="mGo">Search</button><button class="btn gh" id="mClr">Clear</button></div><div class="crumbs" id="mCrumbs" style="margin:12px 0 0"></div></div>
       <div id="mBulk" class="bulk" hidden><b id="mSelN">0 selected</b><button class="btn xs" id="bMove">Move…</button>
-        <select id="bAcc" style="width:auto"><option value="public">Public</option><option value="lite">Rose</option><option value="expensive">Royal</option></select><button class="btn xs" id="bAccGo">Set access</button>
+        <select id="bAcc" style="width:auto"><option value="public">Public</option><option value="lite">Rose</option></select><button class="btn xs" id="bAccGo">Set access</button>
         <button class="btn xs" id="bFree" title="Stays open to everyone even inside a Premium folder">Open to everyone</button><button class="btn gh xs" id="bUnfree">Follow the folder</button>
         <select id="bFit" style="width:auto"><option value="auto">Full screen: Auto</option><option value="fit">Full screen: whole picture</option><option value="fill">Full screen: fill</option></select><button class="btn xs" id="bFitGo">Set</button>
         <button class="btn dg xs" id="bDel">Move to recycle bin</button><button class="btn gh xs" id="bClr">Clear</button></div>
@@ -562,7 +563,7 @@
         <div class="dest">
           <div class="dcol"><label>Folder name</label><input type="text" id="scTitle" placeholder="Folder title, e.g. Weekend special"><label style="margin-top:10px">Live on</label><div class="inl" style="margin:0"><input type="date" id="scDate" aria-label="Date"><input type="time" id="scTime" aria-label="Time"></div></div>
           <div class="dcol"><label>Category</label><div class="inl"><input type="text" id="scCatNew" placeholder="New category title"><button class="btn xs" id="scCatAdd">Create</button></div><select id="scCat"></select></div>
-          <div class="dcol"><label>Inside folder (optional)</label><select id="scParent"></select><label style="margin-top:10px">Access</label><select id="scAccess"><option value="public">Public</option><option value="lite">Rose (Lite)</option><option value="expensive">Royal (Expensive)</option></select></div>
+          <div class="dcol"><label>Inside folder (optional)</label><select id="scParent"></select><label style="margin-top:10px">Access</label><select id="scAccess"><option value="public">Public</option><option value="lite">Rose (Lite)</option></select></div>
         </div>
         <div class="dz" id="scDz" style="margin-top:12px">Drop files here or click to choose<input type="file" id="scFiles" accept="image/*,video/*" multiple hidden></div><div class="tg" id="scPrev"></div>
         <div class="row" style="margin-bottom:12px"><label class="ck"><input type="checkbox" id="scNotif" checked> Send the in-app “new post” notification when it goes live</label><label class="ck"><input type="checkbox" id="scPush"> Also push to Telegram</label></div>
@@ -606,7 +607,7 @@
       <div class="kts" id="pNow" style="margin-bottom:16px"></div>
       <div class="card"><div class="row between" style="margin-bottom:12px"><h3 style="margin:0">Plans</h3><button class="btn xs" id="plAdd">+ New plan</button></div><div class="plg" id="plList"></div></div>
       <div class="card"><h3>Unlock codes</h3>
-        <div class="cols"><label class="f"><span>Tier</span><select id="cgT"><option value="lite">Rose (Lite)</option><option value="expensive">Royal (Expensive)</option></select></label><label class="f"><span>How many</span><input type="number" id="cgN" value="5" min="1" max="100"></label><label class="f"><span>Days</span><input type="number" id="cgD" value="7" min="1"></label></div>
+        <div class="cols"><label class="f"><span>Tier</span><select id="cgT"><option value="lite">Rose (Lite)</option></select></label><label class="f"><span>How many</span><input type="number" id="cgN" value="5" min="1" max="100"></label><label class="f"><span>Days</span><input type="number" id="cgD" value="7" min="1"></label></div>
         <details class="mored"><summary>More options</summary><div class="cols" style="margin-top:10px"><label class="f"><span>Uses per code</span><input type="number" id="cgU" value="1" min="1"></label><label class="f"><span>Expires (optional)</span><input type="date" id="cgE"></label><label class="f"><span>Note</span><input type="text" id="cgNote"></label></div></details>
         <button class="btn" id="cgGo" style="margin-top:12px">Generate codes</button>
         <div class="row between" style="margin:18px 0 8px"><div class="chips" id="cFilter"><button data-v="unused" class="on">Unused</button><button data-v="used">Used</button><button data-v="all">All</button></div><button class="btn gh xs" id="cCopy">Copy all unused</button></div><div id="cList"></div></div>
@@ -701,7 +702,7 @@
       
       <div class="card"><h3>Member uploads and Community</h3>
         <div class="row" style="margin-bottom:12px"><label class="ck"><input type="checkbox" id="setUp"> Members can upload</label><label class="ck"><input type="checkbox" id="setComm"> Community page on</label><label class="ck"><input type="checkbox" id="setCommAuto"> Publish without my review</label></div>
-        <div class="cols"><label class="f"><span>Who may upload</span><select id="setUpPrem"><option value="none">Everyone</option><option value="lite">Rose and Royal only</option><option value="expensive">Royal only</option></select></label>
+        <div class="cols"><label class="f"><span>Who may upload</span><select id="setUpPrem"><option value="none">Everyone</option><option value="lite">Rose and Royal only</option></select></label>
           <label class="f"><span>Max MB per file</span><input type="number" id="setFileMb" min="1" max="100"></label><label class="f"><span>Max MB per folder (several files)</span><input type="number" id="setFolderMb" min="1" max="500"></label><label class="f"><span>Popup seconds</span><input type="number" id="setPop" min="2" max="10"></label></div>
         <button class="btn" id="setUpSave">Save</button></div>
       <div class="card"><h3>Invite rewards</h3><p class="sm mute" style="margin-bottom:10px">At each number of invites the member gets a one-use unlock code.</p>
@@ -1068,10 +1069,16 @@ async function loadDash() {
 /* ---------- folder helpers (shared) ---------- */
 let tree = [], openSet = new Set(); const toolOpen = new Map();
 const accPill = a => a === "lite" ? '<span class="pill rose">Rose</span>' : a === "expensive" ? '<span class="pill roy">Royal</span>' : '<span class="pill">Public</span>';
-const accSel = (v, cls = "ac") => `<select class="${cls}"><option value="public" ${v === "public" ? "selected" : ""}>Public</option><option value="lite" ${v === "lite" ? "selected" : ""}>Rose (Lite)</option><option value="expensive" ${v === "expensive" ? "selected" : ""}>Royal (Expensive)</option></select>`;
-async function loadTree() { const { data, error } = await sb.rpc("album_tree"); if (error) { toast(error.message + " (run supabase_v6.sql and supabase_v7.sql)"); return; } tree = data || []; }
+const accSel = (v, cls = "ac") => `<select class="${cls}"><option value="public" ${v === "public" ? "selected" : ""}>Public</option><option value="lite" ${v === "lite" ? "selected" : ""}>Rose (Lite)</option></select>`;
+async function loadTree() { const { data, error } = await sb.rpc("album_tree"); if (error) { toast(error.message + " (run supabase_v6.sql and supabase_v7.sql)"); return; } tree = data || [];
+  // a folder counts as updated when it, a file in it or a folder inside it changed
+  const { data: fs } = await sb.from("media").select("album_id,updated_at,created_at").order("updated_at", { ascending: false, nullsFirst: false }).limit(1000);
+  const own = {}; (fs || []).forEach(m => { const t = m.updated_at || m.created_at; if (m.album_id && !(own[m.album_id] >= t)) own[m.album_id] = t; });
+  const by = new Map(tree.map(f => [f.id, f])); tree.forEach(f => f.touched = own[f.id] > f.created_at ? own[f.id] : f.created_at);
+  tree.forEach(f => { let p = by.get(f.parent_id), n = 0; while (p && n++ < 20) { if (f.touched > p.touched) p.touched = f.touched; p = by.get(p.parent_id); } });
+}
 const byId = id => tree.find(f => f.id === id);
-const kids = id => tree.filter(f => (f.parent_id || null) === (id || null)).sort((a, b) => (new Date(b.created_at) - new Date(a.created_at)) || ((b.serial_no || 0) - (a.serial_no || 0))); // latest first, always (time based)
+const kids = id => tree.filter(f => (f.parent_id || null) === (id || null)).sort((a, b) => (new Date(b.touched || b.created_at) - new Date(a.touched || a.created_at)) || ((b.serial_no || 0) - (a.serial_no || 0))); // latest first, always (time based)
 function descIds(id) { const out = [id]; for (let i = 0; i < out.length; i++) tree.forEach(f => { if (f.parent_id === out[i] && !out.includes(f.id)) out.push(f.id); }); return out; }
 function totals(id) { const ids = descIds(id), fs = tree.filter(f => ids.includes(f.id)); return { files: fs.reduce((n, f) => n + Number(f.media_count), 0), views: fs.reduce((n, f) => n + Number(f.views), 0), folders: ids.length - 1 }; }
 function folderPath(id) { const out = []; let c = byId(id), n = 0; while (c && n++ < 30) { out.unshift(c.title); c = byId(c.parent_id); } return out.join(" › "); }
@@ -1377,6 +1384,19 @@ let dCur = null, mPage = 0; const MP = 60; const sel = new Set();
 $("mGo").onclick = () => { dCur = null; loadMedia(true); }; $("mClr").onclick = () => { $("mQ").value = ""; loadMedia(true); };
 $("mQ").addEventListener("keydown", e => { if (e.key === "Enter") $("mGo").click(); });
 $("mMore").onclick = () => loadMedia(false);
+// V49: after an edit the Data list reloads in the same place (same folder, same loaded pages, same scroll)
+const loadMediaNow = loadMedia; let mKey = null;
+loadMedia = async function (reset = true) {
+  const key = (dCur || "") + "|" + $("mQ").value.trim(), area = $("mArea");
+  const same = reset && key === mKey && !$("t-media").hidden, y = scrollY, pages = mPage;
+  mKey = key;
+  if (!same) return loadMediaNow(reset);
+  area.style.minHeight = area.offsetHeight + "px";
+  try {
+    await loadMediaNow(true);
+    for (let i = 1; i < pages && !$("mMore").hidden; i++) await loadMediaNow(false);
+  } finally { area.style.minHeight = ""; scrollTo(0, y); }
+};
 function drawSel() { $("mBulk").hidden = !sel.size; $("mSelN").textContent = sel.size + " selected"; }
 function clrSel() { sel.clear(); document.querySelectorAll("#mArea .sk").forEach(c => c.checked = false); drawSel(); }
 $("bClr").onclick = clrSel;
@@ -1428,7 +1448,7 @@ function folderCard(f, pv) {
 function fileCard(m, url) {
   const media = m.type === "video" ? (m.preview ? `<img src="${esc(m.preview)}" alt="">` : url ? `<video muted preload="metadata" src="${esc(url)}#t=0.5"></video>` : "") : (url ? `<img loading="lazy" src="${esc(url)}" alt="">` : m.preview ? `<img src="${esc(m.preview)}" alt="">` : "");
   return `<div class="fc ${accCls(m.access)}" data-mid2="${m.id}"><div class="pvx" data-view="${esc(url || "")}">${media}<div class="tl">${nChip(m)}${accPill(m.access)}</div><div class="tr">${m.pinned ? '<span class="pill g">★</span>' : ""}</div></div>
-    <div class="bd"><b title="${esc(m.title || "")}">${esc(m.label || m.title || "(unnamed)")}</b><div class="mute sm">${m.views} views · ${fdate(m.created_at)}</div><div class="row" style="margin-top:8px"><label class="ck"><input type="checkbox" class="sk" ${sel.has(m.id) ? "checked" : ""}></label><button class="btn gh xs" data-medit="${m.id}">Edit</button><button class="btn gh xs" data-mlk="${m.id}">Cover / Crop</button><button class="btn gh xs" data-mpin="${m.id}">${m.pinned ? "★ Unpin" : "☆ Pin"}</button></div></div></div>`;
+    <div class="bd"><b title="${esc(m.title || "")}">${esc(m.label || m.title || "(unnamed)")}</b><div class="mute sm">${m.views} views · ${fdate(m.created_at)}</div><div class="row" style="margin-top:8px"><label class="ck"><input type="checkbox" class="sk" ${sel.has(m.id) ? "checked" : ""}></label><button class="btn gh xs" data-medit="${m.id}">Edit</button><button class="btn gh xs" data-mlk="${m.id}">Cover / Crop</button><select class="facc" data-facc="${m.id}" aria-label="Who can see this file">${[["public", "Public"], ["lite", "Rose"]].map(([v, t]) => `<option value="${v}" ${(m.free ? "public" : m.access) === v ? "selected" : ""}>${t}</option>`).join("")}</select><button class="btn gh xs" data-mpin="${m.id}">${m.pinned ? "★ Unpin" : "☆ Pin"}</button></div></div></div>`;
 }
 const mCache = new Map();
 async function loadMedia(reset = true) {
@@ -1529,6 +1549,12 @@ function filePanel(id) {
   q(".lk").onclick = async () => { if (await lookEditor({ kind: "file", id, path: m.path, type: m.type, focus: m.focus_y, cover: null })) loadMedia(true); };
   q(".dl").onclick = async () => { if (!confirm("Move this file to the recycle bin?")) return; if (await trashMedia([id])) await refreshContent(); };
 }
+// who can see one file, also inside a Premium folder (Public = open to everyone)
+document.addEventListener("change", async e => {
+  const el = e.target.closest("[data-facc]"); if (!el) return;
+  const { error } = await sb.from("media").update({ access: el.value, free: el.value === "public" }).eq("id", el.dataset.facc);
+  toast(error ? error.message : "Saved");
+});
 // V39: cover and crop straight from a file card (videos: pick a frame or upload a picture)
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-mlk]"); if (!b) return;
@@ -2073,7 +2099,7 @@ async function openUser(tg) {
         <div class="card"><h3>Info</h3><div class="kv" style="grid-template-columns:1fr 1fr"><div><small>Joined</small>${fdate(u.created_at)}</div><div><small>Last seen</small>${u.last_seen ? ago(u.last_seen) + " ago" : "-"}</div><div><small>Invited</small>${u.ref_count ?? rl.length} people</div><div><small>Posts</small>${pl.length}${pl.length === 12 ? "+" : ""}</div></div>
           <div class="sm mute">Invited by</div>${inv ? `<div class="refrow" data-user="${inv.tg_id}"><div class="ua" style="width:36px;height:36px" ${avStyle(inv, urls)}>${(inv.avatar_path && urls[inv.avatar_path]) || inv.photo_url ? "" : esc(initial(inv))}</div><div><b>${esc(nm(inv))}</b><div class="mute sm">${inv.username ? "@" + esc(inv.username) + " · " : ""}ID ${inv.tg_id}</div></div></div>` : '<div class="mute sm" style="padding:6px 0">Joined directly, no inviter.</div>'}</div>
         <div class="card"><h3>Premium</h3><div class="row" style="margin-bottom:10px"><span class="pill ${rose ? "rose" : ""}">Rose ${rose ? "ON · " + tleft(u.lite_until) : "off"}</span><span class="pill ${roy ? "roy" : ""}">Royal ${roy ? "ON · " + tleft(u.expensive_until) : "off"}</span></div>
-          <div class="row" style="margin-bottom:10px"><select class="tr" style="width:auto"><option value="lite">Rose</option><option value="expensive">Royal</option></select><input type="number" id="uDays" placeholder="days" value="7" style="width:90px"><button class="btn xs" id="uOn">Turn on / add days</button><button class="btn gh xs" id="uCut">Cut days</button></div>
+          <div class="row" style="margin-bottom:10px"><select class="tr" style="width:auto"><option value="lite">Rose</option></select><input type="number" id="uDays" placeholder="days" value="7" style="width:90px"><button class="btn xs" id="uOn">Turn on / add days</button><button class="btn gh xs" id="uCut">Cut days</button></div>
           <div class="row"><button class="btn xs" data-d="1">+1d</button><button class="btn xs" data-d="7">+7d</button><button class="btn xs" data-d="30">+30d</button><button class="btn dg xs" id="uOff">Turn all off</button></div></div></div>
       <div><div class="card"><div class="row between"><h3 style="margin:0">Posts (${pl.length}${pl.length === 12 ? "+" : ""})</h3>${pl.length ? '<button class="btn gh xs" id="uPosts">Open in Member posts</button>' : ""}</div><div class="pg" style="margin-top:12px">${pl.map(p => { const m = (p.user_media || [])[0], src = m && (m.preview || urls[m.path]); return `<div class="po" title="${esc(p.title || "")}">${src ? `<img src="${esc(src)}" alt="">` : ""}<span class="pill ${p.status === "approved" ? "g" : p.status === "rejected" ? "r" : ""}">${stl[p.status] || p.status}</span></div>`; }).join("") || '<p class="mute sm" style="grid-column:1/-1">No posts yet.</p>'}</div></div>
         <div class="card"><h3>Referrals (${rl.length})</h3>${rl.map(r => `<div class="refrow" data-user="${r.tg_id}"><div class="ua" style="width:36px;height:36px" ${avStyle(r, urls)}>${(r.avatar_path && urls[r.avatar_path]) || r.photo_url ? "" : esc(initial(r))}</div><div style="flex:1;min-width:0"><b>${esc(nm(r))}</b><div class="mute sm">${r.username ? "@" + esc(r.username) + " · " : ""}Joined ${fdate(r.created_at)}</div></div>${active(r.expensive_until) ? '<span class="pill roy">Royal</span>' : active(r.lite_until) ? '<span class="pill rose">Rose</span>' : ""}<span class="mute">›</span></div>`).join("") || '<p class="mute sm">Nobody invited yet.</p>'}</div></div></div></div>`;
@@ -2106,7 +2132,7 @@ function drawPlans(list) {
   $("plList").innerHTML = list.map(p => `<div class="plc ${p.tier === "expensive" ? "roy" : "rose"}" data-id="${p.id}">
     <div class="row between" style="margin-bottom:10px"><span class="pill ${p.tier === "expensive" ? "roy" : "rose"}">${p.tier === "expensive" ? "Royal" : "Rose"}</span><label class="ck" style="margin:0"><input type="checkbox" class="ac" ${p.active ? "checked" : ""}> Shown</label></div>
     <label class="f"><span>Name</span><input type="text" class="n" value="${esc(p.name)}"></label>
-    <div class="cols"><label class="f"><span>Tier</span><select class="tr"><option value="lite" ${p.tier !== "expensive" ? "selected" : ""}>Rose</option><option value="expensive" ${p.tier === "expensive" ? "selected" : ""}>Royal</option></select></label><label class="f"><span>Days</span><input type="number" class="d" value="${p.days}"></label><label class="f"><span>Badge</span><input type="text" class="b" value="${esc(p.badge || "")}" placeholder="e.g. Best value"></label></div>
+    <div class="cols"><label class="f"><span>Tier</span><select class="tr"><option value="lite" ${p.tier !== "expensive" ? "selected" : ""}>Rose</option></select></label><label class="f"><span>Days</span><input type="number" class="d" value="${p.days}"></label><label class="f"><span>Badge</span><input type="text" class="b" value="${esc(p.badge || "")}" placeholder="e.g. Best value"></label></div>
     <label class="f"><span>Details (one per line)</span><textarea class="pk" style="min-height:64px">${esc(p.perks || "")}</textarea></label>
     <div class="row"><button class="btn xs sv">Save</button><button class="btn dg xs dl">Delete</button></div></div>`).join("") || '<p class="mute">No plans yet. Add one Rose and one Royal plan.</p>';
   $("plList").querySelectorAll("[data-id]").forEach(r => {
@@ -2276,7 +2302,7 @@ async function loadUU(reset) {
     d.querySelectorAll(".lk").forEach(b => b.onclick = async () => { const m = fl[+b.dataset.i]; if (await lookEditor({ kind: "post", id: m.id, path: m.path, type: m.type, focus: m.focus_y, cover: m.cover_path })) loadUU(true); });
     d.querySelector(".usk").onchange = e => { e.target.checked ? uuSel.add(p.id) : uuSel.delete(p.id); drawUUSel(); };
     const rev = async (st, note) => { const { error } = await sb.rpc("admin_review_post", { p_id: p.id, p_status: st, p_note: note || null, p_title: d.querySelector(".t").value.trim() || null }); error ? toast(error.message) : (toast(st === "approved" ? "Approved" : st === "rejected" ? "Declined" : "Saved"), loadUU(true), badges()); };
-    d.querySelector(".ap")?.addEventListener("click", () => rev("approved"));
+    d.querySelector(".ap")?.addEventListener("click", async e => { const b = e.currentTarget; b.disabled = true; b.textContent = "Approving…"; await rev("approved"); b.disabled = false; b.textContent = "✓ Approve"; });
     d.querySelector(".rj")?.addEventListener("click", () => { d.querySelector(".dc").hidden = !d.querySelector(".dc").hidden; });
     d.querySelectorAll(".reasons button").forEach(b => b.onclick = () => d.querySelector(".nt").value = b.textContent);
     d.querySelector(".dcf").onclick = () => rev("rejected", d.querySelector(".nt").value.trim());
@@ -2290,7 +2316,7 @@ async function loadUU(reset) {
 
 /* ---------- settings ---------- */
 const fmtKB = b => !b ? "?" : b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.round(b / 1024) + " KB";
-const msRow = (m = { n: 5, tier: "lite", days: 3 }) => `<div class="mrow"><input type="number" class="mn" min="1" value="${m.n}" title="Invites"><select class="mt"><option value="lite" ${m.tier !== "expensive" ? "selected" : ""}>Rose (Lite)</option><option value="expensive" ${m.tier === "expensive" ? "selected" : ""}>Royal (includes Rose)</option></select><input type="number" class="md" min="1" value="${m.days}" title="Days"><button class="btn dg xs mx">Remove</button></div>`;
+const msRow = (m = { n: 5, tier: "lite", days: 3 }) => `<div class="mrow"><input type="number" class="mn" min="1" value="${m.n}" title="Invites"><select class="mt"><option value="lite" ${m.tier !== "expensive" ? "selected" : ""}>Rose (Lite)</option></select><input type="number" class="md" min="1" value="${m.days}" title="Days"><button class="btn dg xs mx">Remove</button></div>`;
 const msBind = () => $("msRows").querySelectorAll(".mx").forEach(b => b.onclick = () => b.parentElement.remove());
 function setBlur(v) {
   v = Math.min(100, Math.max(0, Math.round(Number(v) || 0)));

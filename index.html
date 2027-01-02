@@ -1123,6 +1123,19 @@ body { display: none !important; }
   .cmrep { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--mute); padding: 6px 4px; }
   .cmrep button { color: var(--gold); font-weight: 700; }
   .allbtn { background: var(--card) !important; box-shadow: none !important; border: 1px solid var(--line2) !important; color: var(--text) !important; }
+  /* V39: Invite + Plans pages */
+  body[data-page="referral"] .pad > *, body[data-page="plans"] .pad > * { margin-bottom: 16px; }
+  body[data-page="referral"] .rv, body[data-page="plans"] .pc2 { background: #141418; color: #F5EFDF; border: 1px solid #C9A24E; border-radius: 26px; padding: 22px 18px; box-shadow: inset 0 0 0 4px #141418, inset 0 0 0 5px rgba(201,162,78,.45); }
+  body[data-page="referral"] .rv :is(b, h2, h3, .big), body[data-page="plans"] .pc2 :is(b, h2, h3, .t) { color: #F1D58A; }
+  body[data-page="referral"] .rv :is(small, p, span), body[data-page="plans"] .pc2 :is(small, p, .sub, .s) { color: #D8D0BC; }
+  body[data-page="referral"] .sec, body[data-page="plans"] .sec { font-family: var(--body); font-weight: 700; font-size: 18px; text-transform: none; letter-spacing: 0; display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+  body[data-page="referral"] .sec::after, body[data-page="plans"] .sec::after { content: ""; flex: 1; height: 1px; background: var(--line2); }
+  /* V39: one text style everywhere: bold titles, lighter small text */
+  h1, h2, h3, .sec, #pgtitle, .svh2 b { font-family: var(--body); font-weight: 700; letter-spacing: 0; }
+  small, .mute { font-weight: 400; }
+  .fci { background: var(--card); border: 1px solid var(--line2); border-radius: 16px; padding: 10px 14px; margin-bottom: 8px; word-break: break-word; }
+  .fci b { display: block; color: var(--gold); } .fcf { display: flex; gap: 8px; } .fcf input { flex: 1; min-width: 0; }
+  .fcref { display: block; border: 0; background: none; padding: 0 0 4px; color: var(--gold); font-weight: 700; }
   /* V40 */
   #viewer .vcap, #viewer #vinfo, #viewer #vcnt, #viewer #vsheet { display: none; }
   #viewer.bare .vtop, #viewer.bare .vnav { opacity: 1; pointer-events: auto; }
@@ -1161,7 +1174,13 @@ body { display: none !important; }
   #dmrows .thr .av, #dmrows .thr img { border-radius: 50%; box-shadow: 0 0 0 2px var(--gold); }
   #dmrows .thr b { font-size: 17px; font-weight: 700; }
   #dmrows .dmn { background: var(--pink); color: #fff; border-radius: 999px; padding: 2px 9px; }
-  .by b { display: inline-block; padding: 6px 14px; border: 1px solid var(--line2); border-radius: 12px; background: var(--card); }
+  #picbox { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: rgba(0,0,0,.75); }
+  #picbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 12px; }
+  /* V49 */
+  .fcm .fcf { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; }
+  .fcm .fcf input { flex: 1 1 0; width: auto; min-width: 0; }
+  .fcm .fcf button.csend { flex: none; width: 50px; height: 50px; padding: 0; margin: 0; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 0 14px rgba(255,205,90,.85); }
+  :has(> .by) > .by b { text-shadow: 0 0 8px rgba(255,205,90,.95), 0 0 18px rgba(255,205,90,.6); }
 </style>
 </head>
 <body>
@@ -1548,6 +1567,7 @@ function restorePage(e) {
 /* Back: closes an open sheet / viewer first, then goes to the previous page, then the previous tab, down to Home.
    On Home the first Back says "Press back again to exit"; a second Back within 2 s closes the app. */
 function back() {
+  const pb = document.getElementById("picbox"); if (pb) return pb.remove();
   if (stack.length > 1) { stack.pop(); const e = stack[stack.length - 1]; if (e.keep) restorePage(e); else render(); return; }
   if (stack[0].r !== "home") return nav("home", {}, true);
   window.scrollTo({ top: 0, behavior: "smooth" }); // Home: Back never closes the app
@@ -1772,7 +1792,7 @@ const countMeta = m => { // V22: folders first, then photos and videos (the word
 function folderHTML(m, i, src) {
   const th = thumbsOf(m);
   return `<div class="it fcard ${tierCls(tierOfM(m))}" data-act="open" data-src="${src}" data-i="${i}">
-    <div class="th ${m.locked ? "locked" : ""}" data-vid="${vidAttr(th)}">${slidesHTML(th, m.locked)}${m.locked ? lockHTML : ""}${eyeHTML(th, m.locked)}${tierTag(m)}${playHTML}<span class="abg">${ic("folder")}${m.count || 0}</span>
+    <div class="th ${m.locked && !pubCov(m) ? "locked" : ""}" data-vid="${vidAttr(th)}">${slidesHTML(th, m.locked && !pubCov(m))}${m.locked ? lockHTML : ""}${eyeHTML(th, m.locked)}${tierTag(m)}${playHTML}<span class="abg">${ic("folder")}${m.count || 0}</span>
       ${!m.locked || src === "saved" ? `<button class="dots3 ${favs.has(m.id) ? "on" : ""}" data-act="menu" data-src="${src}" data-i="${i}" data-id="${m.id}" aria-label="More">${ic("dots")}</button>` : ""}</div>
     <div class="cap">${m.root ? `<b class="dual"><span class="rt">${esc(m.root)}</span><i class="ar">›</i><span class="sb">${esc(m.title || "Folder")}</span></b>` : `<b>${esc(m.title || "Folder")}</b>`}<span>${countMeta(m)}</span></div></div>`;
 }
@@ -1916,7 +1936,6 @@ ACT.open = d => {
   if (m.kind === "album") return nav("album", { id: m.id, title: m.title });
   if (m.kind === "post") return openPost(m.id, +d.k || 0);
   if (m.kind === "mypost") return openMyPost(m.id);
-  if (d.src === "svp" && m.kind === "media" && m.album_id) return nav("album", { id: m.album_id });
   if (m.locked) return nav("plans");
   const list = SRC[d.src].filter(x => x.kind === "media");
   openViewer(list, list.findIndex(x => x.id === m.id));
@@ -2039,7 +2058,7 @@ function autoSlide(tr, per) {
 function spcHTML(m, i, on) {
   const tag = m.pin ? `<span class="stag">FEATURED</span>` : m.tag === "new" ? `<span class="stag">NEW</span>` : "";
   return `<div class="spc ${tierCls(tierOfM(m))} ${m.locked ? "hasunl" : ""} ${on ? "on" : ""}" data-act="open" data-src="spot" data-i="${i}">
-    <div class="th ${m.locked ? "locked" : ""}" data-vid="">${slidesHTML(thumbsOf(m), m.locked)}${m.locked ? lockHTML : ""}</div><div class="shade"></div>${tag}
+    <div class="th ${m.locked && !pubCov(m) ? "locked" : ""}" data-vid="">${slidesHTML(thumbsOf(m), m.locked && !pubCov(m))}${m.locked ? lockHTML : ""}</div><div class="shade"></div>${tag}
     <div class="smeta"><b>${esc(m.title || "Folder")}</b><span>${countMeta(m)}</span></div>
     ${m.locked ? `<button class="unl" data-act="go" data-r="plans">${ic("crown")}Unlock Premium</button>` : ""}</div>`;
 }
@@ -2143,7 +2162,7 @@ function dmBubbles(items) {
   items.forEach((m, i) => {
     const dk = new Date(m.at).toDateString(); if (dk !== day) { day = dk; out += `<div class="dmd">${esc(dmDay(m.at))}</div>`; }
     const nx = items[i + 1], end = !nx || nx.mine !== m.mine || new Date(nx.at).toDateString() !== dk;
-    out += `<div class="dmb ${m.mine ? "me" : ""} ${end ? "end" : ""}" data-act="dmmsg" data-id="${esc(m.id)}" data-mine="${m.mine ? 1 : 0}">${m.image ? `<img class="dmpic" src="${esc(m.image)}" alt="Photo" onclick="event.stopPropagation(); open(this.src)">` : ""}${m.image && m.body === "📷 Photo" ? "" : esc(m.body)}${end ? `<small>${dmTime(m.at)}</small>` : ""}</div>`;
+    out += `<div class="dmb ${m.mine ? "me" : ""} ${end ? "end" : ""}" data-act="dmmsg" data-id="${esc(m.id)}" data-mine="${m.mine ? 1 : 0}">${m.image ? `<img class="dmpic" src="${esc(m.image)}" alt="Photo" onclick="event.stopPropagation(); picShow(this.src)">` : ""}${m.image && m.body === "📷 Photo" ? "" : esc(m.body)}${end ? `<small>${dmTime(m.at)}</small>` : ""}</div>`;
     if (m.id === seenId) out += `<div class="dmseen">Seen</div>`;
   });
   return out;
@@ -2170,8 +2189,13 @@ PAGES.dmthread = async function (p) {
   }, 6000);
   setTimeout(() => dmPoll(true), 1200); // the messages are now read: refresh the number on the Chats tab
 };
+function picShow(src) {
+  const b = document.createElement("div"); b.id = "picbox"; b.innerHTML = `<img src="${esc(src)}" alt="Photo">`;
+  b.onclick = () => b.remove(); document.body.appendChild(b);
+}
 // a photo is shrunk to at most 2048 px, then sent (limit 5 MB)
 async function dmPhoto(inp) {
+  document.getElementById("picbox")?.remove();
   const f = inp.files?.[0]; inp.value = ""; if (!f) return;
   try {
     const img = await createImageBitmap(f), k = Math.min(1, 2048 / Math.max(img.width, img.height)), c = document.createElement("canvas");
@@ -2354,7 +2378,7 @@ PAGES.referral = async function () {
 const DEF_PERKS = { lite: ["Every Rose folder in full quality", "No blur on photos and videos", "Save Rose folders to your Saved list"], expensive: ["Everything in Rose", "Every Royal folder, the golden collection", "First access to new Royal drops"] };
 PAGES.plans = async function (p) {
   api("referrals").then(r => { if ($("m2i")) { $("m2i").textContent = r.count ?? me.ref_count ?? 0; $("m2x").textContent = r.next ? r.next.left : "Max"; } }).catch(() => {});
-  app.innerHTML = `<div class="pad">${memberCard()}<div class="pcar">${["lite", "expensive"].map(k => {
+  app.innerHTML = `<div class="pad">${memberCard()}<div class="pcar">${["lite"].map(k => {
     const ps = plans.filter(x => x.tier === k), perks = [...new Set(ps.flatMap(x => String(x.perks || "").split("\n").map(s => s.trim()).filter(Boolean)))], days = [...new Set(ps.map(x => x.days))].sort((a, b) => a - b), bd = ps.find(x => x.badge)?.badge;
     return `<div class="pc2 ${k === "lite" ? "rose" : ""}">${bd ? `<span class="pill g badge pbadge">${esc(bd)}</span>` : ""}<div class="pico">${ic(k === "lite" ? "gem" : "crown")}</div><h3>${TIER[k].name}</h3><div class="sub">${TIER[k].sub}</div>
       <ul>${(perks.length ? perks : DEF_PERKS[k]).map(x => `<li>${ic("check")}<span>${esc(x)}</span></li>`).join("")}</ul>${days.length ? `<div class="tdur">${days.map(d => `<span>${plural(d, "day")}</span>`).join("")}</div>` : ""}
@@ -2673,7 +2697,7 @@ const chDay = s => { const d = new Date(s), t = new Date(), y = new Date(Date.no
 async function folderComments(id) {
   if (settings.chat_on === "0") return;
   const box = document.createElement("div"); box.className = "pad fcm";
-  box.innerHTML = `<div class="sec">Comments</div><div class="chat cm fcl"></div><div class="fcre" hidden></div><div class="fcf"><input maxlength="500" placeholder="Write a comment"><button class="btn sm">Send</button></div>`;
+  box.innerHTML = `<div class="sec">Comments</div><div class="chat cm fcl"></div><div class="fcre" hidden></div><div class="fcf"><input maxlength="500" placeholder="Write a comment"><button class="btn sm csend" aria-label="Send">${ic("send")}</button></div>`;
   app.appendChild(box);
   const list = box.querySelector(".fcl"), inp = box.querySelector("input"), re = box.querySelector(".fcre");
   CH.msgs = []; CH.reply = null;
@@ -2693,6 +2717,7 @@ async function folderComments(id) {
   load().catch(() => {});
 }
 const atName = t => esc(t).replace(/(^|\s)(@[A-Za-z0-9_]{4,32})/g, `$1<b class="at1">$2</b>`);
+const pubCov = m => String(m.thumbs?.[0]?.mid || "").startsWith("cover:");
 function chRow(m, prev) {
   const sameDay = prev && new Date(prev.at).toDateString() === new Date(m.at).toDateString();
   const gap = !prev || !sameDay || (new Date(m.at) - new Date(prev.at) >= 600000); // new day, or 10+ minutes of silence: show the time above
